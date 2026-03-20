@@ -23,7 +23,7 @@ public class SortCodeEndpointsTest {
     @Autowired
     private MockMvc mockMvc;
 
-    @Value("${SORT_CODE}")
+    @Value("${sort_code}")
     private String sortCode;
 
     @Test

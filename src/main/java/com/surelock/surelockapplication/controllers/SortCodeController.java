@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class SortCodeController {
-    @Value("${SORT_CODE}")
+    @Value("${sort_code}")
     private String sortCode;
 
     @GetMapping(value="/sortCode")
