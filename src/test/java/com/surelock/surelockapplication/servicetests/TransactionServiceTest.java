@@ -64,5 +64,10 @@ public class TransactionServiceTest {
 
     }
 
+    @Test
+    void addTransactionToNoHistoryAccount(){
+        when(transactionRepo.addTransactionToAccount(id)).thenReturn();
+    }
+
 
 }
