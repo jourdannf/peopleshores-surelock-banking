@@ -1,6 +1,6 @@
 package com.surelock.surelockapplication.transactionsmicroservice.services;
 
-import com.surelock.surelockapplication.accountsmicroservice.controllers.TransactionRepository;
+import com.surelock.surelockapplication.transactionsmicroservice.repos.TransactionRepository;
 import com.surelock.surelockapplication.transactionsmicroservice.entitites.Transaction;
 
 import java.util.List;

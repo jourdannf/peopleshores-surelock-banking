@@ -1,13 +1,16 @@
 package com.surelock.surelockapplication.servicetests;
 
-import com.surelock.surelockapplication.accountsmicroservice.controllers.TransactionRepository;
+import com.surelock.surelockapplication.transactionsmicroservice.repos.TransactionRepository;
 import com.surelock.surelockapplication.transactionsmicroservice.entitites.Transaction;
 import com.surelock.surelockapplication.transactionsmicroservice.services.LocalTransactionService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
@@ -27,7 +30,6 @@ public class TransactionServiceTest {
     void setup(){
         id = UUID.randomUUID();
 
-        transactionRepo = mock(TransactionRepository.class);
         transactionService = new LocalTransactionService(transactionRepo);
     }
 
@@ -65,9 +67,55 @@ public class TransactionServiceTest {
     }
 
     @Test
-    void addTransactionToNoHistoryAccount(){
-        when(transactionRepo.addTransactionToAccount(id)).thenReturn();
+    void addValidDepositToNoHistoryAccount(){
+        Transaction mockTransaction = mock(Transaction.class);
+        UUID transactionId = UUID.randomUUID();
+
+        mockTransaction.setId(transactionId);
+        mockTransaction.setType("deposit");
+        mockTransaction.setDate(LocalDateTime.of(2026,2,14,13,0));
+
+        when(transactionRepo.addDepositToAccount(id)).thenReturn(mockTransaction);
+
+        Transaction addedTransaction = transactionService.addTransactionToAccount(id);
+
+        assertNotNull(addedTransaction);
+        assertEquals("deposit", addedTransaction.getType().toLowerCase());
+        assertEquals(mockTransaction, addedTransaction);
     }
 
+    @Test
+    void addInvalidDepositToNoHistoryAccount(){
+        Transaction mockTransaction = mock(Transaction.class);
+        UUID transactionId = UUID.randomUUID();
 
+        mockTransaction.setId(transactionId);
+
+        when(transactionRepo.addDepositToAccount(id)).thenThrow(IllegalArgumentException.class);
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            transactionService.addTransactionToAccount(id);
+        });
+    }
+
+    @Test
+    void addValidWithdrawToNoHistoryAccount(){
+        Transaction mockTransaction = mock(Transaction.class);
+        UUID transactionId = UUID.randomUUID();
+
+        mockTransaction.setId(transactionId);
+
+        when(transactionRepo.addWithdrawToAccount(id)).thenReturn(mockTransaction);
+
+        Transaction addedTransaction = transactionService.addTransactionToAccount(id);
+
+        assertNotNull(addedTransaction);
+        assertEquals(mockTransaction, addedTransaction);
+    }
+
+    @Test
+    void addTransactionToHistoryAccount(){
+        Transaction mockTransaction = mock(Transaction.class);
+        UUID transactionId = UUID.randomUUID();
+    }
 }

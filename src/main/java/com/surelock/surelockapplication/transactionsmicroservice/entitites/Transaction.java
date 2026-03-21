@@ -2,22 +2,24 @@ package com.surelock.surelockapplication.transactionsmicroservice.entitites;
 
 import com.surelock.surelockapplication.accountsmicroservice.entitites.Account;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 import java.util.Objects;
+import java.util.UUID;
 
 public class Transaction {
-    public Date date;
+    public UUID id;
+    public LocalDateTime date;
     public String type;
     public Account from;
     public Account to;
 
     Transaction(){}
 
-    public Date getDate() {
+    public LocalDateTime getDate() {
         return date;
     }
 
-    public void setDate(Date date) {
+    public void setDate(LocalDateTime date) {
         this.date = date;
     }
 
@@ -47,7 +49,7 @@ public class Transaction {
 
     @Override
     public String toString() {
-        return "Transaction{" +
+        return "Transaction "+ id + "{" +
                 "date=" + date +
                 ", type='" + type + '\'' +
                 ", from=" + from +
