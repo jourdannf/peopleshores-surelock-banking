@@ -1,6 +1,7 @@
 package com.surelock.surelockapplication.servicetests;
 
 import com.surelock.surelockapplication.accountsmicroservice.entitites.Account;
+import com.surelock.surelockapplication.accountsmicroservice.services.AccountService;
 import com.surelock.surelockapplication.transactionsmicroservice.repos.TransactionRepository;
 import com.surelock.surelockapplication.transactionsmicroservice.entitites.Transaction;
 import com.surelock.surelockapplication.transactionsmicroservice.services.LocalTransactionService;
@@ -63,7 +64,7 @@ public class TransactionServiceTest {
 
     @Test
     void getAllTransactionsWithUnknownAccount(){
-        when(invalidAcct.getAccountById(id)).thenThrow(new EntityNotFoundException());
+        when(invalidAcct.getAccountById(id)).thenReturn(null);
 
 //        when(transactionRepo.getAllTransactionsByAccount(id)).thenThrow(new EntityNotFoundException());
 
@@ -321,7 +322,7 @@ public class TransactionServiceTest {
         Transaction mockTransaction = mock(Transaction.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(invalidAcct.getAccountById(any(UUID.class))).thenReturn(new EntityNotFoundException());
+        when(invalidAcct.getAccountById(any(UUID.class))).thenReturn(null);
 
         Transaction addedTransaction = transactionService.addDepositToAccount(id, mockTransaction);
 
@@ -335,7 +336,7 @@ public class TransactionServiceTest {
         Transaction mockTransaction = mock(Transaction.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(invalidAcct.getAccountById(any(UUID.class))).thenReturn(new EntityNotFoundException());
+        when(invalidAcct.getAccountById(any(UUID.class))).thenReturn(null);
 
         Transaction addedTransaction = transactionService.addWithdrawToAccount(id, mockTransaction);
 
@@ -349,7 +350,7 @@ public class TransactionServiceTest {
         Transaction mockTransaction = mock(Transaction.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(invalidAcct.getAccountById(any(UUID.class))).thenReturn(new EntityNotFoundException());
+        when(invalidAcct.getAccountById(any(UUID.class))).thenReturn(null);
 
         Transaction addedTransaction = transactionService.addTransferToAccount(id, mockTransaction);
 
