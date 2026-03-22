@@ -62,13 +62,15 @@ public class TransactionServiceTest {
     }
 
     @Test
-    void getAllTransactionsWithUnknownAccount(){ //I don't think RUNTIME EXCEPTION IS CORRECT HERE
-        when(transactionRepo.getAllTransactionsByAccount(id)).thenThrow(new EntityNotFoundException());
+    void getAllTransactionsWithUnknownAccount(){
+        when(invalidAcct.getAccountById(id)).thenThrow(new EntityNotFoundException());
 
-        Transaction addedTransaction = transactionService.getAllTransactionsByAccount(id);
+//        when(transactionRepo.getAllTransactionsByAccount(id)).thenThrow(new EntityNotFoundException());
+
+        List<Transaction> addedTransaction = transactionService.getAllTransactionsByAccount(id);
 
         assertNull(addedTransaction);
-        verify(transactionRepo).getAllTransactionsByAccount(id);
+        verify(transactionRepo, never()).getAllTransactionsByAccount(id);
 
 //        assertThrows(RuntimeException.class, () -> {
 //            transactionService.getAllTransactionsByAccount(id);
@@ -89,7 +91,7 @@ public class TransactionServiceTest {
 //        when(mockTransaction.getDate()).transactionIdhenReturn(LocalDateTime.of(2026,2,14,13,0));
         when(transactionRepo.addDepositToAccount(id, mockTransaction)).thenReturn(mockTransaction);
 
-        Transaction addedTransaction = transactionService.addDepositToAccount(id);
+        Transaction addedTransaction = transactionService.addDepositToAccount(id, mockTransaction);
 
         assertNotNull(addedTransaction);
         assertEquals(transactionId, addedTransaction.getId());
@@ -227,7 +229,7 @@ public class TransactionServiceTest {
         Transaction mockTransaction = mock(Transaction.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(trasnactionRepo.addTransferToAccount(id, mockTransaction)).thenReturn(mockTransaction);
+        when(transactionRepo.addTransferToAccount(id, mockTransaction)).thenReturn(mockTransaction);
         when(mockTransaction.getFrom()).thenReturn(mock(Account.class));
         when(mockTransaction.getTo()).thenReturn(mock(Account.class));
         when(mockTransaction.getValue()).thenReturn(BigDecimal.valueOf(1345));
@@ -250,7 +252,7 @@ public class TransactionServiceTest {
         assertThrows(IllegalArgumentException.class, () -> {
             transactionService.addTransferToAccount(id, mockTransaction);
         });
-        verify(transactionRepo, never()).addTransferAccount(id, mockTransaction);
+        verify(transactionRepo, never()).addTransferToAccount(id, mockTransaction);
 
     }
 
@@ -266,7 +268,7 @@ public class TransactionServiceTest {
             transactionService.addTransferToAccount(id, mockTransaction);
         });
 
-        verify(transactionRepo, never()).addTransferAccount(id, mockTransaction);
+        verify(transactionRepo, never()).addTransferToAccount(id, mockTransaction);
     }
 
     @Test

@@ -17,7 +17,18 @@ public class LocalTransactionService implements TransactionService{
     }
 
     @Override
-    public Transaction addTransactionToAccount(UUID id){
+    public Transaction addDepositToAccount(UUID id, Transaction transactionToAdd){
         return null;
     }
+
+    @Override
+    public Transaction addWithdrawToAccount(UUID id, Transaction transactionToAdd){
+        return null;
+    }
+
+    @Override
+    public Transaction addTransferToAccount(UUID id, Transaction transactionToAdd){
+        return null;
+    }
+
 }

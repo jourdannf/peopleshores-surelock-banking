@@ -7,6 +7,8 @@ import java.util.UUID;
 
 public interface TransactionService {
     List<Transaction> getAllTransactionsByAccount(UUID id);
-    Transaction addTransactionToAccount(UUID id);
+    Transaction addDepositToAccount(UUID id, Transaction transactionToAdd);
+    Transaction addWithdrawToAccount(UUID id, Transaction transactionToAdd);
+    Transaction addTransferToAccount(UUID id, Transaction transactionToAdd);
 
 }
