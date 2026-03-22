@@ -2,6 +2,7 @@ package com.surelock.surelockapplication.transactionsmicroservice.entitites;
 
 import com.surelock.surelockapplication.accountsmicroservice.entitites.Account;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.UUID;
@@ -12,8 +13,17 @@ public class Transaction {
     public String type;
     public Account from;
     public Account to;
+    public BigDecimal value;
 
     Transaction(){}
+
+    public UUID getId() {
+        return id;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
 
     public LocalDateTime getDate() {
         return date;
@@ -45,6 +55,14 @@ public class Transaction {
 
     public void setTo(Account to) {
         this.to = to;
+    }
+
+    public BigDecimal getValue() {
+        return value;
+    }
+
+    public void setValue(BigDecimal value) {
+        this.value = value;
     }
 
     @Override
