@@ -1,9 +1,8 @@
 package com.surelock.surelockapplication.controllertests;
 
-import com.surelock.surelockapplication.accountsmicroservice.entitites.Account;
 import com.surelock.surelockapplication.customexceptions.AccountNotFoundException;
 import com.surelock.surelockapplication.transactionsmicroservice.controllers.TransactionController;
-import com.surelock.surelockapplication.transactionsmicroservice.entitites.Transaction;
+import com.surelock.surelockapplication.transactionsmicroservice.dtos.TransactionDTO;
 import com.surelock.surelockapplication.transactionsmicroservice.services.TransactionService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -17,7 +16,6 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
 //import org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-import javax.print.attribute.standard.Media;
 import java.util.UUID;
 
 import static org.mockito.ArgumentMatchers.any;
@@ -57,12 +55,12 @@ public class TransactionEndpointsTest {
     @Test
     void makeNewDeposit(){
 
-        Transaction addedTransaction = mock(Transaction.class);
+        TransactionDTO addedTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(addedTransaction.getType()).thenReturn("DEPOSIT");
-        when(addedTransaction.getTo()).thenReturn(123456789L);
-        when(transactionService.addDepositToAccount(any(Transaction.class))).thenReturn(addedTransaction);
+        when(addedTransactionDTO.getType()).thenReturn("DEPOSIT");
+        when(addedTransactionDTO.getTo()).thenReturn(123456789L);
+        when(transactionService.addDepositToAccount(any(TransactionDTO.class))).thenReturn(addedTransactionDTO);
 
         try {
             mockMvc.perform(post("/transaction") // need to import sort code somehow
@@ -89,7 +87,7 @@ public class TransactionEndpointsTest {
     @Test
     void makeNewDepositWithNoAccount() {
 
-        when(transactionService.addDepositToAccount(any(Transaction.class))).thenThrow(new IllegalArgumentException("Account this money is being deposited to should not be null"));
+        when(transactionService.addDepositToAccount(any(TransactionDTO.class))).thenThrow(new IllegalArgumentException("Account this money is being deposited to should not be null"));
 
         try {
             mockMvc.perform(post("/transaction")
@@ -108,7 +106,7 @@ public class TransactionEndpointsTest {
                     .andExpect(status().isBadRequest())
                     .andExpect(content().string("Account this money is being deposited to should not be null"));
 
-            verify(transactionService).addDepositToAccount(any(Transaction.class));
+            verify(transactionService).addDepositToAccount(any(TransactionDTO.class));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -117,7 +115,7 @@ public class TransactionEndpointsTest {
     @Test
     void makeNewDepositWithNonexistentAccount() {
 
-        when(transactionService.addDepositToAccount(any(Transaction.class))).thenThrow(new AccountNotFoundException("Account this money is being deposited to does not exist"));
+        when(transactionService.addDepositToAccount(any(TransactionDTO.class))).thenThrow(new AccountNotFoundException("Account this money is being deposited to does not exist"));
 
         try {
             mockMvc.perform(post("/transaction")
@@ -136,7 +134,7 @@ public class TransactionEndpointsTest {
                     .andExpect(status().isNotFound())
                     .andExpect(content().string("Account this money is being deposited to does not exist"));
 
-            verify(transactionService).addDepositToAccount(any(Transaction.class));
+            verify(transactionService).addDepositToAccount(any(TransactionDTO.class));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -157,7 +155,7 @@ public class TransactionEndpointsTest {
     @Test
     void makeNewDepositWithFromAccount() {
 
-        when(transactionService.addDepositToAccount(any(Transaction.class))).thenThrow(new IllegalArgumentException("This transaction should have null values for fromAccount argument"));
+        when(transactionService.addDepositToAccount(any(TransactionDTO.class))).thenThrow(new IllegalArgumentException("This transaction should have null values for fromAccount argument"));
 
         try {
             mockMvc.perform(post("/transaction")
@@ -176,7 +174,7 @@ public class TransactionEndpointsTest {
                     .andExpect(status().isBadRequest())
                     .andExpect(content().string("This transaction should have null values for fromAccount argument"));
 
-            verify(transactionService).addDepositToAccount(any(Transaction.class));
+            verify(transactionService).addDepositToAccount(any(TransactionDTO.class));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -185,7 +183,7 @@ public class TransactionEndpointsTest {
     @Test
     void makeNewDepositWithNegativeValue() {
 
-        when(transactionService.addDepositToAccount(any(Transaction.class))).thenThrow(new IllegalArgumentException("Please make a request with a positive amount value"));
+        when(transactionService.addDepositToAccount(any(TransactionDTO.class))).thenThrow(new IllegalArgumentException("Please make a request with a positive amount value"));
 
         try {
             mockMvc.perform(post("/transaction")
@@ -204,7 +202,7 @@ public class TransactionEndpointsTest {
                     .andExpect(status().isBadRequest())
                     .andExpect(content().string("Please make a request with a positive amount value"));
 
-            verify(transactionService).addDepositToAccount(any(Transaction.class));
+            verify(transactionService).addDepositToAccount(any(TransactionDTO.class));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -230,7 +228,7 @@ public class TransactionEndpointsTest {
                     .andExpect(status().isBadRequest())
                     .andExpect(content().string("This request is of an invalid type"));
 
-            verify(transactionService).addDepositToAccount(any(Transaction.class));
+            verify(transactionService).addDepositToAccount(any(TransactionDTO.class));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -238,7 +236,7 @@ public class TransactionEndpointsTest {
 
     @Test
     void makeDepositWithWrongSortCode() {
-        when(transactionService.addDepositToAccount(any(Transaction.class))).thenThrow(new IllegalArgumentException("We're not allowed to deposit into accounts from different banks"));
+        when(transactionService.addDepositToAccount(any(TransactionDTO.class))).thenThrow(new IllegalArgumentException("We're not allowed to deposit into accounts from different banks"));
 
         try {
             mockMvc.perform(post("/transaction")
@@ -263,7 +261,7 @@ public class TransactionEndpointsTest {
 
     @Test
     void makeDepositWithFromSortCodeOnly() {
-        when(transactionService.addDepositToAccount(any(Transaction.class))).thenThrow(new IllegalArgumentException("Account from sort code should be null"));
+        when(transactionService.addDepositToAccount(any(TransactionDTO.class))).thenThrow(new IllegalArgumentException("Account from sort code should be null"));
 
         try {
             mockMvc.perform(post("/transaction")
@@ -288,13 +286,13 @@ public class TransactionEndpointsTest {
 
     @Test
     void makeNewWithdraw() {
-        Transaction addedTransaction = mock(Transaction.class);
+        TransactionDTO addedTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(addedTransaction.getType()).thenReturn("WITHDRAW");
-        when(addedTransaction.getId()).thenReturn(transactionId);
-        when(addedTransaction.getFrom()).thenReturn(123456789L);
-        when(transactionService.addWithdrawToAccount(any(Transaction.class))).thenReturn(addedTransaction);
+        when(addedTransactionDTO.getType()).thenReturn("WITHDRAW");
+        when(addedTransactionDTO.getId()).thenReturn(transactionId);
+        when(addedTransactionDTO.getFrom()).thenReturn(123456789L);
+        when(transactionService.addWithdrawToAccount(any(TransactionDTO.class))).thenReturn(addedTransactionDTO);
 
         try {
             mockMvc.perform(post("/transaction") // need to import sort code somehow
@@ -321,10 +319,10 @@ public class TransactionEndpointsTest {
 
     @Test
     void makeNewWithdrawWithMissingFromAccount() {
-        Transaction addedTransaction = mock(Transaction.class);
+        TransactionDTO addedTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(transactionService.addWithdrawToAccount(any(Transaction.class))).thenThrow(new IllegalArgumentException("From account must not be null"));
+        when(transactionService.addWithdrawToAccount(any(TransactionDTO.class))).thenThrow(new IllegalArgumentException("From account must not be null"));
 
         try {
             mockMvc.perform(post("/transaction") // need to import sort code somehow
@@ -343,7 +341,7 @@ public class TransactionEndpointsTest {
                     .andExpect(status().isBadRequest())
                     .andExpect(content().string("From account must not be null"));
 
-            verify(transactionService).addWithdrawToAccount(any(Transaction.class));
+            verify(transactionService).addWithdrawToAccount(any(TransactionDTO.class));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -351,10 +349,10 @@ public class TransactionEndpointsTest {
 
     @Test
     void makeNewWithdrawWithMissingFromSortCode() {
-        Transaction addedTransaction = mock(Transaction.class);
+        TransactionDTO addedTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(transactionService.addWithdrawToAccount(any(Transaction.class))).thenThrow(new IllegalArgumentException("From account sort code must not be null"));
+        when(transactionService.addWithdrawToAccount(any(TransactionDTO.class))).thenThrow(new IllegalArgumentException("From account sort code must not be null"));
 
         try {
             mockMvc.perform(post("/transaction") // need to import sort code somehow
@@ -379,10 +377,10 @@ public class TransactionEndpointsTest {
 
     @Test
     void makeNewWithdrawWithNonexistentAccount() {
-        Transaction addedTransaction = mock(Transaction.class);
+        TransactionDTO addedTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(transactionService.addWithdrawToAccount(any(Transaction.class))).thenThrow(new AccountNotFoundException("This account doesn't exist in our system"));
+        when(transactionService.addWithdrawToAccount(any(TransactionDTO.class))).thenThrow(new AccountNotFoundException("This account doesn't exist in our system"));
 
         try {
             mockMvc.perform(post("/transaction") // need to import sort code somehow
@@ -407,13 +405,13 @@ public class TransactionEndpointsTest {
 
     @Test
     void makeNewTransfer() {
-        Transaction addedTransaction = mock(Transaction.class);
+        TransactionDTO addedTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(addedTransaction.getType()).thenReturn("WITHDRAW");
-        when(addedTransaction.getId()).thenReturn(transactionId);
-        when(addedTransaction.getFrom()).thenReturn(123456789L);
-        when(transactionService.addTransferToAccount(any(Transaction.class))).thenReturn(addedTransaction);
+        when(addedTransactionDTO.getType()).thenReturn("WITHDRAW");
+        when(addedTransactionDTO.getId()).thenReturn(transactionId);
+        when(addedTransactionDTO.getFrom()).thenReturn(123456789L);
+        when(transactionService.addTransferToAccount(any(TransactionDTO.class))).thenReturn(addedTransactionDTO);
 
         try {
             mockMvc.perform(post("/transaction") // need to import sort code somehow
@@ -441,10 +439,10 @@ public class TransactionEndpointsTest {
 
     @Test
     void makeNewTransferWithoutOurSortCode() {
-        Transaction addedTransaction = mock(Transaction.class);
+        TransactionDTO addedTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(transactionService.addTransferToAccount(any(Transaction.class))).thenThrow(new IllegalArgumentException("Neither of the accounts are from our bank"));
+        when(transactionService.addTransferToAccount(any(TransactionDTO.class))).thenThrow(new IllegalArgumentException("Neither of the accounts are from our bank"));
 
         try {
             mockMvc.perform(post("/transaction") // need to import sort code somehow
@@ -469,10 +467,10 @@ public class TransactionEndpointsTest {
 
     @Test
     void makeNewTransferWithNonexistentAccount() {
-        Transaction addedTransaction = mock(Transaction.class);
+        TransactionDTO addedTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(transactionService.addTransferToAccount(any(Transaction.class))).thenThrow(new AccountNotFoundException("The account you're trying to transfer from does not exist in our system"));
+        when(transactionService.addTransferToAccount(any(TransactionDTO.class))).thenThrow(new AccountNotFoundException("The account you're trying to transfer from does not exist in our system"));
 
         try {
             mockMvc.perform(post("/transaction") // need to import sort code somehow

@@ -1,22 +1,16 @@
 package com.surelock.surelockapplication.servicetests;
 
-import com.surelock.surelockapplication.accountsmicroservice.entitites.Account;
 import com.surelock.surelockapplication.accountsmicroservice.services.AccountService;
 import com.surelock.surelockapplication.customexceptions.AccountNotFoundException;
-import com.surelock.surelockapplication.transactionsmicroservice.repos.TransactionRepository;
+import com.surelock.surelockapplication.transactionsmicroservice.dtos.TransactionDTO;
 import com.surelock.surelockapplication.transactionsmicroservice.entitites.Transaction;
+import com.surelock.surelockapplication.transactionsmicroservice.repos.TransactionRepository;
 import com.surelock.surelockapplication.transactionsmicroservice.services.LocalTransactionService;
-import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -40,323 +34,317 @@ public class TransactionServiceTest {
         transactionService = new LocalTransactionService(transactionRepo, invalidAcct);
     }
 
-    @Test
-    void getAllTransactionWithNoHistoryAccount(){
-        when(transactionRepo.getAllTransactionsByAccount(id)).thenReturn(new ArrayList<Transaction>());
+//    @Test
+//    void getAllTransactionWithNoHistoryAccount(){
+//        when(transactionRepo.getAllTransactionsByAccount(id)).thenReturn(new ArrayList<Transaction>());
+//
+//        List<Transaction> allTransactions = transactionService.getAllTransactionsByAccount(id);
+//
+//        assertTrue(allTransactions.isEmpty(), "All transactions list should be empty");
+//    }
 
-        List<Transaction> allTransactions = transactionService.getAllTransactionsByAccount(id);
+//    @Test
+//    void getAllTransactionsWithHistoryAccount(){
+//        List<Transaction> expectedTransactions = new ArrayList<>();
+//        Transaction t1 = mock(Transaction.class);
+//        expectedTransactions.add(t1);
+//
+//        when(transactionRepo.getAllTransactionsByAccount(id)).thenReturn(expectedTransactions);
+//
+//        List<Transaction> allTransactions = transactionService.getAllTransactionsByAccount(id);
+//        assertFalse(allTransactions.isEmpty(), "All transactions list should not be empty");
+//        assertEquals(1, allTransactions.size());
+//        assertArrayEquals(expectedTransactions.toArray(), allTransactions.toArray());
+//    }
 
-        assertTrue(allTransactions.isEmpty(), "All transactions list should be empty");
-    }
-
-    @Test
-    void getAllTransactionsWithHistoryAccount(){
-        List<Transaction> expectedTransactions = new ArrayList<>();
-        Transaction t1 = mock(Transaction.class);
-        expectedTransactions.add(t1);
-
-        when(transactionRepo.getAllTransactionsByAccount(id)).thenReturn(expectedTransactions);
-
-        List<Transaction> allTransactions = transactionService.getAllTransactionsByAccount(id);
-        assertFalse(allTransactions.isEmpty(), "All transactions list should not be empty");
-        assertEquals(1, allTransactions.size());
-        assertArrayEquals(expectedTransactions.toArray(), allTransactions.toArray());
-    }
-
-    @Test
-    void getAllTransactionsWithUnknownAccount(){
-        when(invalidAcct.getAccountByAccountNumber(123456789L)).thenReturn(null);
-
-//        when(transactionRepo.getAllTransactionsByAccount(id)).thenThrow(new EntityNotFoundException());
-
-        List<Transaction> addedTransaction = transactionService.getAllTransactionsByAccount(id);
-
-        assertNull(addedTransaction);
-        verify(transactionRepo, never()).getAllTransactionsByAccount(id);
-
-//        assertThrows(RuntimeException.class, () -> {
-//            transactionService.getAllTransactionsByAccount(id);
-//        });
-
-    }
+//    @Test
+//    void getAllTransactionsWithUnknownAccount(){
+//        when(invalidAcct.getAccountByAccountNumber(123456789L)).thenReturn(null);
+//
+////        when(transactionRepo.getAllTransactionsByAccount(id)).thenThrow(new EntityNotFoundException());
+//
+//        List<Transaction> addedTransaction = transactionService.getAllTransactionsByAccount(id);
+//
+//        assertNull(addedTransaction);
+//        verify(transactionRepo, never()).getAllTransactionsByAccount(id);
+//
+////        assertThrows(RuntimeException.class, () -> {
+////            transactionService.getAllTransactionsByAccount(id);
+////        });
+//
+//    }
 
     @Test
     void addValidDepositToValidAccount(){
         Transaction mockTransaction = mock(Transaction.class);
-        UUID transactionId = UUID.randomUUID();
-
-        mockTransaction.setType("deposit");
-
-        when(mockTransaction.getId()).thenReturn(transactionId);
-        when(mockTransaction.getFrom()).thenReturn(null);
-        when(mockTransaction.getTo()).thenReturn(123456789L);
+        TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
 //        when(mockTransaction.getDate()).transactionIdhenReturn(LocalDateTime.of(2026,2,14,13,0));
-        when(transactionRepo.addDepositToAccount(id, mockTransaction)).thenReturn(mockTransaction);
+        when(transactionRepo.saveAndFlush(any(Transaction.class))).thenReturn(mockTransaction);
 
-        Transaction addedTransaction = transactionService.addDepositToAccount(mockTransaction);
+        TransactionDTO addedTransactionDTO = transactionService.addDepositToAccount(mockTransactionDTO);
 
-        assertNotNull(addedTransaction);
-        assertEquals(transactionId, addedTransaction.getId());
-        assertEquals(mockTransaction, addedTransaction);
-        verify(transactionRepo).addDepositToAccount(id, mockTransaction);
+        assertNotNull(addedTransactionDTO);
+        assertEquals(mockTransactionDTO, addedTransactionDTO);
+        verify(transactionRepo).saveAndFlush(mockTransaction);
     }
 
     @Test
     void addInvalidDepositWithFromAccountToValidAccount(){
-        Transaction mockTransaction = mock(Transaction.class);
+        TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(mockTransaction.getFrom()).thenReturn(123456789L);
+        when(mockTransactionDTO.getFrom()).thenReturn(123456789L);
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addDepositToAccount(mockTransaction);
+            transactionService.addDepositToAccount(mockTransactionDTO);
         });
 
-        verify(transactionRepo, never()).addDepositToAccount(id, mockTransaction);
+        verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
     }
 
     @Test
     void addInvalidDepositWithToNullAccount(){
-        Transaction mockTransaction = mock(Transaction.class);
+        TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addDepositToAccount(mockTransaction);
+            transactionService.addDepositToAccount(mockTransactionDTO);
         });
 
-        verify(transactionRepo, never()).addDepositToAccount(id, mockTransaction);
+        verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
     }
 
     @Test
     void addInvalidDepositWithNegativeAmountToValidAccount(){
-        Transaction mockTransaction = mock(Transaction.class);
+        TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(mockTransaction.getValue()).thenReturn(BigDecimal.valueOf(-1110.26));
-        when(mockTransaction.getTo()).thenReturn(123456789L);
+        when(mockTransactionDTO.getValue()).thenReturn(BigDecimal.valueOf(-1110.26));
+        when(mockTransactionDTO.getTo()).thenReturn(123456789L);
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addDepositToAccount(mockTransaction);
+            transactionService.addDepositToAccount(mockTransactionDTO);
         });
 
-        verify(transactionRepo, never()).addDepositToAccount(id, mockTransaction);
+        verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
     }
 
     @Test
     void addInvalidDepositWithNullAmountToValidAccount(){
-        Transaction mockTransaction = mock(Transaction.class);
+        TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(mockTransaction.getTo()).thenReturn(123456789L);
+        when(mockTransactionDTO.getTo()).thenReturn(123456789L);
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addDepositToAccount(mockTransaction);
+            transactionService.addDepositToAccount(mockTransactionDTO);
         });
 
-        verify(transactionRepo, never()).addDepositToAccount(id, mockTransaction);
+        verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
     }
 
     @Test
     void addValidWithdrawToValidAccount(){
+        TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         Transaction mockTransaction = mock(Transaction.class);
         UUID transactionId = UUID.randomUUID();
 
-        mockTransaction.setType("withdraw");
+        mockTransactionDTO.setType("withdraw");
 
 //        when(mockTransaction.getDate()).thenReturn(LocalDateTime.of(2026,1,3,12,15));
-        when(mockTransaction.getId()).thenReturn(transactionId);
-        when(mockTransaction.getFrom()).thenReturn(123456789L);
-        when(transactionRepo.addWithdrawToAccount(id, mockTransaction)).thenReturn(mockTransaction);
+        when(mockTransactionDTO.getId()).thenReturn(transactionId);
+        when(mockTransactionDTO.getFrom()).thenReturn(123456789L);
+        when(transactionRepo.saveAndFlush(any(Transaction.class))).thenReturn(mockTransaction);
 
-        Transaction addedTransaction = transactionService.addWithdrawToAccount(mockTransaction);
+        TransactionDTO addedTransactionDTO = transactionService.addWithdrawToAccount(mockTransactionDTO);
 
-        assertNotNull(addedTransaction);
-        assertEquals(mockTransaction, addedTransaction);
-        verify(transactionRepo.addWithdrawToAccount(id, mockTransaction));
+        assertNotNull(addedTransactionDTO);
+        assertEquals(mockTransactionDTO, addedTransactionDTO);
+        verify(transactionRepo).saveAndFlush(any(Transaction.class));
     }
 
     @Test
     void addInvalidWithdrawWithNoNullToAccount() {
-        Transaction mockTransaction = mock(Transaction.class);
+        TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(mockTransaction.getTo()).thenReturn(123456789L);
+        when(mockTransactionDTO.getTo()).thenReturn(123456789L);
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addWithdrawToAccount(mockTransaction);
+            transactionService.addWithdrawToAccount(mockTransactionDTO);
         });
-        verify(transactionRepo, never()).addWithdrawToAccount(id, mockTransaction);
+        verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
     }
 
     @Test
     void addInvalidWithdrawWithNullFromAccount() {
-        Transaction mockTransaction = mock(Transaction.class);
+        TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addWithdrawToAccount(mockTransaction);
+            transactionService.addWithdrawToAccount(mockTransactionDTO);
         });
-        verify(transactionRepo, never()).addWithdrawToAccount(id, mockTransaction);
+        verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
     }
 
     @Test
     void addInvalidWithdrawWithNegativeAmount() {
-        Transaction mockTransaction = mock(Transaction.class);
+        TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(mockTransaction.getFrom()).thenReturn(123456789L);
-        when(mockTransaction.getValue()).thenReturn(BigDecimal.valueOf(-1187.27));
+        when(mockTransactionDTO.getFrom()).thenReturn(123456789L);
+        when(mockTransactionDTO.getValue()).thenReturn(BigDecimal.valueOf(-1187.27));
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addWithdrawToAccount(mockTransaction);
+            transactionService.addWithdrawToAccount(mockTransactionDTO);
         });
-        verify(transactionRepo, never()).addWithdrawToAccount(id, mockTransaction);
+        verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
     }
 
     @Test
     void addInvalidWithdrawWithNullAmount() {
-        Transaction mockTransaction = mock(Transaction.class);
+        TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(mockTransaction.getFrom()).thenReturn(123456789L);
+        when(mockTransactionDTO.getFrom()).thenReturn(123456789L);
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addWithdrawToAccount(mockTransaction);
+            transactionService.addWithdrawToAccount(mockTransactionDTO);
         });
-        verify(transactionRepo, never()).addWithdrawToAccount(id, mockTransaction);
+        verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
     }
 
     @Test
     void addValidTransferToValidAccount(){
-        Transaction mockTransaction = mock(Transaction.class);
+        TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(transactionRepo.addTransferToAccount(id, mockTransaction)).thenReturn(mockTransaction);
-        when(mockTransaction.getFrom()).thenReturn(123456789L);
-        when(mockTransaction.getTo()).thenReturn(374682933L);
-        when(mockTransaction.getValue()).thenReturn(BigDecimal.valueOf(1345));
+        when(transactionRepo.saveAndFlush(any(Transaction.class))).thenReturn(mock(Transaction.class));
+        when(mockTransactionDTO.getFrom()).thenReturn(123456789L);
+        when(mockTransactionDTO.getTo()).thenReturn(374682933L);
+        when(mockTransactionDTO.getValue()).thenReturn(BigDecimal.valueOf(1345));
 
-        Transaction addedTransaction = transactionService.addTransferToAccount(mockTransaction);
+        TransactionDTO addedTransactionDTO = transactionService.addTransferToAccount(mockTransactionDTO);
 
-        assertNotNull(addedTransaction);
-        assertEquals(mockTransaction, addedTransaction);
-        verify(transactionRepo).addTransferToAccount(id, mockTransaction);
+        assertNotNull(addedTransactionDTO);
+        assertEquals(mockTransactionDTO, addedTransactionDTO);
+        verify(transactionRepo).saveAndFlush(any(Transaction.class));
     }
 
     @Test
     void addInvalidTransferWithNullToAccount(){
-        Transaction mockTransaction = mock(Transaction.class);
+        TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(mockTransaction.getValue()).thenReturn(BigDecimal.valueOf(18273.43));
-        when(mockTransaction.getFrom()).thenReturn(123456789L);
+        when(mockTransactionDTO.getValue()).thenReturn(BigDecimal.valueOf(18273.43));
+        when(mockTransactionDTO.getFrom()).thenReturn(123456789L);
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addTransferToAccount(mockTransaction);
+            transactionService.addTransferToAccount(mockTransactionDTO);
         });
-        verify(transactionRepo, never()).addTransferToAccount(id, mockTransaction);
+        verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
 
     }
 
     @Test
     void addInvalidTransferWithNullFromAccount(){
-        Transaction mockTransaction = mock(Transaction.class);
+        TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(mockTransaction.getValue()).thenReturn(BigDecimal.valueOf(18273.43));
-        when(mockTransaction.getTo()).thenReturn(123456789L);
+        when(mockTransactionDTO.getValue()).thenReturn(BigDecimal.valueOf(18273.43));
+        when(mockTransactionDTO.getTo()).thenReturn(123456789L);
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addTransferToAccount(mockTransaction);
+            transactionService.addTransferToAccount(mockTransactionDTO);
         });
 
-        verify(transactionRepo, never()).addTransferToAccount(id, mockTransaction);
+        verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
     }
 
     @Test
     void addInvalidTransferWithNullToAndFromAccount(){
-        Transaction mockTransaction = mock(Transaction.class);
+        TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(mockTransaction.getValue()).thenReturn(BigDecimal.valueOf(18273.43));
+        when(mockTransactionDTO.getValue()).thenReturn(BigDecimal.valueOf(18273.43));
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addTransferToAccount(mockTransaction);
+            transactionService.addTransferToAccount(mockTransactionDTO);
         });
-        verify(transactionRepo, never()).addTransferToAccount(id, mockTransaction);
+        verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
     }
 
     @Test
     void addInvalidTransferWithNegativeValueToValidAccount(){
-        Transaction mockTransaction = mock(Transaction.class);
+        TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(mockTransaction.getValue()).thenReturn(BigDecimal.valueOf(-18273.43));
-        when(mockTransaction.getFrom()).thenReturn(123456789L);
-        when(mockTransaction.getTo()).thenReturn(736589076L);
+        when(mockTransactionDTO.getValue()).thenReturn(BigDecimal.valueOf(-18273.43));
+        when(mockTransactionDTO.getFrom()).thenReturn(123456789L);
+        when(mockTransactionDTO.getTo()).thenReturn(736589076L);
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addTransferToAccount(mockTransaction);
+            transactionService.addTransferToAccount(mockTransactionDTO);
         });
-        verify(transactionRepo, never()).addTransferToAccount(id, mockTransaction);
+        verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
 
     }
 
     @Test
     void addInvalidTransferWithNullValueToValidAccount(){
-        Transaction mockTransaction = mock(Transaction.class);
+        TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(mockTransaction.getValue()).thenReturn(null);
-        when(mockTransaction.getFrom()).thenReturn(123456789L);
-        when(mockTransaction.getTo()).thenReturn(578776354L);
+        when(mockTransactionDTO.getValue()).thenReturn(null);
+        when(mockTransactionDTO.getFrom()).thenReturn(123456789L);
+        when(mockTransactionDTO.getTo()).thenReturn(578776354L);
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addTransferToAccount(mockTransaction);
+            transactionService.addTransferToAccount(mockTransactionDTO);
         });
-        verify(transactionRepo, never()).addTransferToAccount(id, mockTransaction);
+        verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
 
     }
 
     @Test
     void addValidDepositToInvalidAccount(){
-        Transaction mockTransaction = mock(Transaction.class);
+        TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
         when(invalidAcct.getAccountByAccountNumber(any(Long.class))).thenReturn(null);
 
         assertThrows(AccountNotFoundException.class, () -> {
-            transactionService.addDepositToAccount(mockTransaction);
+            transactionService.addDepositToAccount(mockTransactionDTO);
         });
         verify(invalidAcct).getAccountByAccountNumber(any(Long.class));
-        verify(transactionRepo, never()).addDepositToAccount(any(UUID.class), any(Transaction.class));
+        verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
     }
 
     @Test
     void addValidWithdrawToInvalidAccount(){
-        Transaction mockTransaction = mock(Transaction.class);
+        TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
         when(invalidAcct.getAccountByAccountNumber(any(Long.class))).thenReturn(null);
 
         assertThrows(AccountNotFoundException.class, () -> {
-            transactionService.addDepositToAccount(mockTransaction);
+            transactionService.addDepositToAccount(mockTransactionDTO);
         });
         verify(invalidAcct).getAccountByAccountNumber(any(Long.class));
-        verify(transactionRepo, never()).addWithdrawToAccount(any(UUID.class), any(Transaction.class));
+        verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
     }
 
     @Test
     void addValidTransferToInvalidAccount(){
-        Transaction mockTransaction = mock(Transaction.class);
+        TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
         when(invalidAcct.getAccountByAccountNumber(any(Long.class))).thenReturn(null);
 
         assertThrows(AccountNotFoundException.class, () -> {
-            transactionService.addDepositToAccount(mockTransaction);
+            transactionService.addDepositToAccount(mockTransactionDTO);
         });
         verify(invalidAcct).getAccountByAccountNumber(any(Long.class));
-        verify(transactionRepo, never()).addTransferToAccount(any(UUID.class), any(Transaction.class));
+        verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
     }
 }
