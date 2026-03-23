@@ -92,7 +92,7 @@ public class TransactionServiceTest {
 //        when(mockTransaction.getDate()).transactionIdhenReturn(LocalDateTime.of(2026,2,14,13,0));
         when(transactionRepo.addDepositToAccount(id, mockTransaction)).thenReturn(mockTransaction);
 
-        Transaction addedTransaction = transactionService.addDepositToAccount(id, mockTransaction);
+        Transaction addedTransaction = transactionService.addDepositToAccount(mockTransaction);
 
         assertNotNull(addedTransaction);
         assertEquals(transactionId, addedTransaction.getId());
@@ -108,7 +108,7 @@ public class TransactionServiceTest {
         when(mockTransaction.getFrom()).thenReturn(mock(Account.class));
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addDepositToAccount(id, mockTransaction);
+            transactionService.addDepositToAccount(mockTransaction);
         });
 
         verify(transactionRepo, never()).addDepositToAccount(id, mockTransaction);
@@ -120,7 +120,7 @@ public class TransactionServiceTest {
         UUID transactionId = UUID.randomUUID();
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addDepositToAccount(id, mockTransaction);
+            transactionService.addDepositToAccount(mockTransaction);
         });
 
         verify(transactionRepo, never()).addDepositToAccount(id, mockTransaction);
@@ -135,7 +135,7 @@ public class TransactionServiceTest {
         when(mockTransaction.getTo()).thenReturn(mock(Account.class));
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addDepositToAccount(id, mockTransaction);
+            transactionService.addDepositToAccount(mockTransaction);
         });
 
         verify(transactionRepo, never()).addDepositToAccount(id, mockTransaction);
@@ -149,7 +149,7 @@ public class TransactionServiceTest {
         when(mockTransaction.getTo()).thenReturn(mock(Account.class));
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addDepositToAccount(id, mockTransaction);
+            transactionService.addDepositToAccount(mockTransaction);
         });
 
         verify(transactionRepo, never()).addDepositToAccount(id, mockTransaction);
@@ -167,7 +167,7 @@ public class TransactionServiceTest {
         when(mockTransaction.getFrom()).thenReturn(mock(Account.class));
         when(transactionRepo.addWithdrawToAccount(id, mockTransaction)).thenReturn(mockTransaction);
 
-        Transaction addedTransaction = transactionService.addWithdrawToAccount(id, mockTransaction);
+        Transaction addedTransaction = transactionService.addWithdrawToAccount(mockTransaction);
 
         assertNotNull(addedTransaction);
         assertEquals(mockTransaction, addedTransaction);
@@ -182,7 +182,7 @@ public class TransactionServiceTest {
         when(mockTransaction.getTo()).thenReturn(mock(Account.class));
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addWithdrawToAccount(id, mockTransaction);
+            transactionService.addWithdrawToAccount(mockTransaction);
         });
         verify(transactionRepo, never()).addWithdrawToAccount(id, mockTransaction);
     }
@@ -193,7 +193,7 @@ public class TransactionServiceTest {
         UUID transactionId = UUID.randomUUID();
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addWithdrawToAccount(id, mockTransaction);
+            transactionService.addWithdrawToAccount(mockTransaction);
         });
         verify(transactionRepo, never()).addWithdrawToAccount(id, mockTransaction);
     }
@@ -207,7 +207,7 @@ public class TransactionServiceTest {
         when(mockTransaction.getValue()).thenReturn(BigDecimal.valueOf(-1187.27));
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addWithdrawToAccount(id, mockTransaction);
+            transactionService.addWithdrawToAccount(mockTransaction);
         });
         verify(transactionRepo, never()).addWithdrawToAccount(id, mockTransaction);
     }
@@ -220,7 +220,7 @@ public class TransactionServiceTest {
         when(mockTransaction.getFrom()).thenReturn(mock(Account.class));
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addWithdrawToAccount(id, mockTransaction);
+            transactionService.addWithdrawToAccount(mockTransaction);
         });
         verify(transactionRepo, never()).addWithdrawToAccount(id, mockTransaction);
     }
@@ -235,7 +235,7 @@ public class TransactionServiceTest {
         when(mockTransaction.getTo()).thenReturn(mock(Account.class));
         when(mockTransaction.getValue()).thenReturn(BigDecimal.valueOf(1345));
 
-        Transaction addedTransaction = transactionService.addTransferToAccount(id, mockTransaction);
+        Transaction addedTransaction = transactionService.addTransferToAccount(mockTransaction);
 
         assertNotNull(addedTransaction);
         assertEquals(mockTransaction, addedTransaction);
@@ -251,7 +251,7 @@ public class TransactionServiceTest {
         when(mockTransaction.getFrom()).thenReturn(mock(Account.class));
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addTransferToAccount(id, mockTransaction);
+            transactionService.addTransferToAccount(mockTransaction);
         });
         verify(transactionRepo, never()).addTransferToAccount(id, mockTransaction);
 
@@ -266,7 +266,7 @@ public class TransactionServiceTest {
         when(mockTransaction.getTo()).thenReturn(mock(Account.class));
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addTransferToAccount(id, mockTransaction);
+            transactionService.addTransferToAccount(mockTransaction);
         });
 
         verify(transactionRepo, never()).addTransferToAccount(id, mockTransaction);
@@ -280,7 +280,7 @@ public class TransactionServiceTest {
         when(mockTransaction.getValue()).thenReturn(BigDecimal.valueOf(18273.43));
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addTransferToAccount(id, mockTransaction);
+            transactionService.addTransferToAccount(mockTransaction);
         });
         verify(transactionRepo, never()).addTransferToAccount(id, mockTransaction);
     }
@@ -295,7 +295,7 @@ public class TransactionServiceTest {
         when(mockTransaction.getTo()).thenReturn(mock(Account.class));
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addTransferToAccount(id, mockTransaction);
+            transactionService.addTransferToAccount(mockTransaction);
         });
         verify(transactionRepo, never()).addTransferToAccount(id, mockTransaction);
 
@@ -311,7 +311,7 @@ public class TransactionServiceTest {
         when(mockTransaction.getTo()).thenReturn(mock(Account.class));
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addTransferToAccount(id, mockTransaction);
+            transactionService.addTransferToAccount(mockTransaction);
         });
         verify(transactionRepo, never()).addTransferToAccount(id, mockTransaction);
 
@@ -324,7 +324,7 @@ public class TransactionServiceTest {
 
         when(invalidAcct.getAccountById(any(UUID.class))).thenReturn(null);
 
-        Transaction addedTransaction = transactionService.addDepositToAccount(id, mockTransaction);
+        Transaction addedTransaction = transactionService.addDepositToAccount(mockTransaction);
 
         assertNull(addedTransaction);
         verify(invalidAcct).getAccountById(any(UUID.class));
@@ -338,7 +338,7 @@ public class TransactionServiceTest {
 
         when(invalidAcct.getAccountById(any(UUID.class))).thenReturn(null);
 
-        Transaction addedTransaction = transactionService.addWithdrawToAccount(id, mockTransaction);
+        Transaction addedTransaction = transactionService.addWithdrawToAccount(mockTransaction);
 
         assertNull(addedTransaction);
         verify(invalidAcct).getAccountById(any(UUID.class));
@@ -352,7 +352,7 @@ public class TransactionServiceTest {
 
         when(invalidAcct.getAccountById(any(UUID.class))).thenReturn(null);
 
-        Transaction addedTransaction = transactionService.addTransferToAccount(id, mockTransaction);
+        Transaction addedTransaction = transactionService.addTransferToAccount(mockTransaction);
 
         assertNull(addedTransaction);
         verify(invalidAcct).getAccountById(any(UUID.class));
