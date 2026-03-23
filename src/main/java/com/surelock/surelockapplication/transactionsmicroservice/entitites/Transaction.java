@@ -11,8 +11,8 @@ public class Transaction {
     public UUID id;
     public LocalDateTime date;
     public String type;
-    public Account from;
-    public Account to;
+    public Long from;
+    public Long to;
     public BigDecimal value;
 
     Transaction(){}
@@ -41,19 +41,19 @@ public class Transaction {
         this.type = type;
     }
 
-    public Account getFrom() {
+    public Long getFrom() {
         return from;
     }
 
-    public void setFrom(Account from) {
+    public void setFrom(Long from) {
         this.from = from;
     }
 
-    public Account getTo() {
+    public Long getTo() {
         return to;
     }
 
-    public void setTo(Account to) {
+    public void setTo(Long to) {
         this.to = to;
     }
 
