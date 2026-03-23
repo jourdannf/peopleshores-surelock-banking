@@ -1,5 +1,6 @@
 package com.surelock.surelockapplication.transactionsmicroservice.services;
 
+import com.surelock.surelockapplication.accountsmicroservice.services.AccountService;
 import com.surelock.surelockapplication.transactionsmicroservice.repos.TransactionRepository;
 import com.surelock.surelockapplication.transactionsmicroservice.entitites.Transaction;
 
@@ -7,7 +8,7 @@ import java.util.List;
 import java.util.UUID;
 
 public class LocalTransactionService implements TransactionService{
-    public LocalTransactionService(TransactionRepository transactionRepository){
+    public LocalTransactionService(TransactionRepository transactionRepository, AccountService accountService){
 
     }
 

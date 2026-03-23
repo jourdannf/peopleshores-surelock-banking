@@ -2,6 +2,7 @@ package com.surelock.surelockapplication.servicetests;
 
 import com.surelock.surelockapplication.accountsmicroservice.entitites.Account;
 import com.surelock.surelockapplication.accountsmicroservice.services.AccountService;
+import com.surelock.surelockapplication.customexceptions.AccountNotFoundException;
 import com.surelock.surelockapplication.transactionsmicroservice.repos.TransactionRepository;
 import com.surelock.surelockapplication.transactionsmicroservice.entitites.Transaction;
 import com.surelock.surelockapplication.transactionsmicroservice.services.LocalTransactionService;
@@ -36,7 +37,7 @@ public class TransactionServiceTest {
     void setup(){
         id = UUID.randomUUID();
 
-        transactionService = new LocalTransactionService(transactionRepo);
+        transactionService = new LocalTransactionService(transactionRepo, invalidAcct);
     }
 
     @Test
@@ -324,9 +325,9 @@ public class TransactionServiceTest {
 
         when(invalidAcct.getAccountByAccountNumber(any(Long.class))).thenReturn(null);
 
-        Transaction addedTransaction = transactionService.addDepositToAccount(mockTransaction);
-
-        assertNull(addedTransaction);
+        assertThrows(AccountNotFoundException.class, () -> {
+            transactionService.addDepositToAccount(mockTransaction);
+        });
         verify(invalidAcct).getAccountByAccountNumber(any(Long.class));
         verify(transactionRepo, never()).addDepositToAccount(any(UUID.class), any(Transaction.class));
     }
@@ -338,9 +339,9 @@ public class TransactionServiceTest {
 
         when(invalidAcct.getAccountByAccountNumber(any(Long.class))).thenReturn(null);
 
-        Transaction addedTransaction = transactionService.addWithdrawToAccount(mockTransaction);
-
-        assertNull(addedTransaction);
+        assertThrows(AccountNotFoundException.class, () -> {
+            transactionService.addDepositToAccount(mockTransaction);
+        });
         verify(invalidAcct).getAccountByAccountNumber(any(Long.class));
         verify(transactionRepo, never()).addWithdrawToAccount(any(UUID.class), any(Transaction.class));
     }
@@ -352,9 +353,9 @@ public class TransactionServiceTest {
 
         when(invalidAcct.getAccountByAccountNumber(any(Long.class))).thenReturn(null);
 
-        Transaction addedTransaction = transactionService.addTransferToAccount(mockTransaction);
-
-        assertNull(addedTransaction);
+        assertThrows(AccountNotFoundException.class, () -> {
+            transactionService.addDepositToAccount(mockTransaction);
+        });
         verify(invalidAcct).getAccountByAccountNumber(any(Long.class));
         verify(transactionRepo, never()).addTransferToAccount(any(UUID.class), any(Transaction.class));
     }
