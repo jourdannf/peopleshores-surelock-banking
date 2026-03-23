@@ -64,7 +64,7 @@ public class TransactionServiceTest {
 
     @Test
     void getAllTransactionsWithUnknownAccount(){
-        when(invalidAcct.getAccountById(id)).thenReturn(null);
+        when(invalidAcct.getAccountByAccountNumber(123456789L)).thenReturn(null);
 
 //        when(transactionRepo.getAllTransactionsByAccount(id)).thenThrow(new EntityNotFoundException());
 
@@ -322,12 +322,12 @@ public class TransactionServiceTest {
         Transaction mockTransaction = mock(Transaction.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(invalidAcct.getAccountById(any(UUID.class))).thenReturn(null);
+        when(invalidAcct.getAccountByAccountNumber(any(Long.class))).thenReturn(null);
 
         Transaction addedTransaction = transactionService.addDepositToAccount(mockTransaction);
 
         assertNull(addedTransaction);
-        verify(invalidAcct).getAccountById(any(UUID.class));
+        verify(invalidAcct).getAccountByAccountNumber(any(Long.class));
         verify(transactionRepo, never()).addDepositToAccount(any(UUID.class), any(Transaction.class));
     }
 
@@ -336,12 +336,12 @@ public class TransactionServiceTest {
         Transaction mockTransaction = mock(Transaction.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(invalidAcct.getAccountById(any(UUID.class))).thenReturn(null);
+        when(invalidAcct.getAccountByAccountNumber(any(Long.class))).thenReturn(null);
 
         Transaction addedTransaction = transactionService.addWithdrawToAccount(mockTransaction);
 
         assertNull(addedTransaction);
-        verify(invalidAcct).getAccountById(any(UUID.class));
+        verify(invalidAcct).getAccountByAccountNumber(any(Long.class));
         verify(transactionRepo, never()).addWithdrawToAccount(any(UUID.class), any(Transaction.class));
     }
 
@@ -350,12 +350,12 @@ public class TransactionServiceTest {
         Transaction mockTransaction = mock(Transaction.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(invalidAcct.getAccountById(any(UUID.class))).thenReturn(null);
+        when(invalidAcct.getAccountByAccountNumber(any(Long.class))).thenReturn(null);
 
         Transaction addedTransaction = transactionService.addTransferToAccount(mockTransaction);
 
         assertNull(addedTransaction);
-        verify(invalidAcct).getAccountById(any(UUID.class));
+        verify(invalidAcct).getAccountByAccountNumber(any(Long.class));
         verify(transactionRepo, never()).addTransferToAccount(any(UUID.class), any(Transaction.class));
     }
 }
