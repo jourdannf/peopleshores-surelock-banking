@@ -1,26 +1,36 @@
-package com.surelock.surelockapplication.customersmicroservice.entitites;
+package com.surelock.surelockapplication.customersmicroservice.entities;
+import com.surelock.surelockapplication.accountsmicroservice.entities.Account;
 import java.util.Collections;
 import java.util.List;
+import java.util.UUID;
 
-public class Customer {
+public class CustomerDTO {
+    UUID id;
     String firstName;
     String lastName;
-    List<String> accounts; // TO-DO: should be Account type
-//    List<String> transactions; // TO-DO: should be Transaction type
+    List<Account> accounts;
 
-    public Customer (String firstName, String lastName, List<String> accounts) {
+    public CustomerDTO(UUID id, String firstName, String lastName, List<Account> accounts) {
+        this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
         this.accounts = accounts;
     }
 
-    public Customer (String firstName, String lastName) {
+    public CustomerDTO(UUID id, String firstName, String lastName) {
+        this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
         this.accounts = Collections.emptyList();
     }
 
-    // empty constructor, jackson json
+    public CustomerDTO() {}
+
+    public UUID getId() { return id; }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
 
     public String getFirstName() {
         return firstName;
@@ -38,11 +48,11 @@ public class Customer {
         this.lastName = lastName;
     }
 
-    public List<String> getAccounts() {
+    public List<Account> getAccounts() {
         return accounts;
     }
 
-    public void setAccounts(List<String> accounts) {
+    public void setAccounts(List<Account> accounts) {
         this.accounts = accounts;
     }
 

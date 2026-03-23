@@ -1,9 +1,6 @@
 package com.surelock.surelockapplication.customersmicroservice.repos;
-import com.surelock.surelockapplication.customersmicroservice.entitites.Customer;
-import java.util.List;
+import com.surelock.surelockapplication.customersmicroservice.entities.CustomerEntity;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.UUID;
 
-public interface CustomerRepo {
-    List<Customer> getAllAccounts();
-    Customer findAccountById(int id);
-    void saveAccount(String account); // TO-DO: should be Account type
-}
+public interface CustomerRepo extends JpaRepository<CustomerEntity, UUID>{ }
