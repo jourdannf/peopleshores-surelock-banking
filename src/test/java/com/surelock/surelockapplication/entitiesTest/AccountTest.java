@@ -2,13 +2,40 @@ package com.surelock.surelockapplication.entitiesTest;
 
 import com.surelock.surelockapplication.accountsmicroservice.entitites.Account;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mock;
 
 import java.math.BigDecimal;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.mockito.Mockito.when;
 
-public class EntitiesTest {
+public class AccountTest {
+
+    @Mock
+    private CustomerInterface mockCustomer;
+
+    @Test
+    void testGetIDDelegation() {
+        when(mockCustomer.getId()).thenReturn(100L);
+
+        Account account = new Account(mockCustomer);
+
+        assertEquals(100L, account.getID());
+    }
+
+    @Test
+    void testGetAccountDelegation() {
+        Account account = new Account();
+        account.setName();
+        account.setBalance(BigDecimal.TEN);
+        account.setSortCode("123-123");
+
+        assertEquals(100L, account.getAccountNumber());
+        assertEquals(BigDecimal.TEN, account.getBalance());
+        assertEquals(BigDecimal.TEN, account.getSortCode());
+    }
+
 
     @Test
     void withdrawalMethod() {
@@ -23,7 +50,7 @@ public class EntitiesTest {
     }
 
     @Test
-    void depositMethod() {
+    void shouldDepositMoney() {
         Account account = new Account();
         account.setBalance(BigDecimal.valueOf(500.00));
 

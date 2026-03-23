@@ -1,23 +1,26 @@
 package com.surelock.surelockapplication.accountsmicroservice.entitites;
 
+import jakarta.persistence.Entity;
+
 import java.math.BigDecimal;
 
+@Entity
 public class Account {
-    private String name;
+    private final CustomerIdentity customerIdentity;
     private Long accountNumber;
     private String sortCode;
     private BigDecimal balance;
     private BigDecimal overdraftLimit;
 
-    public Account() {
-    }
+    public Account() {}
 
-    public Account(String name, Long accountNumber, String sortCode, BigDecimal balance) {
-        this.name = name;
+
+    public Account(CustomerIdentity customerIdentity, Long accountNumber, String sortCode, BigDecimal balance) {
+        this.customerIdentity = customerIdentity;
         this.accountNumber = accountNumber;
         this.sortCode = sortCode;
         this.balance = balance;
-        this.overdraftLimit = BigDecimal.valueOf(500.00);
+        this.overdraftLimit = BigDecimal.valueOf(-500.00);
 
     }
 
@@ -29,13 +32,13 @@ public class Account {
         this.balance = balance;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
+//    public String getName() {
+//        return name;
+//    }
+//
+//    public void setName(String name) {
+//        this.name = name;
+//    }
 
     public Long getAccountNumber() {
         return accountNumber;
@@ -61,17 +64,21 @@ public class Account {
     }
 
     public void deposit(BigDecimal amount) {
-        balance = balance.add(amount);
+        this.balance = balance.add(amount);
     }
 
     public void withdraw(BigDecimal amount) {
-        balance = balance.subtract(amount);
+        if (this.balance.subtract(amount).compareTo(overdraftLimit) <= 0) {
+            throw new IllegalStateException("Insufficient balance");
+        }
+
+        this.balance = this.balance.subtract(amount);
     }
 
     @Override
     public String toString() {
         return "Account{" +
-                "name='" + name + '\'' +
+                "name='" + customer.getName() + '\'' +
                 ", accountNumber=" + accountNumber +
                 ", sortCode='" + sortCode + '\'' +
                 ", Balance=" + balance +
