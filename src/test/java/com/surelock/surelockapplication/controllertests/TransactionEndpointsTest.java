@@ -1,0 +1,215 @@
+package com.surelock.surelockapplication.controllertests;
+
+import com.surelock.surelockapplication.accountsmicroservice.entitites.Account;
+import com.surelock.surelockapplication.transactionsmicroservice.controllers.TransactionController;
+import com.surelock.surelockapplication.transactionsmicroservice.entitites.Transaction;
+import com.surelock.surelockapplication.transactionsmicroservice.services.TransactionService;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.web.servlet.MockMvc;
+//import org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+import java.util.UUID;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+@ExtendWith(SpringExtension.class)
+@Import(TransactionController.class)
+@WebMvcTest(TransactionController.class)
+public class TransactionEndpointsTest {
+    @Autowired
+    private MockMvc mockMvc;
+
+    @MockitoBean
+    TransactionService transactionService;
+
+    @Value("${sort_code}")
+    private String sortCode;
+
+//    @Test
+//    void getAllTransactionsNoHistory() {
+//        try{
+//
+//            mockMvc.perform(get("/transaction"))
+//                    .andExpect(MockMvcResultMatchers.status().isOk())
+//                    .andExpect(MockMvcResultMatchers.jsonPath());
+//
+//        } catch (Exception e) {
+//            throw new RuntimeException(e);
+//        }
+//    }
+
+    //You may never have to make a get request or need a getTransactions method in the service
+    //bc the JPA would handle making that connection for you
+
+    @Test
+    void makeNewDeposit(){
+
+        Transaction addedTransaction = mock(Transaction.class);
+        UUID transactionId = UUID.randomUUID();
+        Account fakeAccount = mock(Account.class);
+        when(fakeAccount.getId()).thenReturn(123456789);
+
+        when(addedTransaction.getType()).thenReturn("DEPOSIT");
+        when(addedTransaction.getId()).thenReturn(transactionId);
+        when(addedTransaction.getTo()).thenReturn(fakeAccount.getId());
+        when(transactionService.addDepositToAccount(any(UUID.class), any(Transaction.class))).thenReturn(addedTransaction);
+
+        try {
+            mockMvc.perform(post("/transaction") // need to import sort code somehow
+                    .content("""
+                            {
+                            "type": "DEPOSIT",
+                            "fromAccount": null,
+                            "fromAccountSortCode": null,
+                            "toAccount":123456789,
+                            "toAccountSortCode":${sort_code},
+                            "amount":150.00
+                            }
+                            """)
+                    .accept(MediaType.APPLICATION_JSON)
+                    .contentType(MediaType.APPLICATION_JSON))
+                    .andExpect(status().isCreated())
+                    .andExpect(jsonPath("id").value(transactionId))
+                    .andExpect(jsonPath("type").value("DEPOSIT"))
+                    .andExpect(jsonPath("toAccount").value(123456789));
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Test
+    void makeNewDepositWithNoAccount() {
+
+        when(transactionService.addDepositToAccount(any(UUID.class), any(Transaction.class))).thenThrow(new IllegalArgumentException("Account this money is being deposited to should not be null"));
+
+        try {
+            mockMvc.perform(post("/transaction")
+                            .content("""
+                            {
+                            "type": "DEPOSIT",
+                            "fromAccount": null,
+                            "fromAccountSortCode": null,
+                            "toAccount":null,
+                            "toAccountSortCode":${sort_code},
+                            "amount":150.00
+                            }
+                            """)
+                            .accept(MediaType.APPLICATION_JSON)
+                            .contentType(MediaType.APPLICATION_JSON))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(content().string("Account this money is being deposited to should not be null"));
+
+            verify(transactionService).addDepositToAccount(any(UUID.class), any(Transaction.class));
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Test
+    void makeNewDepositWithNoContent() {
+
+
+        try {
+            mockMvc.perform(post("/transaction")
+                            .accept(MediaType.APPLICATION_JSON))
+                    .andExpect(status().isBadRequest())
+
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Test
+    void makeNewDepositWithFromAccount() {
+
+        when(transactionService.addDepositToAccount(any(UUID.class), any(Transaction.class))).thenThrow(new IllegalArgumentException("This transaction should have null values for fromAccount argument"));
+
+        try {
+            mockMvc.perform(post("/transaction")
+                            .content("""
+                            {
+                            "type": "DEPOSIT",
+                            "fromAccount": 789456123,
+                            "fromAccountSortCode": 457812487,
+                            "toAccount":123456789,
+                            "toAccountSortCode":${sort_code},
+                            "amount":150.00
+                            }
+                            """)
+                            .accept(MediaType.APPLICATION_JSON)
+                            .contentType(MediaType.APPLICATION_JSON))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(content().string("This transaction should have null values for fromAccount argument"));
+
+            verify(transactionService).addDepositToAccount(any(UUID.class), any(Transaction.class));
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Test
+    void makeNewDepositWithNegativeValue() {
+
+        when(transactionService.addDepositToAccount(any(UUID.class), any(Transaction.class))).thenThrow(new IllegalArgumentException("Please make a request with a positive amount value"));
+
+        try {
+            mockMvc.perform(post("/transaction")
+                            .content("""
+                            {
+                            "type": "DEPOSIT",
+                            "fromAccount": null,
+                            "fromAccountSortCode": null,
+                            "toAccount":123456789,
+                            "toAccountSortCode":${sort_code},
+                            "amount":150.00
+                            }
+                            """)
+                            .accept(MediaType.APPLICATION_JSON)
+                            .contentType(MediaType.APPLICATION_JSON))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(content().string("Please make a request with a positive amount value"));
+
+            verify(transactionService).addDepositToAccount(any(UUID.class), any(Transaction.class));
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Test
+    void makeNewDepositWithWrongType() {
+
+        try {
+            mockMvc.perform(post("/transaction")
+                            .content("""
+                            {
+                            "type": "TYPE",
+                            "fromAccount": null,
+                            "fromAccountSortCode": null,
+                            "toAccount":123456789,
+                            "toAccountSortCode":${sort_code},
+                            "amount":150.00
+                            }
+                            """)
+                            .accept(MediaType.APPLICATION_JSON)
+                            .contentType(MediaType.APPLICATION_JSON))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(content().string("This request is of an invalid type"));
+
+            verify(transactionService).addDepositToAccount(any(UUID.class), any(Transaction.class));
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+}
