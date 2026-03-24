@@ -24,9 +24,9 @@ public class Account implements Serializable {
     @Value("${sort_code}")
     private String sortCode;
 
-    @OneToMany(cascade= CascadeType.ALL)
-    @JoinColumn(name="accountNumber")
-    private List<Transaction> transactions = new ArrayList<>();
+//    @OneToMany(cascade= CascadeType.ALL)
+//    @JoinColumn(name="accountNumber")
+//    private List<Transaction> transactions = new ArrayList<>();
 
     public Account() {
     }
@@ -114,11 +114,11 @@ public class Account implements Serializable {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Account account = (Account) o;
-        return Objects.equals(accHolder, account.accHolder) && Objects.equals(accountNumber, account.accountNumber) && Objects.equals(accName, account.accName) && Objects.equals(balance, account.balance) && Objects.equals(overdraftLimit, account.overdraftLimit) && Objects.equals(sortCode, account.sortCode) && Objects.equals(transactions, account.transactions);
+        return Objects.equals(accHolder, account.accHolder) && Objects.equals(accountNumber, account.accountNumber) && Objects.equals(accName, account.accName) && Objects.equals(balance, account.balance) && Objects.equals(overdraftLimit, account.overdraftLimit) && Objects.equals(sortCode, account.sortCode);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(accHolder, accountNumber, accName, balance, overdraftLimit, sortCode, transactions);
+        return Objects.hash(accHolder, accountNumber, accName, balance, overdraftLimit, sortCode);
     }
 }
