@@ -108,8 +108,8 @@ public class TransactionEndpointsTest {
                             """)
                             .accept(MediaType.APPLICATION_JSON)
                             .contentType(MediaType.APPLICATION_JSON))
-                    .andExpect(status().isBadRequest());
-//                    .andExpect(content().string(containsString("Account this money is being deposited to should not be null")));
+                    .andExpect(status().isBadRequest())
+                    .andExpect(status().reason(containsString("Account this money is being deposited to should not be null")));
 
             verify(transactionService).addDepositToAccount(any(TransactionDTO.class));
         } catch (Exception e) {
@@ -137,8 +137,8 @@ public class TransactionEndpointsTest {
                             """)
                             .accept(MediaType.APPLICATION_JSON)
                             .contentType(MediaType.APPLICATION_JSON))
-                    .andExpect(status().isNotFound());
-//                    .andExpect(content().string("Account this money is being deposited to does not exist"));
+                    .andExpect(status().isNotFound())
+                    .andExpect(status().reason("Account this money is being deposited to does not exist"));
 
             verify(transactionService).addDepositToAccount(any(TransactionDTO.class));
         } catch (Exception e) {
@@ -179,8 +179,8 @@ public class TransactionEndpointsTest {
                             """)
                             .accept(MediaType.APPLICATION_JSON)
                             .contentType(MediaType.APPLICATION_JSON))
-                    .andExpect(status().isBadRequest());
-//                    .andExpect(content().string("This transaction should have null values for fromAccount argument"));
+                    .andExpect(status().isBadRequest())
+                    .andExpect(status().reason("This transaction should have null values for fromAccount argument"));
 
             verify(transactionService).addDepositToAccount(any(TransactionDTO.class));
         } catch (Exception e) {
@@ -208,8 +208,8 @@ public class TransactionEndpointsTest {
                             """)
                             .accept(MediaType.APPLICATION_JSON)
                             .contentType(MediaType.APPLICATION_JSON))
-                    .andExpect(status().isBadRequest());
-//                    .andExpect(content().string("Please make a request with a positive amount value"));
+                    .andExpect(status().isBadRequest())
+                    .andExpect(status().reason("Please make a request with a positive amount value"));
 
             verify(transactionService).addDepositToAccount(any(TransactionDTO.class));
         } catch (Exception e) {
@@ -235,8 +235,8 @@ public class TransactionEndpointsTest {
                             """)
                             .accept(MediaType.APPLICATION_JSON)
                             .contentType(MediaType.APPLICATION_JSON))
-                    .andExpect(status().isBadRequest());
-//                    .andExpect(content().string("This request is of an invalid type"));
+                    .andExpect(status().isBadRequest())
+                    .andExpect(status().reason("This request is of an invalid type"));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -250,7 +250,7 @@ public class TransactionEndpointsTest {
             mockMvc.perform(post("/transaction")
                     .content("""
                             {
-                            "type": "TYPE",
+                            "type": "DEPOSIT",
                             "fromAccount": null,
                             "fromAccountSortCode": null,
                             "toAccount":123456789,
@@ -260,8 +260,8 @@ public class TransactionEndpointsTest {
                             """)
                     .accept(MediaType.APPLICATION_JSON)
                     .contentType(MediaType.APPLICATION_JSON))
-                    .andExpect(status().isBadRequest());
-//                    .andExpect(content().string("We're not allowed to deposit into accounts from different banks"));
+                    .andExpect(status().isBadRequest())
+                    .andExpect(status().reason("We're not allowed to deposit into accounts from different banks"));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -275,7 +275,7 @@ public class TransactionEndpointsTest {
             mockMvc.perform(post("/transaction")
                             .content("""
                             {
-                            "type": "TYPE",
+                            "type": "DEPOSIT",
                             "fromAccount": null,
                             "fromAccountSortCode": 32487937,
                             "toAccount":123456789,
@@ -286,8 +286,8 @@ public class TransactionEndpointsTest {
                             """)
                             .accept(MediaType.APPLICATION_JSON)
                             .contentType(MediaType.APPLICATION_JSON))
-                    .andExpect(status().isBadRequest());
-//                    .andExpect(content().string("Account from sort code should be null"));
+                    .andExpect(status().isBadRequest())
+                    .andExpect(status().reason("Account from sort code should be null"));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -348,8 +348,8 @@ public class TransactionEndpointsTest {
                             """)
                             .accept(MediaType.APPLICATION_JSON)
                             .contentType(MediaType.APPLICATION_JSON))
-                    .andExpect(status().isBadRequest());
-//                    .andExpect(content().string("From account must not be null"));
+                    .andExpect(status().isBadRequest())
+                    .andExpect(status().reason("From account must not be null"));
 
             verify(transactionService).addWithdrawToAccount(any(TransactionDTO.class));
         } catch (Exception e) {
@@ -362,7 +362,7 @@ public class TransactionEndpointsTest {
         TransactionDTO addedTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(transactionService.addWithdrawToAccount(any(TransactionDTO.class))).thenThrow(new IllegalArgumentException("From account sort code must not be null"));
+        when(transactionService.addWithdrawToAccount(any(TransactionDTO.class))).thenThrow(new IllegalArgumentException("From account must not be null"));
 
         try {
             mockMvc.perform(post("/transaction") // need to import sort code somehow
@@ -378,8 +378,8 @@ public class TransactionEndpointsTest {
                             """)
                             .accept(MediaType.APPLICATION_JSON)
                             .contentType(MediaType.APPLICATION_JSON))
-                    .andExpect(status().isBadRequest());
-//                    .andExpect(content().string("From account must not be null"));
+                    .andExpect(status().isBadRequest())
+                    .andExpect(status().reason("From account must not be null"));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -407,8 +407,8 @@ public class TransactionEndpointsTest {
                             """)
                             .accept(MediaType.APPLICATION_JSON)
                             .contentType(MediaType.APPLICATION_JSON))
-                    .andExpect(status().isNotFound());
-//                    .andExpect(content().string("This account doesn't exist in our system"));
+                    .andExpect(status().isNotFound())
+                    .andExpect(status().reason("This account doesn't exist in our system"));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -470,8 +470,8 @@ public class TransactionEndpointsTest {
                             """)
                             .accept(MediaType.APPLICATION_JSON)
                             .contentType(MediaType.APPLICATION_JSON))
-                    .andExpect(status().isBadRequest());
-//                    .andExpect(content().string("Neither of the accounts are from our bank"));
+                    .andExpect(status().isBadRequest())
+                    .andExpect(status().reason("Neither of the accounts are from our bank"));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -499,8 +499,8 @@ public class TransactionEndpointsTest {
                             """)
                             .accept(MediaType.APPLICATION_JSON)
                             .contentType(MediaType.APPLICATION_JSON))
-                    .andExpect(status().isNotFound());
-//                    .andExpect(content().string("The account you're trying to transfer from does not exist in our system"));
+                    .andExpect(status().isNotFound())
+                    .andExpect(status().reason("The account you're trying to transfer from does not exist in our system"));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
