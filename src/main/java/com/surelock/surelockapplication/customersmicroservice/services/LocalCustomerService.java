@@ -1,22 +1,24 @@
 package com.surelock.surelockapplication.customersmicroservice.services;
 import com.surelock.surelockapplication.customersmicroservice.entities.CustomerDTO;
+import com.surelock.surelockapplication.customersmicroservice.entities.CustomerEntity;
 import com.surelock.surelockapplication.customersmicroservice.repos.CustomerRepo;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import java.math.BigDecimal;
+import java.util.Optional;
+import java.util.UUID;
 
 public class LocalCustomerService implements CustomerService {
     private final CustomerRepo customerRepo;
-    Logger logger = LoggerFactory.getLogger(LocalCustomerService.class);
 
     public LocalCustomerService(CustomerRepo customerRepo) {
         this.customerRepo = customerRepo;
     }
 
     @Override
-    public CustomerDTO getCustomer() {
-        logger.info("Some business logic info here...");
-        return customerRepo.findById();
+    public Optional<CustomerEntity> getCustomer(UUID id) {
+        // unwrap optional here
+        // return or throw error
+        return customerRepo.findById(id);
+//        return null;
     }
 
     @Override
@@ -25,7 +27,7 @@ public class LocalCustomerService implements CustomerService {
     }
 
     @Override
-    public BigDecimal deleteCustomer() {
+    public BigDecimal deleteCustomer(UUID id) {
         return null;
     }
 }

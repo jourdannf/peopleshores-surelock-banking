@@ -1,4 +1,5 @@
 package com.surelock.surelockapplication.customersmicroservice.entities;
+import com.surelock.surelockapplication.accountsmicroservice.entitites.Account;
 import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
