@@ -7,6 +7,7 @@ public class OpenAccountRequest {
     private String accountName;
     private BigDecimal openingBalance;
 
+
     public Long getCustomerId() {
         return customerId;
     }
