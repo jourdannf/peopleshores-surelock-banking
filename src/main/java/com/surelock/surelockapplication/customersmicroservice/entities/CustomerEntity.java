@@ -14,7 +14,6 @@ import java.util.List;
 import java.util.UUID;
 
 @Entity
-
 // test these annotations before trying another way
 @Data // generates: getters/setters, toStrings, equals, and hashCode methods
 @AllArgsConstructor
