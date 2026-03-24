@@ -6,6 +6,6 @@ import org.springframework.context.ApplicationContext;
 @SpringBootApplication
 public class SurelockApplication {
     public static void main(String[] args) {
-        ApplicationContext context = SpringApplication.run(SurelockApplication.class, args);
+        SpringApplication.run(SurelockApplication.class, args);
     }
 }

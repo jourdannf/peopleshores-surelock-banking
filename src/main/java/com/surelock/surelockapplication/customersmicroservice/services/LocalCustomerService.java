@@ -1,6 +1,5 @@
 package com.surelock.surelockapplication.customersmicroservice.services;
 
-import com.surelock.surelockapplication.accountsmicroservice.services.AccountService;
 import com.surelock.surelockapplication.customersmicroservice.entities.CustomerEntity;
 import com.surelock.surelockapplication.customersmicroservice.repos.CustomerRepo;
 import org.slf4j.Logger;

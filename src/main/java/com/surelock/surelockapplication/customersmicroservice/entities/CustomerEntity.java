@@ -1,5 +1,4 @@
 package com.surelock.surelockapplication.customersmicroservice.entities;
-import com.surelock.surelockapplication.accountsmicroservice.entities.Account;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
