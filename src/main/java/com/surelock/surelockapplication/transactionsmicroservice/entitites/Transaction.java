@@ -6,4 +6,5 @@ import java.io.Serializable;
 
 @Entity
 public class Transaction implements Serializable {
+    //Need Account Service here
 }
