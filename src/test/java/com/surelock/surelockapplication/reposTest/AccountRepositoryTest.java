@@ -2,69 +2,102 @@ package com.surelock.surelockapplication.reposTest;
 
 import com.surelock.surelockapplication.accountsmicroservice.entitites.Account;
 import com.surelock.surelockapplication.accountsmicroservice.repos.AccountRepository;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import static java.math.BigDecimal.*;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
-//import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.mockito.Mockito.mock;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @DataJpaTest
-@SpringBootTest
-@ExtendWith(MockitoExtension.class)
+
 public class AccountRepositoryTest {
+
+    @Autowired
+    private TestEntityManager testEntityManager;
 
     @Autowired
     private AccountRepository repository;
 
-    @Autowired
-    private Account account;
+    @BeforeEach
+    public void BeforeEach() {
+        Account account = new Account ();
+        account.setBalance(BigDecimal.valueOf(500.00));
+        account.setAccHolder("John Doe");
+        testEntityManager.persistAndFlush(account);
+    }
 
     @Test
+//    @Disabled
     public void saveAccountAndFindById() {
-        Account acc = new Account();
-        acc.setCustomer("test");
-        acc.setBalance(BigDecimal.TEN);
-        acc.setSortCode("123-123");
-        acc.setAccountNumber(123456789L);
+        Account account = new Account();
+        account.setBalance(BigDecimal.valueOf(500.00));
+        account.setAccHolder("John Doe");
 
-        Account saved = repository.save(acc);
+        Account saved = repository.saveAndFlush(account);
 
-        Optional<Account> found = repository.findAccountById(saved.getId());
-        assertEquals(found.get(), acc);
+        Optional<Account> found = repository.findById(saved.getAccountNumber());
+//        assertTrue(found.isPresent());
+        assertThat(found.get()).isEqualTo(saved);
+//        assertEquals("John Doe", found.get().getAccHolder());
+    }
+
+    @Test
+//    @Disabled
+    public void saveAccountAndFindByAccountNumber() {
+        Account account = new Account();
+        account.setBalance(BigDecimal.valueOf(500.00));
+        account.setAccHolder("John Doe");
+
+        Account saved = repository.save(account);
+
+        Optional<Account> found = repository.findById(saved.getAccountNumber());
+
         assertTrue(found.isPresent());
-
-//        Account found = accountRepository.findById(customer.getId()).orElseThrow();
-//        assertEquals(customer.getId(), found.getID());
-
+        assertEquals("John Doe", found.get().getAccHolder());
     }
 
     @Test
     public void returnEmptyAccount() {
-        Optional<Account> found = repository.findAccountById(99L);
+        Optional<Account> found = repository.findById(99L);
         assertThat(found).isEmpty();
-
     }
 
-//    @Test
-//    public void batchInsert() {
-//        List<Account> accounts = new ArrayList<>();
-//
-//        Optional<List<Account>> batch = repository.batchInsert(accounts);
-//
-//        assertTrue(batch.isPresent(), "Optional should be present");
-//        assertTrue(batch.get().isEmpty(), "Resulting list should be empty");
-//        assertThat(batch.get()).isInstanceOf(List.class);
-//
-//    }
+    @Test
+    public void shouldReturnAllAccounts() {
+        Account acc = new Account();
+        acc.setBalance(BigDecimal.valueOf(500.00));
+        acc.setAccHolder("Jane Doe");
+
+        Account account = new Account();
+        account.setBalance(BigDecimal.valueOf(100.00));
+        account.setAccHolder("John Doe");
+
+
+        repository.save(acc);
+        repository.save(account);
+
+        List<Account> accounts = repository.findAll();
+
+        assertNotNull(accounts);
+        assertEquals(3, accounts.size());
+        assertEquals(accounts, repository.findAll());
+    }
+
+    @Test
+    public void findById_shouldReturnEmpty_whenIdDoesNotExist() {
+        Optional<Account> found = repository.findById(999L);
+        assertTrue(found.isEmpty());
+    }
+
 }
+

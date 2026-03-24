@@ -1,7 +1,9 @@
 package com.surelock.surelockapplication.accountsmicroservice.entitites;
 
+import java.util.UUID;
+
 public interface CustomerIdentity {
-    Long getId();
+    UUID getId();
     String getName();
     String getCustomerName();
 }
