@@ -9,8 +9,8 @@ public class TransactionDTO {
     public UUID id;
     public LocalDateTime date;
     public String type;
-    public Long from;
-    public Long to;
+    public Long fromAccount;
+    public Long toAccount;
     public BigDecimal value;
 
     TransactionDTO(){}
@@ -39,20 +39,20 @@ public class TransactionDTO {
         this.type = type;
     }
 
-    public Long getFrom() {
-        return from;
+    public Long getFromAccount() {
+        return fromAccount;
     }
 
-    public void setFrom(Long from) {
-        this.from = from;
+    public void setFromAccount(Long fromAccount) {
+        this.fromAccount = fromAccount;
     }
 
-    public Long getTo() {
-        return to;
+    public Long getToAccount() {
+        return toAccount;
     }
 
-    public void setTo(Long to) {
-        this.to = to;
+    public void setToAccount(Long toAccount) {
+        this.toAccount = toAccount;
     }
 
     public BigDecimal getValue() {
@@ -68,8 +68,8 @@ public class TransactionDTO {
         return "Transaction "+ id + "{" +
                 "date=" + date +
                 ", type='" + type + '\'' +
-                ", from=" + from +
-                ", to=" + to +
+                ", fromAccount=" + fromAccount +
+                ", toAccount=" + toAccount +
                 '}';
     }
 
@@ -77,11 +77,11 @@ public class TransactionDTO {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         TransactionDTO that = (TransactionDTO) o;
-        return Objects.equals(date, that.date) && Objects.equals(type, that.type) && Objects.equals(from, that.from) && Objects.equals(to, that.to);
+        return Objects.equals(date, that.date) && Objects.equals(type, that.type) && Objects.equals(fromAccount, that.fromAccount) && Objects.equals(toAccount, that.toAccount);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(date, type, from, to);
+        return Objects.hash(date, type, fromAccount, toAccount);
     }
 }

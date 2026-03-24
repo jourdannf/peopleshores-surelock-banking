@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.UUID;
 
 public class LocalTransactionService implements TransactionService{
+    //might change dependency to accountRepo if accountService doesn't return the information I need: whether or not an account exists in the database
     public LocalTransactionService(TransactionRepository transactionRepository, AccountService accountService){
 
     }

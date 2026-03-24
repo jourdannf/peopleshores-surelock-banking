@@ -1,7 +1,7 @@
 package com.surelock.surelockapplication.servicetests;
 
 import com.surelock.surelockapplication.accountsmicroservice.services.AccountService;
-import com.surelock.surelockapplication.customexceptions.AccountNotFoundException;
+import com.surelock.surelockapplication.exceptions.AccountNonexistentException;
 import com.surelock.surelockapplication.transactionsmicroservice.dtos.TransactionDTO;
 import com.surelock.surelockapplication.transactionsmicroservice.entitites.Transaction;
 import com.surelock.surelockapplication.transactionsmicroservice.repos.TransactionRepository;
@@ -93,7 +93,7 @@ public class TransactionServiceTest {
         TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(mockTransactionDTO.getFrom()).thenReturn(123456789L);
+        when(mockTransactionDTO.getFromAccount()).thenReturn(123456789L);
 
         assertThrows(IllegalArgumentException.class, () -> {
             transactionService.addDepositToAccount(mockTransactionDTO);
@@ -120,7 +120,7 @@ public class TransactionServiceTest {
         UUID transactionId = UUID.randomUUID();
 
         when(mockTransactionDTO.getValue()).thenReturn(BigDecimal.valueOf(-1110.26));
-        when(mockTransactionDTO.getTo()).thenReturn(123456789L);
+        when(mockTransactionDTO.getToAccount()).thenReturn(123456789L);
 
         assertThrows(IllegalArgumentException.class, () -> {
             transactionService.addDepositToAccount(mockTransactionDTO);
@@ -134,7 +134,7 @@ public class TransactionServiceTest {
         TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(mockTransactionDTO.getTo()).thenReturn(123456789L);
+        when(mockTransactionDTO.getToAccount()).thenReturn(123456789L);
 
         assertThrows(IllegalArgumentException.class, () -> {
             transactionService.addDepositToAccount(mockTransactionDTO);
@@ -153,7 +153,7 @@ public class TransactionServiceTest {
 
 //        when(mockTransaction.getDate()).thenReturn(LocalDateTime.of(2026,1,3,12,15));
         when(mockTransactionDTO.getId()).thenReturn(transactionId);
-        when(mockTransactionDTO.getFrom()).thenReturn(123456789L);
+        when(mockTransactionDTO.getFromAccount()).thenReturn(123456789L);
         when(transactionRepo.saveAndFlush(any(Transaction.class))).thenReturn(mockTransaction);
 
         TransactionDTO addedTransactionDTO = transactionService.addWithdrawToAccount(mockTransactionDTO);
@@ -168,7 +168,7 @@ public class TransactionServiceTest {
         TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(mockTransactionDTO.getTo()).thenReturn(123456789L);
+        when(mockTransactionDTO.getToAccount()).thenReturn(123456789L);
 
         assertThrows(IllegalArgumentException.class, () -> {
             transactionService.addWithdrawToAccount(mockTransactionDTO);
@@ -192,7 +192,7 @@ public class TransactionServiceTest {
         TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(mockTransactionDTO.getFrom()).thenReturn(123456789L);
+        when(mockTransactionDTO.getFromAccount()).thenReturn(123456789L);
         when(mockTransactionDTO.getValue()).thenReturn(BigDecimal.valueOf(-1187.27));
 
         assertThrows(IllegalArgumentException.class, () -> {
@@ -206,7 +206,7 @@ public class TransactionServiceTest {
         TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(mockTransactionDTO.getFrom()).thenReturn(123456789L);
+        when(mockTransactionDTO.getFromAccount()).thenReturn(123456789L);
 
         assertThrows(IllegalArgumentException.class, () -> {
             transactionService.addWithdrawToAccount(mockTransactionDTO);
@@ -220,8 +220,8 @@ public class TransactionServiceTest {
         UUID transactionId = UUID.randomUUID();
 
         when(transactionRepo.saveAndFlush(any(Transaction.class))).thenReturn(mock(Transaction.class));
-        when(mockTransactionDTO.getFrom()).thenReturn(123456789L);
-        when(mockTransactionDTO.getTo()).thenReturn(374682933L);
+        when(mockTransactionDTO.getFromAccount()).thenReturn(123456789L);
+        when(mockTransactionDTO.getToAccount()).thenReturn(374682933L);
         when(mockTransactionDTO.getValue()).thenReturn(BigDecimal.valueOf(1345));
 
         TransactionDTO addedTransactionDTO = transactionService.addTransferToAccount(mockTransactionDTO);
@@ -237,7 +237,7 @@ public class TransactionServiceTest {
         UUID transactionId = UUID.randomUUID();
 
         when(mockTransactionDTO.getValue()).thenReturn(BigDecimal.valueOf(18273.43));
-        when(mockTransactionDTO.getFrom()).thenReturn(123456789L);
+        when(mockTransactionDTO.getFromAccount()).thenReturn(123456789L);
 
         assertThrows(IllegalArgumentException.class, () -> {
             transactionService.addTransferToAccount(mockTransactionDTO);
@@ -252,7 +252,7 @@ public class TransactionServiceTest {
         UUID transactionId = UUID.randomUUID();
 
         when(mockTransactionDTO.getValue()).thenReturn(BigDecimal.valueOf(18273.43));
-        when(mockTransactionDTO.getTo()).thenReturn(123456789L);
+        when(mockTransactionDTO.getToAccount()).thenReturn(123456789L);
 
         assertThrows(IllegalArgumentException.class, () -> {
             transactionService.addTransferToAccount(mockTransactionDTO);
@@ -280,8 +280,8 @@ public class TransactionServiceTest {
         UUID transactionId = UUID.randomUUID();
 
         when(mockTransactionDTO.getValue()).thenReturn(BigDecimal.valueOf(-18273.43));
-        when(mockTransactionDTO.getFrom()).thenReturn(123456789L);
-        when(mockTransactionDTO.getTo()).thenReturn(736589076L);
+        when(mockTransactionDTO.getFromAccount()).thenReturn(123456789L);
+        when(mockTransactionDTO.getToAccount()).thenReturn(736589076L);
 
         assertThrows(IllegalArgumentException.class, () -> {
             transactionService.addTransferToAccount(mockTransactionDTO);
@@ -296,8 +296,8 @@ public class TransactionServiceTest {
         UUID transactionId = UUID.randomUUID();
 
         when(mockTransactionDTO.getValue()).thenReturn(null);
-        when(mockTransactionDTO.getFrom()).thenReturn(123456789L);
-        when(mockTransactionDTO.getTo()).thenReturn(578776354L);
+        when(mockTransactionDTO.getFromAccount()).thenReturn(123456789L);
+        when(mockTransactionDTO.getToAccount()).thenReturn(578776354L);
 
         assertThrows(IllegalArgumentException.class, () -> {
             transactionService.addTransferToAccount(mockTransactionDTO);
@@ -313,7 +313,7 @@ public class TransactionServiceTest {
 
         when(invalidAcct.getAccountByAccountNumber(any(Long.class))).thenReturn(null);
 
-        assertThrows(AccountNotFoundException.class, () -> {
+        assertThrows(AccountNonexistentException.class, () -> {
             transactionService.addDepositToAccount(mockTransactionDTO);
         });
         verify(invalidAcct).getAccountByAccountNumber(any(Long.class));
@@ -327,7 +327,7 @@ public class TransactionServiceTest {
 
         when(invalidAcct.getAccountByAccountNumber(any(Long.class))).thenReturn(null);
 
-        assertThrows(AccountNotFoundException.class, () -> {
+        assertThrows(AccountNonexistentException.class, () -> {
             transactionService.addDepositToAccount(mockTransactionDTO);
         });
         verify(invalidAcct).getAccountByAccountNumber(any(Long.class));
@@ -341,7 +341,7 @@ public class TransactionServiceTest {
 
         when(invalidAcct.getAccountByAccountNumber(any(Long.class))).thenReturn(null);
 
-        assertThrows(AccountNotFoundException.class, () -> {
+        assertThrows(AccountNonexistentException.class, () -> {
             transactionService.addDepositToAccount(mockTransactionDTO);
         });
         verify(invalidAcct).getAccountByAccountNumber(any(Long.class));
