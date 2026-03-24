@@ -1,6 +1,7 @@
 package com.surelock.surelockapplication.servicetests;
 
-import com.surelock.surelockapplication.accountsmicroservice.services.AccountService;
+import com.surelock.surelockapplication.accountsmicroservice.entitites.Account;
+import com.surelock.surelockapplication.accountsmicroservice.repos.AccountRepository;
 import com.surelock.surelockapplication.exceptions.AccountNonexistentException;
 import com.surelock.surelockapplication.transactionsmicroservice.dtos.TransactionDTO;
 import com.surelock.surelockapplication.transactionsmicroservice.entitites.Transaction;
@@ -11,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
 import java.math.BigDecimal;
+import java.util.Optional;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -23,7 +25,10 @@ public class TransactionServiceTest {
     TransactionRepository transactionRepo;
 
     @Mock
-    AccountService invalidAcct;
+    AccountRepository acctRepo;
+
+    @Mock
+    Account fakeAcct;
 
     UUID id;
 
@@ -31,7 +36,7 @@ public class TransactionServiceTest {
     void setup(){
         id = UUID.randomUUID();
 
-        transactionService = new LocalTransactionService(transactionRepo, invalidAcct);
+        transactionService = new LocalTransactionService(transactionRepo, acctRepo);
     }
 
 //    @Test
@@ -59,7 +64,7 @@ public class TransactionServiceTest {
 
 //    @Test
 //    void getAllTransactionsWithUnknownAccount(){
-//        when(invalidAcct.findById()(123456789L)).thenReturn(null);
+//        when(acctRepo.findById()(123456789L)).thenReturn(null);
 //
 ////        when(transactionRepo.getAllTransactionsByAccount(id)).thenThrow(new EntityNotFoundException());
 //
@@ -79,6 +84,8 @@ public class TransactionServiceTest {
         Transaction mockTransaction = mock(Transaction.class);
         TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
 //        when(mockTransaction.getDate()).transactionIdhenReturn(LocalDateTime.of(2026,2,14,13,0));
+
+        when(acctRepo.findById(any(Long.class))).thenReturn(Optional.of(fakeAcct));
         when(transactionRepo.saveAndFlush(any(Transaction.class))).thenReturn(mockTransaction);
 
         TransactionDTO addedTransactionDTO = transactionService.addDepositToAccount(mockTransactionDTO);
@@ -93,6 +100,7 @@ public class TransactionServiceTest {
         TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
+        when(acctRepo.findById(any(Long.class))).thenReturn(Optional.of(fakeAcct));
         when(mockTransactionDTO.getFromAccount()).thenReturn(123456789L);
 
         assertThrows(IllegalArgumentException.class, () -> {
@@ -111,6 +119,7 @@ public class TransactionServiceTest {
             transactionService.addDepositToAccount(mockTransactionDTO);
         });
 
+        verify(acctRepo, never()).findById(any(Long.class));
         verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
     }
 
@@ -119,6 +128,7 @@ public class TransactionServiceTest {
         TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
+        when(acctRepo.findById(any(Long.class))).thenReturn(Optional.of(fakeAcct));
         when(mockTransactionDTO.getValue()).thenReturn(BigDecimal.valueOf(-1110.26));
         when(mockTransactionDTO.getToAccount()).thenReturn(123456789L);
 
@@ -134,6 +144,7 @@ public class TransactionServiceTest {
         TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
+        when(acctRepo.findById(any(Long.class))).thenReturn(Optional.of(fakeAcct));
         when(mockTransactionDTO.getToAccount()).thenReturn(123456789L);
 
         assertThrows(IllegalArgumentException.class, () -> {
@@ -151,6 +162,7 @@ public class TransactionServiceTest {
 
         mockTransactionDTO.setType("withdraw");
 
+        when(acctRepo.findById(any(Long.class))).thenReturn(Optional.of(fakeAcct));
 //        when(mockTransaction.getDate()).thenReturn(LocalDateTime.of(2026,1,3,12,15));
         when(mockTransactionDTO.getId()).thenReturn(transactionId);
         when(mockTransactionDTO.getFromAccount()).thenReturn(123456789L);
@@ -311,12 +323,12 @@ public class TransactionServiceTest {
         TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(invalidAcct.findById(any(Long.class))).thenReturn(null);
+        when(acctRepo.findById(any(Long.class))).thenReturn(Optional.empty());
 
         assertThrows(AccountNonexistentException.class, () -> {
             transactionService.addDepositToAccount(mockTransactionDTO);
         });
-        verify(invalidAcct).findById(any(Long.class));
+        verify(acctRepo).findById(any(Long.class));
         verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
     }
 
@@ -325,12 +337,12 @@ public class TransactionServiceTest {
         TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(invalidAcct.findById(any(Long.class))).thenReturn(null);
+        when(acctRepo.findById(any(Long.class))).thenReturn(Optional.empty());
 
         assertThrows(AccountNonexistentException.class, () -> {
             transactionService.addDepositToAccount(mockTransactionDTO);
         });
-        verify(invalidAcct).findById(any(Long.class));
+        verify(acctRepo).findById(any(Long.class));
         verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
     }
 
@@ -339,12 +351,12 @@ public class TransactionServiceTest {
         TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(invalidAcct.findById(any(Long.class))).thenReturn(null);
+        when(acctRepo.findById(any(Long.class))).thenReturn(Optional.empty());
 
         assertThrows(AccountNonexistentException.class, () -> {
             transactionService.addDepositToAccount(mockTransactionDTO);
         });
-        verify(invalidAcct).findById(any(Long.class));
+        verify(acctRepo).findById(any(Long.class));
         verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
     }
 }
