@@ -1,9 +1,12 @@
 package com.surelock.surelockapplication.customersmicroservice.services;
-import com.surelock.surelockapplication.accountsmicroservice.entities.Account;
+import com.surelock.surelockapplication.customersmicroservice.entities.CustomerDTO;
 import org.springframework.stereotype.Service;
-import java.util.List;
+
+import java.math.BigDecimal;
 
 @Service
 public interface CustomerService {
-    List<Account> retrieveAllAccounts();
+    CustomerDTO getCustomer();
+    CustomerDTO createCustomer(String name);
+    BigDecimal deleteCustomer();
 }
