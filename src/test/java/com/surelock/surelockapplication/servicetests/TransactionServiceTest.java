@@ -1,5 +1,6 @@
 package com.surelock.surelockapplication.servicetests;
 
+import com.surelock.surelockapplication.accountsmicroservice.services.AccountService;
 import com.surelock.surelockapplication.exceptions.AccountNonexistentException;
 import com.surelock.surelockapplication.transactionsmicroservice.dtos.TransactionDTO;
 import com.surelock.surelockapplication.transactionsmicroservice.entitites.Transaction;
@@ -58,7 +59,7 @@ public class TransactionServiceTest {
 
 //    @Test
 //    void getAllTransactionsWithUnknownAccount(){
-//        when(invalidAcct.getAccountByAccountNumber(123456789L)).thenReturn(null);
+//        when(invalidAcct.findById()(123456789L)).thenReturn(null);
 //
 ////        when(transactionRepo.getAllTransactionsByAccount(id)).thenThrow(new EntityNotFoundException());
 //
@@ -310,12 +311,12 @@ public class TransactionServiceTest {
         TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(invalidAcct.getAccountByAccountNumber(any(Long.class))).thenReturn(null);
+        when(invalidAcct.findById(any(Long.class))).thenReturn(null);
 
         assertThrows(AccountNonexistentException.class, () -> {
             transactionService.addDepositToAccount(mockTransactionDTO);
         });
-        verify(invalidAcct).getAccountByAccountNumber(any(Long.class));
+        verify(invalidAcct).findById(any(Long.class));
         verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
     }
 
@@ -324,12 +325,12 @@ public class TransactionServiceTest {
         TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(invalidAcct.getAccountByAccountNumber(any(Long.class))).thenReturn(null);
+        when(invalidAcct.findById(any(Long.class))).thenReturn(null);
 
         assertThrows(AccountNonexistentException.class, () -> {
             transactionService.addDepositToAccount(mockTransactionDTO);
         });
-        verify(invalidAcct).getAccountByAccountNumber(any(Long.class));
+        verify(invalidAcct).findById(any(Long.class));
         verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
     }
 
@@ -338,12 +339,12 @@ public class TransactionServiceTest {
         TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
         UUID transactionId = UUID.randomUUID();
 
-        when(invalidAcct.getAccountByAccountNumber(any(Long.class))).thenReturn(null);
+        when(invalidAcct.findById(any(Long.class))).thenReturn(null);
 
         assertThrows(AccountNonexistentException.class, () -> {
             transactionService.addDepositToAccount(mockTransactionDTO);
         });
-        verify(invalidAcct).getAccountByAccountNumber(any(Long.class));
+        verify(invalidAcct).findById(any(Long.class));
         verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
     }
 }

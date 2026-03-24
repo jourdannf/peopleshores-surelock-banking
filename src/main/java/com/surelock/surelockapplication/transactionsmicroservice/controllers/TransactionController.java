@@ -24,7 +24,6 @@ public class TransactionController {
 
         switch(transactionDTO.type) {
             case "DEPOSIT":
-
                 try {
                     response = transactionService.addDepositToAccount(transactionDTO);
 
@@ -38,6 +37,8 @@ public class TransactionController {
                 try {
                     response = transactionService.addWithdrawToAccount(transactionDTO);
 
+                } catch (AccountNonexistentException e) {
+                    throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage());
                 } catch (RuntimeException e) {
                     throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
                 }
@@ -46,6 +47,8 @@ public class TransactionController {
                 try {
                     response = transactionService.addTransferToAccount(transactionDTO);
 
+                } catch (AccountNonexistentException e) {
+                    throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage());
                 } catch (RuntimeException e) {
                     throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
                 }
