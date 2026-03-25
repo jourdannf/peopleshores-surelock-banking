@@ -1,8 +1,12 @@
 package com.surelock.surelockapplication.customersmicroservice.controllers;
 import com.surelock.surelockapplication.customersmicroservice.entities.CustomerDTO;
 import com.surelock.surelockapplication.customersmicroservice.services.CustomerService;
+import com.surelock.surelockapplication.exceptions.AccountNonexistentException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import java.math.BigDecimal;
 import java.util.UUID;
 
@@ -13,21 +17,48 @@ public class CustomerController {
     @Autowired
     private CustomerService customerService;
 
-    // try-catch of what CustomerService returns, also check if response is null...
-    // if it's a exception, handle it by throwing ResponseStatusException
-    // if it's good, return a ResponseEntity with the correct status code and content
     @GetMapping("/{id}")
-    public CustomerDTO getCustomer(@PathVariable UUID id) {
-        return customerService.getCustomer(id);
+    public ResponseEntity<CustomerDTO> getCustomer(@PathVariable UUID id) {
+        try {
+            CustomerDTO response = customerService.getCustomer(id);
+            if (response != null) {
+                return new ResponseEntity<>(response, HttpStatus.OK);
+            }
+        } catch (AccountNonexistentException e) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage());
+        } catch (RuntimeException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
+        }
+        return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
     @PostMapping("/customer")
-    public CustomerDTO createCustomer(String name) {
-        return customerService.createCustomer(name);
+    public ResponseEntity<CustomerDTO> createCustomer(String name) {
+        try {
+            CustomerDTO response = customerService.createCustomer(name);
+            if (response != null) {
+                return new ResponseEntity<>(response, HttpStatus.CREATED);
+            }
+        } catch (AccountNonexistentException e) {
+            throw new ResponseStatusException(HttpStatus.ALREADY_REPORTED, e.getMessage());
+        } catch (RuntimeException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
+        }
+        return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
     @DeleteMapping("/{id}")
-    public BigDecimal deleteCustomer(@PathVariable UUID id) {
-        return customerService.deleteCustomer(id);
+    public ResponseEntity<BigDecimal> deleteCustomer(@PathVariable UUID id) {
+        try {
+            BigDecimal response = customerService.deleteCustomer(id);
+            if (response != null) {
+                return new ResponseEntity<>(response, HttpStatus.NO_CONTENT);
+            }
+        } catch (AccountNonexistentException e) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage());
+        } catch (RuntimeException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
+        }
+        return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
     }
 }
