@@ -17,6 +17,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
@@ -43,13 +44,15 @@ public class AccountControllerTest {
     AccountResponse account;
     AccountResponse account1;
 
+    UUID id;
+
 
     @BeforeEach
     void setUp() {
 //
 
-        account = new AccountResponse("567-567", "Savings", new BigDecimal("100.0"),new BigDecimal("100.0"),1L);
-        account1 = new AccountResponse("567-567", "My Checking Acc", new BigDecimal("100.0"),new BigDecimal("100.0"),2L);
+        account = new AccountResponse(543410697, "Savings", new BigDecimal("100.0"),new BigDecimal("100.0"),id);
+        account1 = new AccountResponse(543410697, "My Checking Acc", new BigDecimal("100.0"),new BigDecimal("100.0"),id);
         account.setAccountNumber(1234L);
         account1.setAccountNumber(5678L);
         accounts = new ArrayList<>();
@@ -108,7 +111,7 @@ public class AccountControllerTest {
             "openingBalance": 100.00,
             "balance": 100.00,
             "customerId": 1,
-            "sortCode": "567-567",
+            "sortCode": 543410697,
             "transactions": null
         }
         """;

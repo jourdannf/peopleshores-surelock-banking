@@ -1,27 +1,43 @@
 package com.surelock.surelockapplication.accountsmicroservice.response;
 
+import com.surelock.surelockapplication.accountsmicroservice.entitites.Account;
+import com.surelock.surelockapplication.customersmicroservice.entities.CustomerEntity;
 import com.surelock.surelockapplication.transactionsmicroservice.entitites.Transaction;
 import lombok.Getter;
+import org.springframework.beans.factory.annotation.Value;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.UUID;
 
 public class AccountResponse {
     private Long accountNumber;
-    private String sortCode;
+    @Value("${sort_code}")
+    private int sortCode;
     private String accountName;
     private BigDecimal openingBalance;
     private List<Transaction> transactions;
     private BigDecimal balance;
-    private Long customerId;
+    private UUID customerId;
+    private CustomerEntity customer;
 
-    public AccountResponse(String sortCode, String accountName, BigDecimal openingBalance, BigDecimal balance, Long customerId) {
-        this.sortCode = sortCode;
+    public AccountResponse() {}
+
+    public AccountResponse(int sortCode, String accountName, BigDecimal openingBalance, BigDecimal balance, UUID customerId) {
+        this.sortCode = 543410697;
         this.accountName = accountName;
         this.openingBalance = openingBalance;
         this.balance = balance;
         this.customerId = customerId;
     }
+
+    public AccountResponse(Account account) {
+        this.accountNumber = account.getAccountNumber();
+        this.sortCode = account.getSortCode();
+        this.openingBalance = account.getBalance();
+        this.balance = account.getBalance();
+    }
+
 
     public Long getAccountNumber() {
         return accountNumber;
@@ -31,12 +47,8 @@ public class AccountResponse {
         this.accountNumber = accountNumber;
     }
 
-    public String getSortCode() {
+    public int getSortCode() {
         return sortCode;
-    }
-
-    public void setSortCode(String sortCode) {
-        this.sortCode = sortCode;
     }
 
     public String getAccountName() {
@@ -71,11 +83,12 @@ public class AccountResponse {
         this.balance = balance;
     }
 
-    public Long getCustomerId() {
+    public UUID getCustomerId() {
         return customerId;
     }
 
-    public void setCustomerId(Long customerId) {
+    public void setCustomerId(UUID customerId) {
         this.customerId = customerId;
     }
 }
+

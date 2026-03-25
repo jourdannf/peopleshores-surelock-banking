@@ -1,6 +1,8 @@
 package com.surelock.surelockapplication.accountsmicroservice.entitites;
 
+import com.surelock.surelockapplication.customersmicroservice.entities.CustomerEntity;
 import jakarta.persistence.*;
+import jakarta.transaction.Transaction;
 import org.springframework.beans.factory.annotation.Value;
 
 import java.io.Serializable;
@@ -8,6 +10,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 
 @Entity
 public class Account implements Serializable {
@@ -17,21 +20,24 @@ public class Account implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long accountNumber;
 
-    private String accName;
+    private String accountName;
     private BigDecimal balance;
     private BigDecimal overdraftLimit;
+    private BigDecimal openingBalance;
 
     @Value("${sort_code}")
-    private String sortCode;
+    private int sortCode;
 
-//    @OneToMany(cascade= CascadeType.ALL)
-//    @JoinColumn(name="accountNumber")
-//    private List<Transaction> transactions = new ArrayList<>();
+    private UUID customerId;
+
+    @OneToMany(cascade= CascadeType.ALL)
+    @JoinColumn(name="accountNumber")
+    private List<Transaction> transactions = new ArrayList<>();
 
     public Account() {
     }
 
-    public Account(String AccHolder, String sortCode, BigDecimal balance,  BigDecimal overdraftLimit, String AccName) {
+    public Account(String AccHolder, int sortCode, BigDecimal balance,  BigDecimal overdraftLimit, String AccName) {
         this.accHolder = AccHolder;
         this.sortCode = sortCode;
         this.balance = balance;
@@ -54,12 +60,12 @@ public class Account implements Serializable {
         this.accHolder = accHolder;
     }
 
-    public String getAccName() {
-        return accName;
+    public String getAccountName() {
+        return accountName;
     }
 
-    public void setAccName(String accName) {
-        this.accName = accName;
+    public void setAccountName(String accountName) {
+        this.accountName = accountName;
     }
 
     public Long getAccountNumber() {
@@ -70,11 +76,11 @@ public class Account implements Serializable {
         this.accountNumber = accountNumber;
     }
 
-    public String getSortCode() {
+    public int getSortCode() {
         return sortCode;
     }
 
-    public void setSortCode(String sortCode) {
+    public void setSortCode(int sortCode) {
         this.sortCode = sortCode;
     }
 
@@ -114,11 +120,22 @@ public class Account implements Serializable {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Account account = (Account) o;
-        return Objects.equals(accHolder, account.accHolder) && Objects.equals(accountNumber, account.accountNumber) && Objects.equals(accName, account.accName) && Objects.equals(balance, account.balance) && Objects.equals(overdraftLimit, account.overdraftLimit) && Objects.equals(sortCode, account.sortCode);
+        return Objects.equals(accHolder, account.accHolder) && Objects.equals(accountNumber, account.accountNumber) && Objects.equals(accountName, account.accountName) && Objects.equals(balance, account.balance) && Objects.equals(overdraftLimit, account.overdraftLimit) && Objects.equals(sortCode, account.sortCode);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(accHolder, accountNumber, accName, balance, overdraftLimit, sortCode);
+        return Objects.hash(accHolder, accountNumber, accountName, balance, overdraftLimit, sortCode);
+    }
+
+    public BigDecimal getOpeningBalance() {
+        return openingBalance;
+    }
+
+    public void setOpeningBalance(BigDecimal openingBalance) {
+        this.openingBalance = openingBalance;
+    }
+
+    public void setCustomerId(UUID customerId) {
     }
 }

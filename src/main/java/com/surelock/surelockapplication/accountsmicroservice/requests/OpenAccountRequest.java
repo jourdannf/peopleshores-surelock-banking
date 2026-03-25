@@ -1,18 +1,19 @@
 package com.surelock.surelockapplication.accountsmicroservice.requests;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
 public class OpenAccountRequest {
-    private Long customerId;
+    private UUID customerId;
     private String accountName;
     private BigDecimal openingBalance;
 
 
-    public Long getCustomerId() {
+    public UUID getCustomerId() {
         return customerId;
     }
 
-    public void setCustomerId(Long customerId) {
+    public void setCustomerId(UUID customerId) {
         this.customerId = customerId;
     }
 
