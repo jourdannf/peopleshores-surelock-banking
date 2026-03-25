@@ -1,5 +1,8 @@
 package com.surelock.surelockapplication.customersmicroservice.entities;
-import com.surelock.surelockapplication.accountsmicroservice.entitites.Account;
+import com.surelock.surelockapplication.accountsmicroservice.entitites.Long;
+
+
+import java.lang.Long;
 import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
@@ -8,9 +11,10 @@ public class CustomerDTO {
     UUID id;
     String firstName;
     String lastName;
-    List<Account> accounts;
+    List<Long> accounts;
 
-    public CustomerDTO(UUID id, String firstName, String lastName, List<Account> accounts) {
+
+    public CustomerDTO(UUID id, String firstName, String lastName, List<Long> accounts) {
         this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -48,11 +52,11 @@ public class CustomerDTO {
         this.lastName = lastName;
     }
 
-    public List<Account> getAccounts() {
+    public List<Long> getAccounts() {
         return accounts;
     }
 
-    public void setAccounts(List<Account> accounts) {
+    public void setAccounts(List<Long> accounts) {
         this.accounts = accounts;
     }
 
