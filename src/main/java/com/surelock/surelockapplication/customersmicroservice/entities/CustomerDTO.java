@@ -1,7 +1,4 @@
 package com.surelock.surelockapplication.customersmicroservice.entities;
-import com.surelock.surelockapplication.accountsmicroservice.entitites.Long;
-
-
 import java.lang.Long;
 import java.util.Collections;
 import java.util.List;
