@@ -10,7 +10,6 @@ public class CustomerDTO {
     String lastName;
     List<Long> accounts;
 
-
     public CustomerDTO(UUID id, String firstName, String lastName, List<Long> accounts) {
         this.id = id;
         this.firstName = firstName;

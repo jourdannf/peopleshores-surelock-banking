@@ -4,7 +4,7 @@ import com.surelock.surelockapplication.customersmicroservice.entities.CustomerE
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 
-@Mapper
+@Mapper(uses={AccountNumberMapper.class})
 public interface CustomerMapper {
     CustomerMapper instance = Mappers.getMapper(CustomerMapper.class);
     CustomerDTO customerEntityToCustomerDTO(CustomerEntity customer);
