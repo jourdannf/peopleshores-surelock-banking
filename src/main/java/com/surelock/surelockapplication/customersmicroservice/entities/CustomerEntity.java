@@ -19,8 +19,7 @@ public class CustomerEntity implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     UUID id;
-    String firstName;
-    String lastName;
+    String fullName;
     @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true)
     @JoinColumn(name = "account_id")
     List<Account> accounts;

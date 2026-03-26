@@ -6,21 +6,18 @@ import java.util.UUID;
 
 public class CustomerDTO {
     UUID id;
-    String firstName;
-    String lastName;
+    String fullName;
     List<Long> accounts;
 
-    public CustomerDTO(UUID id, String firstName, String lastName, List<Long> accounts) {
+    public CustomerDTO(UUID id, String fullName, List<Long> accounts) {
         this.id = id;
-        this.firstName = firstName;
-        this.lastName = lastName;
+        this.fullName = fullName;
         this.accounts = accounts;
     }
 
-    public CustomerDTO(UUID id, String firstName, String lastName) {
+    public CustomerDTO(UUID id, String fullName) {
         this.id = id;
-        this.firstName = firstName;
-        this.lastName = lastName;
+        this.fullName = fullName;
         this.accounts = Collections.emptyList();
     }
 
@@ -32,20 +29,12 @@ public class CustomerDTO {
         this.id = id;
     }
 
-    public String getFirstName() {
-        return firstName;
+    public String getFullName() {
+        return fullName;
     }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
     }
 
     public List<Long> getAccounts() {
@@ -59,8 +48,7 @@ public class CustomerDTO {
     @Override
     public String toString() {
         return "Customer{" +
-                "firstName='" + firstName + '\'' +
-                ", lastName='" + lastName + '\'' +
+                "fullName='" + fullName + '\'' +
                 ", accounts=" + accounts +
                 '}';
     }
