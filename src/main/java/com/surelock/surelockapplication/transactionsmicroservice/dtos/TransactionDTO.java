@@ -10,10 +10,25 @@ public class TransactionDTO {
     public LocalDateTime date;
     public String type;
     public Long fromAccount;
+    public int fromAccountSortCode;
     public Long toAccount;
-    public BigDecimal value;
+    public int toAccountSortCode;
+    public BigDecimal amount;
 
-    TransactionDTO(){}
+    public TransactionDTO(){}
+
+    public TransactionDTO(UUID id, LocalDateTime date, String type, Long fromAccount, int fromAccountSortCode, Long toAccount, int toAccountSortCode, BigDecimal amount) {
+
+        this.id = id;
+        this.date = date;
+        this.type = type;
+        this.fromAccount = fromAccount;
+        this.fromAccountSortCode = fromAccountSortCode;
+        this.toAccount = toAccount;
+        this.toAccountSortCode = toAccountSortCode;
+        this.amount = amount;
+
+    }
 
     public UUID getId() {
         return id;
@@ -55,12 +70,28 @@ public class TransactionDTO {
         this.toAccount = toAccount;
     }
 
-    public BigDecimal getValue() {
-        return value;
+    public BigDecimal getAmount() {
+        return amount;
     }
 
-    public void setValue(BigDecimal value) {
-        this.value = value;
+    public void setAmount(BigDecimal amount) {
+        this.amount = amount;
+    }
+
+    public int getFromAccountSortCode() {
+        return fromAccountSortCode;
+    }
+
+    public void setFromAccountSortCode(int fromAccountSortCode) {
+        this.fromAccountSortCode = fromAccountSortCode;
+    }
+
+    public int getToAccountSortCode() {
+        return toAccountSortCode;
+    }
+
+    public void setToAccountSortCode(int toAccountSortCode) {
+        this.toAccountSortCode = toAccountSortCode;
     }
 
     @Override
