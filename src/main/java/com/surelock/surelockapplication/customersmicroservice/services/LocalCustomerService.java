@@ -21,7 +21,7 @@ public class LocalCustomerService implements CustomerService {
     }
 
     @Override
-    public CustomerDTO getCustomer(UUID id) { // use mapp
+    public CustomerDTO getCustomer(UUID id) {
         Optional<CustomerEntity> optionalCustomer = customerRepo.findById(id);
         if (optionalCustomer.isPresent()) {
             return CustomerMapper.instance.customerEntityToCustomerDTO(optionalCustomer.get()); // unwrap

@@ -1,5 +1,6 @@
 package com.surelock.surelockapplication.customersmicroservice.entities;
 import java.lang.Long;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
@@ -18,7 +19,7 @@ public class CustomerDTO {
     public CustomerDTO(UUID id, String fullName) {
         this.id = id;
         this.fullName = fullName;
-        this.accounts = Collections.emptyList();
+        this.accounts = new ArrayList<Long>();
     }
 
     public CustomerDTO() {}
