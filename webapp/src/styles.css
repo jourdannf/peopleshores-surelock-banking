@@ -1,1 +1,189 @@
 /* You can add global styles to this file, and also import other style files */
+p.faustina-tiny-light{
+    font-family: "Faustina", serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+    font-size: 12px;
+    line-height: 120%;
+}
+
+p.faustina-tiny-norm{
+    font-family: "Faustina", serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 12px;
+    line-height: 120%;
+}
+
+p.faustina-tiny-semibold{
+    font-family: "Faustina", serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+    font-size: 12px;
+    line-height: 120%;
+}
+
+p.faustina-sm-light{
+    font-family: "Faustina", serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 120%;
+}
+
+p.faustina-sm-norm{
+    font-family: "Faustina", serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 120%;
+}
+
+p.faustina-sm-semibold{
+    font-family: "Faustina", serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 120%;
+}
+
+p.faustina-reg-light{
+    font-family: "Faustina", serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 120%;
+}
+
+p.faustina-reg-norm{
+    font-family: "Faustina", serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 120%;
+}
+
+p.faustina-reg-semibold{
+    font-family: "Faustina", serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 120%;
+}
+
+p.faustina-med-light{
+    font-family: "Faustina", serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+    font-size: 18px;
+    line-height: 120%;
+}
+
+p.faustina-med-norm{
+    font-family: "Faustina", serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 18px;
+    line-height: 120%;
+}
+
+p.faustina-med-semibold{
+    font-family: "Faustina", serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+    font-size: 18px;
+    line-height: 120%;
+}
+
+p.faustina-lg-light{
+    font-family: "Faustina", serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 120%;
+}
+
+p.faustina-lg-norm{
+    font-family: "Faustina", serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 120%;
+}
+
+p.faustina-lg-semibold{
+    font-family: "Faustina", serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 120%;
+}
+
+h1 {
+    font-family: "Faustina", serif;
+    font-optical-sizing: auto;
+    font-weight: 800;
+    font-style: normal;
+    font-size: 40px;
+    line-height: 120%;
+}
+
+h2 {
+    font-family: "Faustina", serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 36px;
+    line-height: 120%;
+}
+
+h3 {
+    font-family: "Faustina", serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 32px;
+    line-height: 120%;
+}
+
+h4 {
+    font-family: "Faustina", serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 120%;
+}
+
+h5{
+    font-family: "Faustina", serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 120%;
+}
+
+h6{
+    font-family: "Faustina", serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 120%;
+}
