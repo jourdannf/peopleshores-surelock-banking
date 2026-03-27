@@ -77,25 +77,6 @@ public class AccountControllerTest {
 
         }
 
-//        @Test
-//        public void shouldFindAccByAccNumber() throws Exception {
-//                when(accountService.findByAccountNumber(1234L)).thenReturn(Optional.of(accounts.get(0)));
-//
-//                var json = """
-//                        {
-//                               "number": 999999999,
-//                                "sortCode": 1234,
-//                                "name": "Savings",
-//                                "openingBalance": 100.00,
-//                                "transactions": [ ],
-//                                "balance": 100.00,
-//                                "customer": 1
-//                        }
-//                        """;
-//
-//                mockMvc.perform(get("/accounts/{accountNumber}")
-//                        .andExpect(content().json(json)));
-//        }
 
     @Test
     public void shouldFindAccByValidAccNumber() throws Exception {

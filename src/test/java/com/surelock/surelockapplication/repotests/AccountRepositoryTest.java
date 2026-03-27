@@ -51,7 +51,6 @@ public class AccountRepositoryTest {
     }
 
     @Test
-//    @Disabled
     public void saveAccountAndFindByAccountNumber() {
         Account account = new Account();
         account.setBalance(BigDecimal.valueOf(500.00));

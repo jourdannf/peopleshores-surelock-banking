@@ -10,8 +10,6 @@ import com.surelock.surelockapplication.customersmicroservice.entities.CustomerE
 import com.surelock.surelockapplication.customersmicroservice.repos.CustomerRepo;
 import com.surelock.surelockapplication.exceptions.AccountNonexistentException;
 import io.github.cdimascio.dotenv.Dotenv;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,9 +22,6 @@ public class LocalAccountService implements AccountService {
 
     private final AccountRepository repository;
     private final CustomerRepo customerRepo;
-
-//    @Value("${sortcode}")
-//    private int sortCode;
 
     Dotenv dotenv = Dotenv.configure().load();
     private final int sortCode = Integer.parseInt(dotenv.get("SORT_CODE"));
