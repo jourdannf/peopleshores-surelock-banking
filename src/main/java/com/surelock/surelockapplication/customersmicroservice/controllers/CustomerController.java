@@ -32,14 +32,14 @@ public class CustomerController {
         return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
-    @PostMapping("/customer")
-    public ResponseEntity<CustomerDTO> createCustomer(String name) {
+    @PostMapping
+    public ResponseEntity<CustomerDTO> createCustomer(@RequestBody String name) {
         try {
             CustomerDTO response = customerService.createCustomer(name);
             if (response != null) {
                 return new ResponseEntity<>(response, HttpStatus.CREATED);
             }
-        } catch (AccountNonexistentException e) {
+        } catch (IllegalArgumentException e) {
             throw new ResponseStatusException(HttpStatus.ALREADY_REPORTED, e.getMessage());
         } catch (RuntimeException e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
