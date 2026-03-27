@@ -67,7 +67,6 @@ public class TransactionServiceTest {
         System.out.println(addedTransactionRespDTO);
 
         assertNotNull(addedTransactionRespDTO);
-        assertNotNull(addedTransactionRespDTO.getId());
         assertEquals(123456789L, addedTransactionRespDTO.getToAccount());
         assertEquals("DEPOSIT", addedTransactionRespDTO.getType());
         assertEquals(date, addedTransactionRespDTO.getTime());
@@ -77,14 +76,14 @@ public class TransactionServiceTest {
 
     @Test
     void addInvalidDepositWithFromAccountToValidAccount(){
-        TransactionRespDTO transactionDTO = new TransactionRespDTO(null, null, "DEPOSIT", null, 0, 123456789L, 0, BigDecimal.valueOf(165.89));
+        TransactionReqDTO transactionReqDTO = new TransactionReqDTO( "DEPOSIT", null, 0, 123456789L, 0, BigDecimal.valueOf(165.89));
 
 
         when(acctRepo.findById(any(Long.class))).thenReturn(Optional.empty());
 
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addDepositToAccount(transactionDTO);
+            transactionService.addDepositToAccount(transactionReqDTO);
         });
 
         verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
@@ -243,7 +242,6 @@ public class TransactionServiceTest {
         TransactionRespDTO addedTransactionRespDTO = transactionService.addTransferToAccount(transactionReqDTO);
 
         assertNotNull(addedTransactionRespDTO);
-        assertNotNull(addedTransactionRespDTO.getId());
         assertEquals("TRANSFER", addedTransactionRespDTO.getType());
         assertEquals(123456789L, addedTransactionRespDTO.getFromAccount());
         assertEquals(374682933L, addedTransactionRespDTO.getToAccount());

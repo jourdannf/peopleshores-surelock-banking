@@ -302,7 +302,6 @@ public class TransactionEndpointsTest {
         UUID transactionId = UUID.randomUUID();
 
         when(addedTransactionRespDTO.getType()).thenReturn("WITHDRAWAL");
-        when(addedTransactionRespDTO.getId()).thenReturn(transactionId);
         when(addedTransactionRespDTO.getFromAccount()).thenReturn(123456789L);
         when(transactionService.addWithdrawToAccount(any(TransactionReqDTO.class))).thenReturn(addedTransactionRespDTO);
 
@@ -423,7 +422,6 @@ public class TransactionEndpointsTest {
         UUID transactionId = UUID.randomUUID();
 
         when(addedTransactionRespDTO.getType()).thenReturn("TRANSFER");
-        when(addedTransactionRespDTO.getId()).thenReturn(transactionId);
         when(addedTransactionRespDTO.getFromAccount()).thenReturn(123456789L);
         when(addedTransactionRespDTO.getToAccount()).thenReturn(876556765L);
         when(transactionService.addTransferToAccount(any(TransactionReqDTO.class))).thenReturn(addedTransactionRespDTO);

@@ -8,26 +8,15 @@ import java.util.Objects;
 import java.util.UUID;
 
 public class TransactionRespDTO extends TransactionReqDTO {
-    @Schema(hidden = true)
-    public UUID id;
     public LocalDateTime time;
 
 
     public TransactionRespDTO(){}
 
-    public TransactionRespDTO(UUID id, LocalDateTime time, String type, Long fromAccount, Integer fromAccountSortCode, Long toAccount, Integer toAccountSortCode, BigDecimal amount) {
+    public TransactionRespDTO(LocalDateTime time, String type, Long fromAccount, Integer fromAccountSortCode, Long toAccount, Integer toAccountSortCode, BigDecimal amount) {
         super(type, fromAccount, fromAccountSortCode, toAccount, toAccountSortCode, amount);
-        this.id = id;
         this.time = time;
 
-    }
-
-    public UUID getId() {
-        return id;
-    }
-
-    public void setId(UUID id) {
-        this.id = id;
     }
 
     public LocalDateTime getTime() {
@@ -41,7 +30,7 @@ public class TransactionRespDTO extends TransactionReqDTO {
 
     @Override
     public String toString() {
-        return "Transaction "+ id + "{" +
+        return "Transaction " + "{" +
                 "time=" + time +
                 ", type='" + type + '\'' +
                 ", fromAccount=" + super.fromAccount +
