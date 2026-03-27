@@ -33,6 +33,10 @@ public class LocalCustomerService implements CustomerService {
 
     @Override
     public CustomerDTO createCustomer(String name) {
+        if (customerRepo.findByFullName(name).isPresent()) {
+            throw new RuntimeException("Customer already exists.");
+        }
+
         CustomerEntity customerEntity = new CustomerEntity(null, name, new ArrayList<Account>());
         CustomerEntity savedCustomerEntity = customerRepo.saveAndFlush(customerEntity);
         CustomerDTO customerDTO = CustomerMapper.instance.customerEntityToCustomerDTO(savedCustomerEntity);
@@ -65,6 +69,7 @@ public class LocalCustomerService implements CustomerService {
             throw new NoSuchElementException("NO CUSTOMER PRESENT WITH ID = " + id);
         }
 
+        customerRepo.delete(optionalCustomer.get());
         return total;
     }
 }

@@ -15,6 +15,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.UUID;
 import static org.mockito.Mockito.when;
@@ -132,4 +133,26 @@ public class CustomerEndpointsTest {
     // ====================
     //  DELETE
     // ====================
+    @Test
+    void deleteCustomer() {
+        when(customerService.deleteCustomer(id)).thenReturn(BigDecimal.TEN);
+        try {
+            mockMvc.perform(MockMvcRequestBuilders.delete("/customer/"+id))
+                    .andExpect(status().isNoContent());
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Test
+    void deleteNonExistingCust() {
+        when(customerService.deleteCustomer(id)).thenThrow(new AccountNonexistentException("Customer by this " +
+                "ID doesn't exist."));
+        try {
+            mockMvc.perform(MockMvcRequestBuilders.delete("/customer/"+id))
+                    .andExpect(status().isNotFound());
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
 }
