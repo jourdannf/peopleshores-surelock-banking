@@ -1,11 +1,14 @@
 package com.surelock.surelockapplication.transactionsmicroservice.dtos;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.UUID;
 
 public class TransactionRespDTO extends TransactionReqDTO {
+    @Schema(hidden = true)
     public UUID id;
     public LocalDateTime time;
 

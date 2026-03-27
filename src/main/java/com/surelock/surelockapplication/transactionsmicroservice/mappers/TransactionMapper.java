@@ -13,6 +13,7 @@ public interface TransactionMapper {
 
     @Mapping(source="toAccountNumber", target="toAccount")
     @Mapping(source="fromAccountNumber", target="fromAccount")
+    @Mapping(source="date", target="time")
     TransactionRespDTO transactionToTransactionRespDTO(Transaction transaction);
 
     @Mapping(source="toAccount", target="toAccountNumber")
