@@ -3,7 +3,8 @@ package com.surelock.surelockapplication.servicetests;
 import com.surelock.surelockapplication.accountsmicroservice.entitites.Account;
 import com.surelock.surelockapplication.accountsmicroservice.repos.AccountRepository;
 import com.surelock.surelockapplication.exceptions.AccountNonexistentException;
-import com.surelock.surelockapplication.transactionsmicroservice.dtos.TransactionDTO;
+import com.surelock.surelockapplication.transactionsmicroservice.dtos.TransactionReqDTO;
+import com.surelock.surelockapplication.transactionsmicroservice.dtos.TransactionRespDTO;
 import com.surelock.surelockapplication.transactionsmicroservice.entitites.Transaction;
 import com.surelock.surelockapplication.transactionsmicroservice.repos.BankRepository;
 import com.surelock.surelockapplication.transactionsmicroservice.repos.TransactionRepository;
@@ -11,8 +12,6 @@ import com.surelock.surelockapplication.transactionsmicroservice.services.LocalT
 import io.github.cdimascio.dotenv.Dotenv;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.test.context.SpringBootTest;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -30,11 +29,8 @@ public class TransactionServiceTest {
     AccountRepository acctRepo;
     BankRepository bankRepo;
 
-
     Account fakeAcct, fakeAcct2;
 
-//    @Value("${sort_code}")
-//    int sortCode;
     Dotenv dotenv = Dotenv.configure().load();
 
     int sortCode = Integer.parseInt(dotenv.get("SORT_CODE"));
@@ -61,27 +57,27 @@ public class TransactionServiceTest {
         LocalDateTime date = LocalDateTime.now();
         Transaction transaction = new Transaction(UUID.randomUUID(), date, "DEPOSIT", null, 0, 123456789L, sortCode, BigDecimal.valueOf(165.89));
 
-        TransactionDTO transactionDTO = new TransactionDTO(null, null, "DEPOSIT", null, 0, 123456789L, 0, BigDecimal.valueOf(165.89));
+        TransactionReqDTO transactionReqDTO = new TransactionReqDTO("DEPOSIT", null, 0, 123456789L, sortCode, BigDecimal.valueOf(165.89));
 
         when(acctRepo.findById(123456789L)).thenReturn(Optional.of(fakeAcct));
         when(fakeAcct.deposit(any(BigDecimal.class))).thenReturn(true);
         when(transactionRepo.saveAndFlush(any(Transaction.class))).thenReturn(transaction);
 
-        TransactionDTO addedTransactionDTO = transactionService.addDepositToAccount(transactionDTO);
-        System.out.println(addedTransactionDTO);
+        TransactionRespDTO addedTransactionRespDTO = transactionService.addDepositToAccount(transactionReqDTO);
+        System.out.println(addedTransactionRespDTO);
 
-        assertNotNull(addedTransactionDTO);
-        assertNotNull(addedTransactionDTO.getId());
-        assertEquals(123456789L, addedTransactionDTO.getToAccount());
-        assertEquals("DEPOSIT", addedTransactionDTO.getType());
-        assertEquals(date, addedTransactionDTO.getDate());
-        assertEquals(sortCode, addedTransactionDTO.getToAccountSortCode());
+        assertNotNull(addedTransactionRespDTO);
+        assertNotNull(addedTransactionRespDTO.getId());
+        assertEquals(123456789L, addedTransactionRespDTO.getToAccount());
+        assertEquals("DEPOSIT", addedTransactionRespDTO.getType());
+        assertEquals(date, addedTransactionRespDTO.getTime());
+        assertEquals(sortCode, addedTransactionRespDTO.getToAccountSortCode());
         verify(transactionRepo).saveAndFlush(any(Transaction.class));
     }
 
     @Test
     void addInvalidDepositWithFromAccountToValidAccount(){
-        TransactionDTO transactionDTO = new TransactionDTO(null, null, "DEPOSIT", null, 0, 123456789L, 0, BigDecimal.valueOf(165.89));
+        TransactionRespDTO transactionDTO = new TransactionRespDTO(null, null, "DEPOSIT", null, 0, 123456789L, 0, BigDecimal.valueOf(165.89));
 
 
         when(acctRepo.findById(any(Long.class))).thenReturn(Optional.empty());
@@ -96,11 +92,10 @@ public class TransactionServiceTest {
 
     @Test
     void addInvalidDepositWithToNullAccount(){
-        TransactionDTO transactionDTO = new TransactionDTO(null, null, "DEPOSIT", null, 0, null, sortCode, BigDecimal.TEN);
-        UUID transactionId = UUID.randomUUID();
+        TransactionReqDTO transactionReqDTO = new TransactionReqDTO("DEPOSIT", null, 0, null, sortCode, BigDecimal.TEN);
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addDepositToAccount(transactionDTO);
+            transactionService.addDepositToAccount(transactionReqDTO);
         });
 
         verify(acctRepo, never()).findById(any(Long.class));
@@ -109,13 +104,13 @@ public class TransactionServiceTest {
 
     @Test
     void addInvalidDepositWithNegativeAmountToValidAccount(){
-        TransactionDTO transactionDTO = new TransactionDTO(null, null, "DEPOSIT", null, 0, 123456789L, sortCode, BigDecimal.valueOf(-100.00));
+        TransactionReqDTO transactionReqDTO = new TransactionReqDTO("DEPOSIT", null, 0, 123456789L, sortCode, BigDecimal.valueOf(-100.00));
         UUID transactionId = UUID.randomUUID();
 
         when(acctRepo.findById(any(Long.class))).thenReturn(Optional.of(fakeAcct));
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addDepositToAccount(transactionDTO);
+            transactionService.addDepositToAccount(transactionReqDTO);
         });
 
         verify(fakeAcct, never()).deposit(any(BigDecimal.class));
@@ -124,14 +119,14 @@ public class TransactionServiceTest {
 
     @Test
     void addInvalidDepositWithNullAmountToValidAccount(){
-        TransactionDTO transactionDTO = new TransactionDTO(null, null,"DEPOSIT", null, 0, 123456789L, sortCode, null);
+        TransactionReqDTO transactionReqDTO = new TransactionReqDTO("DEPOSIT", null, 0, 123456789L, sortCode, null);
         UUID transactionId = UUID.randomUUID();
 
         when(acctRepo.findById(any(Long.class))).thenReturn(Optional.of(fakeAcct));
 
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addDepositToAccount(transactionDTO);
+            transactionService.addDepositToAccount(transactionReqDTO);
         });
 
         verify(fakeAcct, never()).deposit(any(BigDecimal.class));
@@ -141,7 +136,7 @@ public class TransactionServiceTest {
     @Test
     void addValidWithdrawToValidAccount(){
         LocalDateTime date = LocalDateTime.now();
-        TransactionDTO transactionDTO = new TransactionDTO(null, null, "WITHDRAWAL", 123456789L, sortCode, null, 0, BigDecimal.TEN);
+        TransactionReqDTO transactionReqDTO = new TransactionReqDTO("WITHDRAWAL", 123456789L, sortCode, null, 0, BigDecimal.TEN);
         Transaction transaction = new Transaction(UUID.randomUUID(), date, "WITHDRAWAL", 123456789L, sortCode, null, 0, BigDecimal.TEN);;
         UUID transactionId = UUID.randomUUID();
 
@@ -149,9 +144,9 @@ public class TransactionServiceTest {
         when(fakeAcct.withdraw(any(BigDecimal.class))).thenReturn(true);
         when(transactionRepo.saveAndFlush(any(Transaction.class))).thenReturn(transaction);
 
-        TransactionDTO addedTransactionDTO = transactionService.addWithdrawToAccount(transactionDTO);
+        TransactionRespDTO addedTransactionRespDTO = transactionService.addWithdrawToAccount(transactionReqDTO);
 
-        assertNotNull(addedTransactionDTO);
+        assertNotNull(addedTransactionRespDTO);
         assertEquals(123456789L, transaction.getFromAccountNumber());
         assertEquals(sortCode, transaction.getFromAccountSortCode());
         assertEquals("WITHDRAWAL", transaction.getType());
@@ -161,12 +156,12 @@ public class TransactionServiceTest {
 
     @Test
     void addInvalidWithdrawWithValidToAccount() {
-        TransactionDTO transactionDTO = new TransactionDTO(null, null, "WITHDRAWAL", 123456789L, sortCode, 1234L, 0, BigDecimal.TEN);
+        TransactionReqDTO transactionReqDTO = new TransactionReqDTO("WITHDRAWAL", 123456789L, sortCode, 1234L, 0, BigDecimal.TEN);
 
         when(acctRepo.findById(any(Long.class))).thenReturn(Optional.of(fakeAcct));
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addWithdrawToAccount(transactionDTO);
+            transactionService.addWithdrawToAccount(transactionReqDTO);
         });
         verify(fakeAcct, never()).withdraw(any(BigDecimal.class));
         verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
@@ -174,10 +169,10 @@ public class TransactionServiceTest {
 
     @Test
     void addInvalidWithdrawWithNullFromAccount() {
-        TransactionDTO transactionDTO = new TransactionDTO(null, null, "WITHDRAWAL", null, sortCode, null, 0, BigDecimal.TEN);
+        TransactionReqDTO transactionReqDTO = new TransactionReqDTO("WITHDRAWAL", null, sortCode, null, 0, BigDecimal.TEN);
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addWithdrawToAccount(transactionDTO);
+            transactionService.addWithdrawToAccount(transactionReqDTO);
         });
         verify(acctRepo, never()).findById(any(Long.class));
         verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
@@ -185,13 +180,13 @@ public class TransactionServiceTest {
 
     @Test
     void addInvalidWithdrawWithNegativeAmount() {
-        TransactionDTO transactionDTO = new TransactionDTO(null, null, "WITHDRAWAL", 123456789L, sortCode, null, 0, BigDecimal.valueOf(-150.89));
+        TransactionReqDTO transactionReqDTO = new TransactionReqDTO("WITHDRAWAL", 123456789L, sortCode, null, 0, BigDecimal.valueOf(-150.89));
         UUID transactionId = UUID.randomUUID();
 
         when(acctRepo.findById(123456789L)).thenReturn(Optional.of(fakeAcct));
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addWithdrawToAccount(transactionDTO);
+            transactionService.addWithdrawToAccount(transactionReqDTO);
         });
         verify(fakeAcct, never()).withdraw(any(BigDecimal.class));
         verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
@@ -199,12 +194,12 @@ public class TransactionServiceTest {
 
     @Test
     void addInvalidWithdrawWithNullAmount() {
-        TransactionDTO transactionDTO = new TransactionDTO(null, null, "WITHDRAWAL", 123456789L, sortCode, null, 0, null);
+        TransactionReqDTO transactionReqDTO = new TransactionReqDTO("WITHDRAWAL", 123456789L, sortCode, null, 0, null);
 
         when(acctRepo.findById(123456789L)).thenReturn(Optional.of(fakeAcct));
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addWithdrawToAccount(transactionDTO);
+            transactionService.addWithdrawToAccount(transactionReqDTO);
         });
         verify(fakeAcct, never()).withdraw(any(BigDecimal.class));
         verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
@@ -214,28 +209,28 @@ public class TransactionServiceTest {
     // Come back to later once I've figured out how the process for transfering between banks is gonna work
 //    @Test
 //    void addValidTransferToValidAccount(){
-//        TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
+//        TransactionRespDTO mockTransactionRespDTO = mock(TransactionRespDTO.class);
 //        UUID transactionId = UUID.randomUUID();
 //
 //        when(transactionRepo.saveAndFlush(any(Transaction.class))).thenReturn(mock(Transaction.class));
-//        when(mockTransactionDTO.getFromAccount()).thenReturn(123456789L);
-//        when(mockTransactionDTO.getToAccount()).thenReturn(374682933L);
-//        when(mockTransactionDTO.getFromAccountSortCode()).thenReturn(sortCode);
-//        when(mockTransactionDTO.getToAccountSortCode()).thenReturn(1234);
-//        when(mockTransactionDTO.getValue()).thenReturn(BigDecimal.valueOf(1345));
+//        when(mockTransactionRespDTO.getFromAccount()).thenReturn(123456789L);
+//        when(mockTransactionRespDTO.getToAccount()).thenReturn(374682933L);
+//        when(mockTransactionRespDTO.getFromAccountSortCode()).thenReturn(sortCode);
+//        when(mockTransactionRespDTO.getToAccountSortCode()).thenReturn(1234);
+//        when(mockTransactionRespDTO.getValue()).thenReturn(BigDecimal.valueOf(1345));
 //        when(acctRepo.findById(123456789L)).thenReturn(Optional.of(fakeAcct));
 //
-//        TransactionDTO addedTransactionDTO = transactionService.addTransferToAccount(mockTransactionDTO);
+//        TransactionRespDTO addedTransactionRespDTO = transactionService.addTransferToAccount(mockTransactionRespDTO);
 //
-//        assertNotNull(addedTransactionDTO);
-//        assertEquals(mockTransactionDTO, addedTransactionDTO);
+//        assertNotNull(addedTransactionRespDTO);
+//        assertEquals(mockTransactionRespDTO, addedTransactionRespDTO);
 //        verify(transactionRepo).saveAndFlush(any(Transaction.class));
 //    }
 
     @Test
     void addValidTransferToValidAccountFromSameBank(){
         LocalDateTime date = LocalDateTime.now();
-        TransactionDTO transactionDTO = new TransactionDTO(null, null, "TRANSFER", 123456789L, sortCode, 374682933L, sortCode, BigDecimal.TEN);
+        TransactionReqDTO transactionReqDTO = new TransactionReqDTO("TRANSFER", 123456789L, sortCode, 374682933L, sortCode, BigDecimal.TEN);
         Transaction transaction = new Transaction(UUID.randomUUID(), date, "TRANSFER", 123456789L, sortCode, 374682933L, sortCode, BigDecimal.TEN);
 
         when(transactionRepo.saveAndFlush(any(Transaction.class))).thenReturn(transaction);
@@ -245,24 +240,24 @@ public class TransactionServiceTest {
         when(fakeAcct.withdraw(any(BigDecimal.class))).thenReturn(true);
         when(fakeAcct2.deposit(any(BigDecimal.class))).thenReturn(true);
 
-        TransactionDTO addedTransactionDTO = transactionService.addTransferToAccount(transactionDTO);
+        TransactionRespDTO addedTransactionRespDTO = transactionService.addTransferToAccount(transactionReqDTO);
 
-        assertNotNull(addedTransactionDTO);
-        assertNotNull(addedTransactionDTO.getId());
-        assertEquals("TRANSFER", addedTransactionDTO.getType());
-        assertEquals(123456789L, addedTransactionDTO.getFromAccount());
-        assertEquals(374682933L, addedTransactionDTO.getToAccount());
-        assertEquals(BigDecimal.TEN, addedTransactionDTO.getAmount());
+        assertNotNull(addedTransactionRespDTO);
+        assertNotNull(addedTransactionRespDTO.getId());
+        assertEquals("TRANSFER", addedTransactionRespDTO.getType());
+        assertEquals(123456789L, addedTransactionRespDTO.getFromAccount());
+        assertEquals(374682933L, addedTransactionRespDTO.getToAccount());
+        assertEquals(BigDecimal.TEN, addedTransactionRespDTO.getAmount());
         verify(transactionRepo).saveAndFlush(any(Transaction.class));
     }
 
     @Test
     void addInvalidTransferToValidAccountFromSameAccount(){
-        TransactionDTO transactionDTO = new TransactionDTO(null, null, "TRANSFER", 123456789L, sortCode, 123456789L, sortCode, BigDecimal.TEN);
+        TransactionReqDTO transactionReqDTO = new TransactionReqDTO("TRANSFER", 123456789L, sortCode, 123456789L, sortCode, BigDecimal.TEN);
 
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addTransferToAccount(transactionDTO);
+            transactionService.addTransferToAccount(transactionReqDTO);
         });
 
         verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
@@ -271,26 +266,26 @@ public class TransactionServiceTest {
 
 //    @Test
 //    void addValidTransferWithSameAccountNumberDifferentBanks(){
-//        TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
+//        TransactionRespDTO mockTransactionRespDTO = mock(TransactionRespDTO.class);
 //        UUID transactionId = UUID.randomUUID();
 //
 //        when(transactionRepo.saveAndFlush(any(Transaction.class))).thenReturn(mock(Transaction.class));
-//        when(mockTransactionDTO.getFromAccount()).thenReturn(123456789L);
-//        when(mockTransactionDTO.getToAccount()).thenReturn(123456789L);
-//        when(mockTransactionDTO.getValue()).thenReturn(BigDecimal.valueOf(1345));
-//        when(mockTransactionDTO.getFromAccountSortCode()).thenReturn(sortCode);
-//        when(mockTransactionDTO.getFromAccountSortCode()).thenReturn(1234);
+//        when(mockTransactionRespDTO.getFromAccount()).thenReturn(123456789L);
+//        when(mockTransactionRespDTO.getToAccount()).thenReturn(123456789L);
+//        when(mockTransactionRespDTO.getValue()).thenReturn(BigDecimal.valueOf(1345));
+//        when(mockTransactionRespDTO.getFromAccountSortCode()).thenReturn(sortCode);
+//        when(mockTransactionRespDTO.getFromAccountSortCode()).thenReturn(1234);
 //        when(acctRepo.findById(123456789L)).thenReturn(Optional.of(fakeAcct));
 //        when(acctRepo.findById(123456789L)).thenReturn(Optional.of(fakeAcct2));
 //
-//        TransactionDTO addedTransactionDTO = transactionService.addTransferToAccount(mockTransactionDTO);
+//        TransactionRespDTO addedTransactionRespDTO = transactionService.addTransferToAccount(mockTransactionRespDTO);
 //
 //
 //    }
 
     @Test
     void addInvalidTransferWithDifferentBanksOneNonexistent(){
-        TransactionDTO transactionDTO = new TransactionDTO(null, null, "TRANSFER", 123456789L, sortCode, 123456789L, 5000, BigDecimal.TEN);
+        TransactionReqDTO transactionReqDTO = new TransactionReqDTO("TRANSFER", 123456789L, sortCode, 123456789L, 5000, BigDecimal.TEN);
         UUID transactionId = UUID.randomUUID();
 
         when(transactionRepo.saveAndFlush(any(Transaction.class))).thenReturn(mock(Transaction.class));
@@ -298,7 +293,7 @@ public class TransactionServiceTest {
         when(bankRepo.findById(5000)).thenReturn(Optional.empty());
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addTransferToAccount(transactionDTO);
+            transactionService.addTransferToAccount(transactionReqDTO);
         });
 
         verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
@@ -307,10 +302,10 @@ public class TransactionServiceTest {
 
     @Test
     void addInvalidTransferWithNullToAccount(){
-        TransactionDTO transactionDTO = new TransactionDTO(null, null, "TRANSFER", 123456789L, sortCode, null, sortCode, BigDecimal.TEN);
+        TransactionReqDTO transactionReqDTO = new TransactionReqDTO("TRANSFER", 123456789L, sortCode, null, sortCode, BigDecimal.TEN);
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addTransferToAccount(transactionDTO);
+            transactionService.addTransferToAccount(transactionReqDTO);
         });
         verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
 
@@ -318,11 +313,11 @@ public class TransactionServiceTest {
 
     @Test
     void addInvalidTransferWithNullFromAccount(){
-        TransactionDTO transactionDTO = new TransactionDTO(null, null, "TRANSFER", null, sortCode, 123456789L, sortCode, BigDecimal.TEN);
+        TransactionReqDTO transactionReqDTO = new TransactionReqDTO("TRANSFER", null, sortCode, 123456789L, sortCode, BigDecimal.TEN);
 
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addTransferToAccount(transactionDTO);
+            transactionService.addTransferToAccount(transactionReqDTO);
         });
 
         verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
@@ -330,24 +325,24 @@ public class TransactionServiceTest {
 
     @Test
     void addInvalidTransferWithNullToAndFromAccount(){
-        TransactionDTO transactionDTO = new TransactionDTO(null, null, "TRANSFER", null, sortCode, null, sortCode, BigDecimal.TEN);
+        TransactionReqDTO transactionReqDTO = new TransactionReqDTO("TRANSFER", null, sortCode, null, sortCode, BigDecimal.TEN);
 
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addTransferToAccount(transactionDTO);
+            transactionService.addTransferToAccount(transactionReqDTO);
         });
         verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
     }
 
     @Test
     void addInvalidTransferWithNegativeValueToValidAccount(){
-        TransactionDTO transactionDTO = new TransactionDTO(null, null, "TRANSFER", 123456789L, sortCode, 736589076L, sortCode, BigDecimal.valueOf(-100.00));
+        TransactionReqDTO transactionReqDTO = new TransactionReqDTO("TRANSFER", 123456789L, sortCode, 736589076L, sortCode, BigDecimal.valueOf(-100.00));
         UUID transactionId = UUID.randomUUID();
 
         when(acctRepo.findById(any(Long.class))).thenReturn(Optional.of(fakeAcct));
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addTransferToAccount(transactionDTO);
+            transactionService.addTransferToAccount(transactionReqDTO);
         });
         verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
 
@@ -355,12 +350,12 @@ public class TransactionServiceTest {
 
     @Test
     void addInvalidTransferWithNullValueToValidAccount(){
-        TransactionDTO transactionDTO = new TransactionDTO(null, null, "TRANSFER", 123456789L, sortCode, 736589076L, sortCode, null);
+        TransactionReqDTO transactionReqDTO = new TransactionReqDTO("TRANSFER", 123456789L, sortCode, 736589076L, sortCode, null);
 
         when(acctRepo.findById(any(Long.class))).thenReturn(Optional.of(fakeAcct));
 
         assertThrows(IllegalArgumentException.class, () -> {
-            transactionService.addTransferToAccount(transactionDTO);
+            transactionService.addTransferToAccount(transactionReqDTO);
         });
         verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
 
@@ -368,14 +363,13 @@ public class TransactionServiceTest {
 
     @Test
     void addValidDepositToInvalidAccount(){
-        TransactionDTO transactionDTO = new TransactionDTO(null, null, "TRANSFER", 123456789L, sortCode, null, 0, BigDecimal.TEN);
+        TransactionReqDTO transactionReqDTO = new TransactionReqDTO("TRANSFER", null, 0, 123456789L, sortCode, BigDecimal.TEN);
         UUID transactionId = UUID.randomUUID();
-
 
         when(acctRepo.findById(any(Long.class))).thenReturn(Optional.empty());
 
         assertThrows(AccountNonexistentException.class, () -> {
-            transactionService.addDepositToAccount(transactionDTO);
+            transactionService.addDepositToAccount(transactionReqDTO);
         });
         verify(acctRepo).findById(any(Long.class));
         verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
@@ -383,16 +377,12 @@ public class TransactionServiceTest {
 
     @Test
     void addValidWithdrawToInvalidAccount(){
-        TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
-        UUID transactionId = UUID.randomUUID();
+        TransactionReqDTO transactionReqDTO = new TransactionReqDTO("WITHDRAWAL", 123456789L, sortCode, null, 0, BigDecimal.TEN);
 
-        when(mockTransactionDTO.getFromAccount()).thenReturn(123456789L);
-        when(mockTransactionDTO.getFromAccountSortCode()).thenReturn(sortCode);
-        when(mockTransactionDTO.getAmount()).thenReturn(BigDecimal.valueOf(3000));
         when(acctRepo.findById(any(Long.class))).thenReturn(Optional.empty());
 
         assertThrows(AccountNonexistentException.class, () -> {
-            transactionService.addDepositToAccount(mockTransactionDTO);
+            transactionService.addWithdrawToAccount(transactionReqDTO);
         });
         verify(acctRepo).findById(any(Long.class));
         verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
@@ -400,22 +390,15 @@ public class TransactionServiceTest {
 
     @Test
     void addValidTransferToInvalidAccount(){
-        TransactionDTO mockTransactionDTO = mock(TransactionDTO.class);
-        UUID transactionId = UUID.randomUUID();
+        TransactionReqDTO transactionReqDTO = new TransactionReqDTO("TRANSFER", 763876543L, sortCode, 123456789L, sortCode, BigDecimal.TEN);
 
-        when(mockTransactionDTO.getToAccount()).thenReturn(123456789L);
-        when(mockTransactionDTO.getToAccountSortCode()).thenReturn(sortCode);
-        when(mockTransactionDTO.getFromAccount()).thenReturn(763876543L);
-        when(mockTransactionDTO.getFromAccountSortCode()).thenReturn(sortCode);
-        when(mockTransactionDTO.getAmount()).thenReturn(BigDecimal.valueOf(3000));
         when(acctRepo.findById(any(Long.class))).thenReturn(Optional.empty());
 
         assertThrows(AccountNonexistentException.class, () -> {
-            transactionService.addDepositToAccount(mockTransactionDTO);
+            transactionService.addDepositToAccount(transactionReqDTO);
         });
         verify(acctRepo).findById(any(Long.class));
         verify(transactionRepo, never()).saveAndFlush(any(Transaction.class));
     }
 
-    //Need to add tests for incorrect sort codes
 }

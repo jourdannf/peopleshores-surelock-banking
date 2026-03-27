@@ -4,6 +4,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotNull;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -16,11 +18,16 @@ public class Transaction implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
+    @NotNull
     private UUID id;
+    @NotNull
+    @CreationTimestamp
     private LocalDateTime date;
+    @NotNull
     private String type;
     private Long fromAccountNumber, toAccountNumber;
     private int fromAccountSortCode, toAccountSortCode;
+    @NotNull
     private BigDecimal amount;
 
     public Transaction(){}

@@ -5,22 +5,17 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.UUID;
 
-public class TransactionDTO {
-    public UUID id;
-    public LocalDateTime date;
+public class TransactionReqDTO {
     public String type;
     public Long fromAccount;
-    public int fromAccountSortCode;
+    public Integer fromAccountSortCode;
     public Long toAccount;
-    public int toAccountSortCode;
+    public Integer toAccountSortCode;
     public BigDecimal amount;
 
-    public TransactionDTO(){}
+    public TransactionReqDTO(){}
 
-    public TransactionDTO(UUID id, LocalDateTime date, String type, Long fromAccount, int fromAccountSortCode, Long toAccount, int toAccountSortCode, BigDecimal amount) {
-
-        this.id = id;
-        this.date = date;
+    public TransactionReqDTO(String type, Long fromAccount, Integer fromAccountSortCode, Long toAccount, Integer toAccountSortCode, BigDecimal amount) {
         this.type = type;
         this.fromAccount = fromAccount;
         this.fromAccountSortCode = fromAccountSortCode;
@@ -28,22 +23,6 @@ public class TransactionDTO {
         this.toAccountSortCode = toAccountSortCode;
         this.amount = amount;
 
-    }
-
-    public UUID getId() {
-        return id;
-    }
-
-    public void setId(UUID id) {
-        this.id = id;
-    }
-
-    public LocalDateTime getDate() {
-        return date;
-    }
-
-    public void setDate(LocalDateTime date) {
-        this.date = date;
     }
 
     public String getType() {
@@ -78,26 +57,25 @@ public class TransactionDTO {
         this.amount = amount;
     }
 
-    public int getFromAccountSortCode() {
+    public Integer getFromAccountSortCode() {
         return fromAccountSortCode;
     }
 
-    public void setFromAccountSortCode(int fromAccountSortCode) {
+    public void setFromAccountSortCode(Integer fromAccountSortCode) {
         this.fromAccountSortCode = fromAccountSortCode;
     }
 
-    public int getToAccountSortCode() {
+    public Integer getToAccountSortCode() {
         return toAccountSortCode;
     }
 
-    public void setToAccountSortCode(int toAccountSortCode) {
+    public void setToAccountSortCode(Integer toAccountSortCode) {
         this.toAccountSortCode = toAccountSortCode;
     }
 
     @Override
     public String toString() {
-        return "Transaction "+ id + "{" +
-                "date=" + date +
+        return "TransactionRequest" + "{" +
                 ", type='" + type + '\'' +
                 ", fromAccount=" + fromAccount +
                 ", toAccount=" + toAccount +
@@ -107,12 +85,12 @@ public class TransactionDTO {
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
-        TransactionDTO that = (TransactionDTO) o;
-        return Objects.equals(date, that.date) && Objects.equals(type, that.type) && Objects.equals(fromAccount, that.fromAccount) && Objects.equals(toAccount, that.toAccount);
+        TransactionReqDTO that = (TransactionReqDTO) o;
+        return Objects.equals(type, that.type) && Objects.equals(fromAccount, that.fromAccount) && Objects.equals(fromAccountSortCode, that.fromAccountSortCode) && Objects.equals(toAccount, that.toAccount) && Objects.equals(toAccountSortCode, that.toAccountSortCode) && Objects.equals(amount, that.amount);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(date, type, fromAccount, toAccount);
+        return Objects.hash(type, fromAccount, fromAccountSortCode, toAccount, toAccountSortCode, amount);
     }
 }

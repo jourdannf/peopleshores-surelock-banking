@@ -1,6 +1,7 @@
 package com.surelock.surelockapplication.transactionsmicroservice.mappers;
 
-import com.surelock.surelockapplication.transactionsmicroservice.dtos.TransactionDTO;
+import com.surelock.surelockapplication.transactionsmicroservice.dtos.TransactionReqDTO;
+import com.surelock.surelockapplication.transactionsmicroservice.dtos.TransactionRespDTO;
 import com.surelock.surelockapplication.transactionsmicroservice.entitites.Transaction;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -12,10 +13,10 @@ public interface TransactionMapper {
 
     @Mapping(source="toAccountNumber", target="toAccount")
     @Mapping(source="fromAccountNumber", target="fromAccount")
-    TransactionDTO transactionToTransactionDTO(Transaction transaction);
+    TransactionRespDTO transactionToTransactionRespDTO(Transaction transaction);
 
     @Mapping(source="toAccount", target="toAccountNumber")
     @Mapping(source="fromAccount", target="fromAccountNumber")
-    Transaction transctionDTOToTransaction(TransactionDTO transactionDTO);
+    Transaction transctionDTOToTransaction(TransactionReqDTO transactionDTO);
 
 }

@@ -3,7 +3,8 @@ package com.surelock.surelockapplication.transactionsmicroservice.services;
 import com.surelock.surelockapplication.accountsmicroservice.entitites.Account;
 import com.surelock.surelockapplication.accountsmicroservice.repos.AccountRepository;
 import com.surelock.surelockapplication.exceptions.AccountNonexistentException;
-import com.surelock.surelockapplication.transactionsmicroservice.dtos.TransactionDTO;
+import com.surelock.surelockapplication.transactionsmicroservice.dtos.TransactionReqDTO;
+import com.surelock.surelockapplication.transactionsmicroservice.dtos.TransactionRespDTO;
 import com.surelock.surelockapplication.transactionsmicroservice.entitites.Transaction;
 import com.surelock.surelockapplication.transactionsmicroservice.mappers.TransactionMapper;
 import com.surelock.surelockapplication.transactionsmicroservice.repos.BankRepository;
@@ -40,12 +41,12 @@ public class LocalTransactionService implements TransactionService{
     }
 
     @Override
-    public List<TransactionDTO> getAllTransactionsByAccount(UUID id){
+    public List<TransactionRespDTO> getAllTransactionsByAccount(UUID id){
         return null;
     }
 
     @Override
-    public TransactionDTO addDepositToAccount(TransactionDTO transactionDTOToAdd){
+    public TransactionRespDTO addDepositToAccount(TransactionReqDTO transactionDTOToAdd){
         Long toAccountNumber = transactionDTOToAdd.getToAccount();
         int toAccountSortCode = transactionDTOToAdd.getToAccountSortCode();
         Long fromAccountNumber = transactionDTOToAdd.getFromAccount();
@@ -56,9 +57,13 @@ public class LocalTransactionService implements TransactionService{
             throw new IllegalArgumentException("The account you're trying to deposit into is not associated with our bank.");
         }
 
+        if (toAccountNumber == null) {
+            throw new IllegalArgumentException("To Account should not be a null value");
+        }
+
         Optional<Account> foundAccount = accountRepo.findById(toAccountNumber);
         if (foundAccount.isEmpty()) {
-            throw new IllegalArgumentException("The account you're tyring to deposit into doesn't exist in our bank.");
+            throw new AccountNonexistentException("The account you're tyring to deposit into doesn't exist in our bank.");
         }
 
         if (fromAccountNumber != null) {
@@ -82,11 +87,11 @@ public class LocalTransactionService implements TransactionService{
 
         Transaction transactionEntity = transactionRepo.saveAndFlush(TransactionMapper.instance.transctionDTOToTransaction(transactionDTOToAdd));
 
-        return TransactionMapper.instance.transactionToTransactionDTO(transactionEntity);
+        return TransactionMapper.instance.transactionToTransactionRespDTO(transactionEntity);
     }
 
     @Override
-    public TransactionDTO addWithdrawToAccount(TransactionDTO transactionDTOToAdd){
+    public TransactionRespDTO addWithdrawToAccount(TransactionReqDTO transactionDTOToAdd){
         Long toAccountNumber = transactionDTOToAdd.getToAccount();
         int toAccountSortCode = transactionDTOToAdd.getToAccountSortCode();
         Long fromAccountNumber = transactionDTOToAdd.getFromAccount();
@@ -94,12 +99,16 @@ public class LocalTransactionService implements TransactionService{
         BigDecimal amount = transactionDTOToAdd.getAmount();
 
         if (fromAccountSortCode != sortCode) {
-            throw new IllegalArgumentException("The account you're trying to withdraw from isn't a part of our bank.");
+            throw new IllegalArgumentException("The account you're trying to withdraw from is not associated with our bank");
+        }
+
+        if (fromAccountNumber == null){
+            throw new IllegalArgumentException("From account must not be null");
         }
 
         Optional<Account> foundAccount = accountRepo.findById(fromAccountNumber);
         if (foundAccount.isEmpty()){
-            throw new IllegalArgumentException("The account you're trying to withdraw from doesn't exist in our system");
+            throw new AccountNonexistentException("The account you're trying to withdraw from doesn't exist in our bank");
         }
 
         if (toAccountNumber != null) {
@@ -121,11 +130,11 @@ public class LocalTransactionService implements TransactionService{
 
         Transaction transactionEntity = transactionRepo.saveAndFlush(TransactionMapper.instance.transctionDTOToTransaction(transactionDTOToAdd));
 
-        return TransactionMapper.instance.transactionToTransactionDTO(transactionEntity);
+        return TransactionMapper.instance.transactionToTransactionRespDTO(transactionEntity);
     }
 
     @Override
-    public TransactionDTO addTransferToAccount(TransactionDTO transactionDTOToAdd){
+    public TransactionRespDTO addTransferToAccount(TransactionReqDTO transactionDTOToAdd){
         Long toAccountNumber = transactionDTOToAdd.getToAccount();
         int toAccountSortCode = transactionDTOToAdd.getToAccountSortCode();
         Long fromAccountNumber = transactionDTOToAdd.getFromAccount();
@@ -165,7 +174,7 @@ public class LocalTransactionService implements TransactionService{
             }
 
             Transaction transactionEntity = transactionRepo.saveAndFlush(TransactionMapper.instance.transctionDTOToTransaction(transactionDTOToAdd));
-            return TransactionMapper.instance.transactionToTransactionDTO(transactionEntity);
+            return TransactionMapper.instance.transactionToTransactionRespDTO(transactionEntity);
 
         }else if (!(toAccountSortCode != sortCode && fromAccountSortCode != sortCode)) {
             //Do some work for transfers between different banks; otherwise just throw an error
