@@ -1,4 +1,31 @@
 /* You can add global styles to this file, and also import other style files */
+:root {
+    --pale-yellow-50: #FFFCEF;
+    --pale-yellow-100: #FFF4CF;
+    --pale-yellow-200: #FFEDAD;
+    --pale-yellow-300: #FFE588;
+    --pale-yellow-400: #FFDC5B;
+    --pale-yellow-500: #FFD83C;
+    --pale-yellow-600: #DEBC33;
+    --pale-yellow-700: #BEA02A;
+    --pale-yellow-800: #806B19;
+    --pale-yellow-900: #2E2504;
+    --pale-yellow-950: #161101;
+
+    --pale-charcoal-50: #FFFFFF;
+    --pale-charcoal-100: #F2F2F2;
+    --pale-charcoal-200: #D9D9D9;
+    --pale-charcoal-300: #BFBFBF;
+    --pale-charcoal-400: #A6A6A6;
+    --pale-charcoal-500: #8C8C8C;
+    --pale-charcoal-600: #737373;
+    --pale-charcoal-700: #595959;
+    --pale-charcoal-800: #404040;
+    --pale-charcoal-900: #262626;
+    --pale-charcoal-950: #1A1A1A;
+
+}
+
 p.faustina-tiny-light{
     font-family: "Faustina", serif;
     font-optical-sizing: auto;
@@ -187,3 +214,4 @@ h6{
     font-size: 20px;
     line-height: 120%;
 }
+
