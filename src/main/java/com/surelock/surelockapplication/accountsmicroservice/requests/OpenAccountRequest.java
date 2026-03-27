@@ -1,8 +1,13 @@
 package com.surelock.surelockapplication.accountsmicroservice.requests;
 
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
+
 import java.math.BigDecimal;
 import java.util.UUID;
 
+@AllArgsConstructor
+@NoArgsConstructor
 public class OpenAccountRequest {
     private UUID customerId;
     private String accountName;

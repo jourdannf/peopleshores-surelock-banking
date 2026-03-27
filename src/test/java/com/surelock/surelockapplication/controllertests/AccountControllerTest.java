@@ -28,9 +28,7 @@ import static org.yaml.snakeyaml.nodes.Tag.STR;
 
 
 @WebMvcTest(controllers = AccountController.class)
-//@AutoConfigureMockMvc
-//@ExtendWith(SpringExtension.class)
-//@ExtendWith(MockitoExtension.class)
+
 public class AccountControllerTest {
 
     @Autowired
@@ -102,7 +100,7 @@ public class AccountControllerTest {
     @Test
     public void shouldFindAccByValidAccNumber() throws Exception {
         when(accountService.findByAccountNumber(1234L))
-                .thenReturn(Optional.of(account));
+                .thenReturn((account));
 
         var expectedJson = """
         {     
@@ -126,7 +124,7 @@ public class AccountControllerTest {
     @Test
     public void shouldReturnErrorWhenAccountNotValid() throws Exception {
 
-        when(accountService.findByAccountNumber(12345L)).thenReturn(Optional.empty());
+        when(accountService.findByAccountNumber(12345L)).thenReturn(null);
 
         mockMvc.perform(get("/accounts/12345"))
                 .andExpect(status().isNotFound());

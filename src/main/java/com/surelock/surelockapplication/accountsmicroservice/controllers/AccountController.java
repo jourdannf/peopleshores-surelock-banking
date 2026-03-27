@@ -4,6 +4,7 @@ import com.surelock.surelockapplication.accountsmicroservice.requests.OpenAccoun
 import com.surelock.surelockapplication.accountsmicroservice.response.AccountResponse;
 import com.surelock.surelockapplication.accountsmicroservice.response.DeleteAccountResponse;
 import com.surelock.surelockapplication.accountsmicroservice.services.AccountService;
+import com.surelock.surelockapplication.exceptions.AccountNonexistentException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -27,8 +28,8 @@ public class AccountController {
 
     @GetMapping("{accountNumber}")
     public AccountResponse getAccount(@PathVariable Long accountNumber) {
-        return accountService.findByAccountNumber(accountNumber)
-                .orElseThrow();
+        return accountService.findByAccountNumber(accountNumber);
+//                .orElseThrow(new AccountNonexistentException("Not found"));
     }
 
     @DeleteMapping("{accountNumber}")

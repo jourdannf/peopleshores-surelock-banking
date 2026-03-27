@@ -8,12 +8,10 @@ import com.surelock.surelockapplication.accountsmicroservice.entitites.Account;
 import com.surelock.surelockapplication.accountsmicroservice.repos.AccountRepository;
 import com.surelock.surelockapplication.accountsmicroservice.requests.OpenAccountRequest;
 import com.surelock.surelockapplication.accountsmicroservice.response.AccountResponse;
-import com.surelock.surelockapplication.accountsmicroservice.services.AccountService;
 import com.surelock.surelockapplication.accountsmicroservice.services.LocalAccountService;
 import com.surelock.surelockapplication.customersmicroservice.entities.CustomerEntity;
 import com.surelock.surelockapplication.customersmicroservice.repos.CustomerRepo;
-import com.surelock.surelockapplication.customersmicroservice.services.CustomerService;
-import org.junit.jupiter.api.BeforeEach;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -32,11 +30,13 @@ class AccountServiceTest {
     @Mock
     private AccountRepository accountRepository;
 
+    @Autowired
     @InjectMocks
     private LocalAccountService accountService;
 
     @Mock
     private CustomerRepo customerRepo;
+
 
     UUID id = UUID.randomUUID();
 
@@ -61,11 +61,11 @@ class AccountServiceTest {
 
         when(accountRepository.findById(accNum)).thenReturn(Optional.of(mockAccount));
 
-        Optional<AccountResponse> result = accountService.findByAccountNumber(accNum);
+        AccountResponse result = accountService.findByAccountNumber(accNum);
 
-        assertTrue(result.isPresent());
-        assertEquals(accNum, result.get().getAccountNumber());
-        assertEquals(mockAccount.getAccountNumber(), result.get().getAccountNumber());
+        assertNotNull(result);
+        assertEquals(accNum, result.getAccountNumber());
+        assertEquals(mockAccount.getAccountNumber(), result.getAccountNumber());
 
         verify(accountRepository).findById(accNum);
 //        verify(accountRepository, atLeastOnce()).findById(accNum);
@@ -115,28 +115,55 @@ class AccountServiceTest {
     }
 
 
+//    @Test
+//    void addAccount_ShouldReturnResponse() {
+//        OpenAccountRequest request = new OpenAccountRequest();
+//        request.setCustomerId(id);
+//
+//        CustomerEntity mockCustomer = new CustomerEntity();
+//        mockCustomer.setId(id);
+//
+//        Account savedEntity = new Account();
+//        savedEntity.setCustomerId(id);
+////        savedEntity.setCustomerId(mockCustomer.getId());
+//
+//        when(customerRepo.findById(id)).thenReturn(Optional.of(mockCustomer));
+//        when(accountRepository.save(any(Account.class))).thenReturn(savedEntity);
+//
+//        AccountResponse response = accountService.addAccount(request);
+//
+//        assertNotNull(response);
+////        assertEquals(id, response.getCustomerId());
+////        verify(customerRepo).findById(id);
+//        verify(accountRepository).save(any(Account.class));
+//    }
+
     @Test
-    void addAccount_ShouldReturnResponse() {
-        OpenAccountRequest request = new OpenAccountRequest();
-        request.setCustomerId(id);
+    void shouldCreateAccountSuccessfully() {
+        OpenAccountRequest request = new OpenAccountRequest(id, "John Doe", BigDecimal.valueOf(100.00) );
+        CustomerEntity customer = new CustomerEntity();
+        customer.setId(id);
 
-        CustomerEntity mockCustomer = new CustomerEntity();
-        mockCustomer.setId(id);
+        Account savedAccount = new Account();
+        savedAccount.setAccountNumber(909009013L);
+        savedAccount.setSortCode(543410697);
 
-        Account savedEntity = new Account();
-        savedEntity.setCustomerId(id);
-        savedEntity.setCustomerId(mockCustomer.getId());
 
-        when(customerRepo.findById(id)).thenReturn(Optional.of(mockCustomer));
-        when(accountRepository.save(any(Account.class))).thenReturn(savedEntity);
+        when(customerRepo.findById(id)).thenReturn(Optional.of(customer));
+//        when(mapper.toEntity(request)).thenReturn(accountEntity);
+        when(accountRepository.save(any(Account.class))).thenReturn(savedAccount);
+//        when(mapper.toResponse(savedAccount)).thenReturn(new AccountResponse());
 
         AccountResponse response = accountService.addAccount(request);
 
         assertNotNull(response);
-//        assertEquals(id, response.getCustomerId());
-        verify(customerRepo).findById(id);
+//        assertEquals(909009013L, response.getAccountNumber());
+        assertEquals(543410697,response.getSortCode());
+        assertEquals(909009013L, response.getAccountNumber());
         verify(accountRepository).save(any(Account.class));
     }
+
+
 }
 
 

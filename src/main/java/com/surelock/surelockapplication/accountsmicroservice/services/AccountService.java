@@ -6,12 +6,11 @@ import com.surelock.surelockapplication.accountsmicroservice.response.AccountRes
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.Optional;
 
 public interface AccountService {
     List<Account> findAll();
 
-    Optional<AccountResponse> findByAccountNumber(Long accountNumber);
+    AccountResponse findByAccountNumber(Long accountNumber);
 
     BigDecimal deleteByAccountNumber(Long accountNumber);
 
