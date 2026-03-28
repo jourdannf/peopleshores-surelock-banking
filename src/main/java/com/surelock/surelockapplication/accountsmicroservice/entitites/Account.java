@@ -46,7 +46,7 @@ public class Account implements Serializable {
     private UUID customerId;
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "accountNumber")
+    @JoinColumn(name = "transaction_Id")
     @Builder.Default
     private List<Transaction> transactions = new ArrayList<>();
 
