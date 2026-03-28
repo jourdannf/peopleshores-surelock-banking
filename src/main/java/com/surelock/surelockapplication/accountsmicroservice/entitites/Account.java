@@ -86,11 +86,12 @@ public class Account implements Serializable {
         this.overdraftLimit = overdraftLimit;
     }
 
-    public void deposit(BigDecimal amount) {
+    public boolean deposit(BigDecimal amount) {
         this.balance = balance.add(amount);
+        return true;
     }
 
-    public void withdraw(BigDecimal amount) {
+    public boolean withdraw(BigDecimal amount) {
         this.overdraftLimit = BigDecimal.valueOf(-500.00);
 
         if (this.balance.subtract(amount).compareTo(overdraftLimit) <= 0) {
@@ -98,6 +99,8 @@ public class Account implements Serializable {
         }
 
         this.balance = this.balance.subtract(amount);
+
+        return true;
     }
 
     @Override
