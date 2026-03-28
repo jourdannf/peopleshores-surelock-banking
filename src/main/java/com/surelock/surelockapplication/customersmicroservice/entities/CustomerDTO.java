@@ -1,28 +1,25 @@
 package com.surelock.surelockapplication.customersmicroservice.entities;
-import com.surelock.surelockapplication.accountsmicroservice.entitites.Account;
-
+import java.lang.Long;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
 public class CustomerDTO {
     UUID id;
-    String firstName;
-    String lastName;
-    List<Account> accounts;
+    String fullName;
+    List<Long> accounts;
 
-    public CustomerDTO(UUID id, String firstName, String lastName, List<Account> accounts) {
+    public CustomerDTO(UUID id, String fullName, List<Long> accounts) {
         this.id = id;
-        this.firstName = firstName;
-        this.lastName = lastName;
+        this.fullName = fullName;
         this.accounts = accounts;
     }
 
-    public CustomerDTO(UUID id, String firstName, String lastName) {
+    public CustomerDTO(UUID id, String fullName) {
         this.id = id;
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.accounts = Collections.emptyList();
+        this.fullName = fullName;
+        this.accounts = new ArrayList<Long>();
     }
 
     public CustomerDTO() {}
@@ -33,35 +30,26 @@ public class CustomerDTO {
         this.id = id;
     }
 
-    public String getFirstName() {
-        return firstName;
+    public String getFullName() {
+        return fullName;
     }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
     }
 
-    public String getLastName() {
-        return lastName;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    public List<Account> getAccounts() {
+    public List<Long> getAccounts() {
         return accounts;
     }
 
-    public void setAccounts(List<Account> accounts) {
+    public void setAccounts(List<Long> accounts) {
         this.accounts = accounts;
     }
 
     @Override
     public String toString() {
         return "Customer{" +
-                "firstName='" + firstName + '\'' +
-                ", lastName='" + lastName + '\'' +
+                "fullName='" + fullName + '\'' +
                 ", accounts=" + accounts +
                 '}';
     }
