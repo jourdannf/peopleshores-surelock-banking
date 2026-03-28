@@ -1,8 +1,7 @@
 package com.surelock.surelockapplication.transactionsmicroservice.services;
-
+import com.surelock.surelockapplication.accountsmicroservice.services.AccountService;
 import com.surelock.surelockapplication.transactionsmicroservice.dtos.TransactionDTO;
 import com.surelock.surelockapplication.transactionsmicroservice.repos.TransactionRepository;
-
 import java.util.List;
 import java.util.UUID;
 
