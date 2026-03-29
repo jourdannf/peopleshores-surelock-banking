@@ -26,7 +26,7 @@
 
 }
 
-p.faustina-tiny-light{
+.faustina-tiny-light{
     font-family: "Faustina", serif;
     font-optical-sizing: auto;
     font-weight: 300;
@@ -35,7 +35,7 @@ p.faustina-tiny-light{
     line-height: 120%;
 }
 
-p.faustina-tiny-norm{
+.faustina-tiny-norm{
     font-family: "Faustina", serif;
     font-optical-sizing: auto;
     font-weight: 400;
@@ -44,7 +44,7 @@ p.faustina-tiny-norm{
     line-height: 120%;
 }
 
-p.faustina-tiny-semibold{
+.faustina-tiny-semibold{
     font-family: "Faustina", serif;
     font-optical-sizing: auto;
     font-weight: 600;
@@ -53,7 +53,7 @@ p.faustina-tiny-semibold{
     line-height: 120%;
 }
 
-p.faustina-sm-light{
+.faustina-sm-light{
     font-family: "Faustina", serif;
     font-optical-sizing: auto;
     font-weight: 300;
@@ -62,7 +62,7 @@ p.faustina-sm-light{
     line-height: 120%;
 }
 
-p.faustina-sm-norm{
+.faustina-sm-norm{
     font-family: "Faustina", serif;
     font-optical-sizing: auto;
     font-weight: 400;
@@ -71,7 +71,7 @@ p.faustina-sm-norm{
     line-height: 120%;
 }
 
-p.faustina-sm-semibold{
+.faustina-sm-semibold{
     font-family: "Faustina", serif;
     font-optical-sizing: auto;
     font-weight: 600;
@@ -80,7 +80,7 @@ p.faustina-sm-semibold{
     line-height: 120%;
 }
 
-p.faustina-reg-light{
+.faustina-reg-light{
     font-family: "Faustina", serif;
     font-optical-sizing: auto;
     font-weight: 300;
@@ -89,7 +89,7 @@ p.faustina-reg-light{
     line-height: 120%;
 }
 
-p.faustina-reg-norm{
+.faustina-reg-norm{
     font-family: "Faustina", serif;
     font-optical-sizing: auto;
     font-weight: 400;
@@ -98,7 +98,7 @@ p.faustina-reg-norm{
     line-height: 120%;
 }
 
-p.faustina-reg-semibold{
+.faustina-reg-semibold{
     font-family: "Faustina", serif;
     font-optical-sizing: auto;
     font-weight: 600;
@@ -107,7 +107,7 @@ p.faustina-reg-semibold{
     line-height: 120%;
 }
 
-p.faustina-med-light{
+.faustina-med-light{
     font-family: "Faustina", serif;
     font-optical-sizing: auto;
     font-weight: 300;
@@ -116,7 +116,7 @@ p.faustina-med-light{
     line-height: 120%;
 }
 
-p.faustina-med-norm{
+.faustina-med-norm{
     font-family: "Faustina", serif;
     font-optical-sizing: auto;
     font-weight: 400;
@@ -125,7 +125,7 @@ p.faustina-med-norm{
     line-height: 120%;
 }
 
-p.faustina-med-semibold{
+.faustina-med-semibold{
     font-family: "Faustina", serif;
     font-optical-sizing: auto;
     font-weight: 600;
@@ -134,7 +134,7 @@ p.faustina-med-semibold{
     line-height: 120%;
 }
 
-p.faustina-lg-light{
+.faustina-lg-light{
     font-family: "Faustina", serif;
     font-optical-sizing: auto;
     font-weight: 300;
@@ -143,7 +143,7 @@ p.faustina-lg-light{
     line-height: 120%;
 }
 
-p.faustina-lg-norm{
+.faustina-lg-norm{
     font-family: "Faustina", serif;
     font-optical-sizing: auto;
     font-weight: 400;
@@ -152,7 +152,7 @@ p.faustina-lg-norm{
     line-height: 120%;
 }
 
-p.faustina-lg-semibold{
+.faustina-lg-semibold{
     font-family: "Faustina", serif;
     font-optical-sizing: auto;
     font-weight: 600;
