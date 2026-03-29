@@ -26,6 +26,10 @@
 
 }
 
+body {
+    background-color: var(--pale-yellow-100);
+}
+
 .faustina-tiny-light{
     font-family: "Faustina", serif;
     font-optical-sizing: auto;
