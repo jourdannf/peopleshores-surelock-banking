@@ -73,7 +73,8 @@ public class CustomerServiceTest {
 
     @Test
     void deleteCustomer() {
-        Account account = new Account("Kelly", "123456789", BigDecimal.TEN, BigDecimal.ZERO, "Savings");
+        Account account = mock(Account.class);
+        when(account.getBalance()).thenReturn(BigDecimal.TEN);
         List<Account> accounts = new ArrayList<>();
         accounts.add(account);
 
@@ -86,9 +87,12 @@ public class CustomerServiceTest {
     // if customer has multiple accounts
     @Test
     void deleteCustomerManyAccs() {
-        Account account1 = new Account("Kelly", "123456789", BigDecimal.TEN, BigDecimal.ZERO, "Savings");
-        Account account2 = new Account("Kelly", "123456789", BigDecimal.TEN, BigDecimal.ZERO, "Checking");
+
+        Account account1 = mock(Account.class);
+        Account account2 = mock(Account.class);
         List<Account> accounts = new ArrayList<>();
+        when(account1.getBalance()).thenReturn(BigDecimal.TEN);
+        when(account2.getBalance()).thenReturn(BigDecimal.TEN);
         accounts.add(account1);
         accounts.add(account2);
 
@@ -101,7 +105,8 @@ public class CustomerServiceTest {
     // if customer has negative
     @Test
     void deleteCustomerNegVal() {
-        Account account = new Account("Kelly", "123456789", BigDecimal.valueOf(-10.0), BigDecimal.ZERO, "Savings");
+        Account account = mock(Account.class);
+        when(account.getBalance()).thenReturn(BigDecimal.valueOf(-10));
         List<Account> accounts = new ArrayList<>();
         accounts.add(account);
 

@@ -2,15 +2,17 @@ package com.surelock.surelockapplication.accountsmicroservice.services;
 
 import com.surelock.surelockapplication.accountsmicroservice.entitites.Account;
 import com.surelock.surelockapplication.accountsmicroservice.requests.OpenAccountRequest;
+import com.surelock.surelockapplication.accountsmicroservice.response.AccountResponse;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface AccountService {
     List<Account> findAll();
 
-    Account findById(Long id);
+    AccountResponse findByAccountNumber(Long accountNumber);
 
-    void  deleteById(Long id);
+    BigDecimal deleteByAccountNumber(Long accountNumber);
 
-    Account addAccount(OpenAccountRequest request);
+    AccountResponse addAccount(OpenAccountRequest request);
 }

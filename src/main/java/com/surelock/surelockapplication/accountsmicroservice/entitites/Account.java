@@ -1,127 +1,73 @@
 package com.surelock.surelockapplication.accountsmicroservice.entitites;
 
+import com.surelock.surelockapplication.transactionsmicroservice.entitites.Transaction;
 import jakarta.persistence.*;
-import org.springframework.beans.factory.annotation.Value;
-
+import lombok.*;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
+import java.util.UUID;
 
 @Entity
+@Getter @Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class Account implements Serializable {
-    private String accHolder;
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "acc_seq")
+    @SequenceGenerator(
+            name = "acc_seq",
+            sequenceName = "accountNumber",
+            initialValue = 909009000,
+            allocationSize = 13
+    )
+
+    @EqualsAndHashCode.Include
     private Long accountNumber;
 
-    private String accName;
-    private BigDecimal balance;
+    @Column(nullable = false)
+    private String accHolder;
+
+    private String accountName;
+
+    @Builder.Default
+    private BigDecimal balance = BigDecimal.ZERO;
+
     private BigDecimal overdraftLimit;
 
-    @Value("${sort_code}")
-    private String sortCode;
+    private BigDecimal openingBalance;
 
-//    @OneToMany(cascade= CascadeType.ALL)
-//    @JoinColumn(name="accountNumber")
-//    private List<Transaction> transactions = new ArrayList<>();
+    private int sortCode;
 
-    public Account() {
-    }
+    private UUID customerId;
 
-    public Account(String AccHolder, String sortCode, BigDecimal balance,  BigDecimal overdraftLimit, String AccName) {
-        this.accHolder = AccHolder;
-        this.sortCode = sortCode;
-        this.balance = balance;
-        this.overdraftLimit = overdraftLimit;
-
-    }
-    public BigDecimal getBalance() {
-        return balance;
-    }
-
-    public void setBalance(BigDecimal balance) {
-        this.balance = balance;
-    }
-
-    public String getAccHolder() {
-        return accHolder;
-    }
-
-    public void setAccHolder(String accHolder) {
-        this.accHolder = accHolder;
-    }
-
-    public String getAccName() {
-        return accName;
-    }
-
-    public void setAccName(String accName) {
-        this.accName = accName;
-    }
-
-    public Long getAccountNumber() {
-        return accountNumber;
-    }
-
-    public void setAccountNumber(Long accountNumber) {
-        this.accountNumber = accountNumber;
-    }
-
-    public String getSortCode() {
-        return sortCode;
-    }
-
-    public void setSortCode(String sortCode) {
-        this.sortCode = sortCode;
-    }
-
-    public BigDecimal getOverdraftLimit() {
-        return overdraftLimit;
-    }
-
-    public void setOverdraftLimit(BigDecimal overdraftLimit) {
-        this.overdraftLimit = overdraftLimit;
-    }
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "transaction_Id")
+    @Builder.Default
+    private List<Transaction> transactions = new ArrayList<>();
 
     public boolean deposit(BigDecimal amount) {
-        this.balance = balance.add(amount);
+        if (amount.compareTo(BigDecimal.ZERO) <= 0) throw new IllegalArgumentException("Invalid deposit, Amount must be at least $1");
+        this.balance = this.balance.add(amount);
         return true;
     }
 
     public boolean withdraw(BigDecimal amount) {
-        this.overdraftLimit = BigDecimal.valueOf(-500.00);
+        BigDecimal limit = (overdraftLimit != null) ? overdraftLimit : BigDecimal.valueOf(-500.00);
 
-        if (this.balance.subtract(amount).compareTo(overdraftLimit) <= 0) {
-            throw new IllegalStateException("Insufficient balance");
+        if (this.balance.subtract(amount).compareTo(limit) < 0) {
+            throw new IllegalStateException("Insufficient funds including overdraft");
         }
-
         this.balance = this.balance.subtract(amount);
 
         return true;
     }
-
-    @Override
-    public String toString() {
-        return "Account{" +
-                "name='" + accHolder + '\'' +
-                ", accountNumber=" + accountNumber +
-                ", sortCode='" + sortCode + '\'' +
-                ", Balance=" + balance +
-                '}';
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        Account account = (Account) o;
-        return Objects.equals(accHolder, account.accHolder) && Objects.equals(accountNumber, account.accountNumber) && Objects.equals(accName, account.accName) && Objects.equals(balance, account.balance) && Objects.equals(overdraftLimit, account.overdraftLimit) && Objects.equals(sortCode, account.sortCode);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(accHolder, accountNumber, accName, balance, overdraftLimit, sortCode);
-    }
 }
+
+
+
+
