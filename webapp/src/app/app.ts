@@ -1,10 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { ButtonComponent } from './shared/components/button/button';
+import { LoginPageComponent } from './pages/login-page/login-page';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [ButtonComponent],
+  imports: [LoginPageComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
