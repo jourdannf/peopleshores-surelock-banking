@@ -35,4 +35,16 @@ export class Tab {
 
     return false;
   }
+
+  onSubmitTransfer() {
+
+  }
+
+  onSubmitDeposit() {
+
+  }
+
+  onSubmitNewBank() {
+    
+  }
 }

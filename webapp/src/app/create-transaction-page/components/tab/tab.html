@@ -1,27 +1,61 @@
-<nav class="tab">
-    <ul class="faustina-sm-semibold">
-        <li [ngClass]="isActive(0) ? 'active' : 'disabled'" (click)="switchActive(0)">
-            Transfer money
-        </li>
-        <li [ngClass]="isActive(1) ? 'active' : 'disabled'" (click)="switchActive(1)">
-            Deposit money
-        </li>
-        <li [ngClass]="isActive(2) ? 'active' : 'disabled'" (click)="switchActive(2)">
-            Other accounts
-        </li>
-    </ul>
-    <hr>
+<div class="tab-container">
+    <nav class="tab">
+        <ul class="faustina-sm-semibold">
+            <li [ngClass]="isActive(0) ? 'active' : 'disabled'" (click)="switchActive(0)">
+                Transfer money
+            </li>
+            <li [ngClass]="isActive(1) ? 'active' : 'disabled'" (click)="switchActive(1)">
+                Deposit money
+            </li>
+            <li [ngClass]="isActive(2) ? 'active' : 'disabled'" (click)="switchActive(2)">
+                Other accounts
+            </li>
+        </ul>
+        <hr>
+            
+    </nav>
 
     @if (isActive(0)) {
-        <div>
+        <form (ngSubmit) = "onSubmitTransfer()">
             <h3>Create Transfer</h3>
-            <p class="faustina-tiny-semibold">Required*</p>
+            <p class="faustina-tiny-semibold tiny-subtitle">Required*</p>
 
-            <input-field placeholderText="$10,000.00" label="Amount*"></input-field>
-        </div>
+            <div class="inputs-container">
+                <input-field placeholderText="$10,000.00" label="Amount*"></input-field>
+                <input-field placeholderText="3/28/2026" label="Send on*"></input-field>
+                <input-field placeholderText="Select an account" label="Transfer from*"></input-field>
+                <input-field placeholderText="Select an account" label="Transfer to*"></input-field>
+            </div>
+        </form>
     }
-        
-</nav>
+
+    @if(isActive(1)) {
+        <form (ngSubmit) = "onSubmitDeposit()">
+            <h3>Deposit Money</h3>
+            <p class="faustina-tiny-semibold tiny-subtitle">Required*</p>
+
+            <div class="inputs-container">
+                <input-field placeholderText="$500.00" label="Amount*"></input-field>
+                <input-field placeholderText="Select an account" label="Deposit to*"></input-field>
+            </div>
+        </form>
+    }
+    
+    @if(isActive(2)) {
+        <form (ngSubmit) = "onSubmitNewBank()">
+            <h3>Add Another Institution</h3>
+            <p class="faustina-tiny-semibold tiny-subtitle">Required*</p>
+
+            <div class="inputs-container">
+                <input-field placeholderText="Full Name" label="Account holder*"></input-field>
+                <input-field placeholderText="765387998" label="Account number*"></input-field>
+                <input-field placeholderText="TerraceBank" label="Name of institution*"></input-field>
+                <input-field placeholderText="1234" label="Routing number*"></input-field>
+            </div>
+        </form>
+    }
+
+</div>
 
 
 
