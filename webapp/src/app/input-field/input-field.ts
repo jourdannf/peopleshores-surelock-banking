@@ -10,7 +10,9 @@ import { FormsModule } from '@angular/forms';
 export class InputField {
   value = null;
   
-  @Input() placeholderText:String = "";
+  @Input() placeholderText:string = "";
 
-  @Input() label:String = "";
+  @Input() label:string = "";
+
+  @Input() type!:string;
 }
