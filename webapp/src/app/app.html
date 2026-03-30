@@ -1,4 +1,4 @@
-<button (click)="openConfirmPopup()">Open Popup</button>
+<!-- <div>    <button (click)="openConfirmPopup()">Open Popup</button>
 
 <app-popup
   [visible]="showPopup"
@@ -8,4 +8,21 @@
   (confirmed)="handleConfirmed()"
   (cancelled)="handleCancelled()"
   (closed)="handleClosed()">
-</app-popup>
+</app-popup>     
+</div> -->
+
+<div>    
+<button (click)="openSuccessPopup()">Open Popup</button>
+
+<app-popup
+  [visible]="showPopup"
+  [title]="popupTitle"
+  [message]="popupMessage"
+  [type]="popupType"
+  (confirmed)="handleConfirmed()"
+  (cancelled)="handleCancelled()"
+  (closed)="handleClosed()">
+</app-popup>     
+</div>
+
+
