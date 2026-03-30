@@ -1,11 +1,11 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { InputField } from './input-field/input-field';
-import { FormsModule } from '@angular/forms';
+
+import { ButtonComponent } from './shared/components/button/button';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [ButtonComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

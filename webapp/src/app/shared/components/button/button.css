@@ -1,0 +1,64 @@
+/* button {
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    width: Fixed(954px);
+    height: Fixed(52px);
+    flow: horizontal;
+   
+
+}
+
+
+.primary {
+    background-color: var(--pale-yellow-300, #FFE588);
+    color: black;
+    padding-bottom: 14px;
+    padding-left: 65px;
+    padding-right: 65px;
+    padding-top: 14px;
+    gap: 10px;
+}
+
+.secondary {
+    background-color: var(--pale-yellow-400, #FFDC5B);
+    color: black;
+    border: 2px ;
+    padding-bottom: 14px;
+    padding-left: 56px;
+    padding-right: 55px;
+    padding-top: 14px;
+    gap: 10px;
+    top: 717px;
+    left: 243px;
+
+} */
+
+/* The second one is the most recent edit. */
+
+
+ button {
+  width: 100%;
+  height: 52px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 14px 24px;
+  box-sizing: border-box;
+}
+
+
+.primary {
+  background-color: var(--pale-yellow-300, #FFE588);
+  color: black;
+  border: none;
+} 
+
+
+ .secondary {
+  background-color: transparent;
+  color: black;
+  border: 2px solid #ffdc5b;
+}
