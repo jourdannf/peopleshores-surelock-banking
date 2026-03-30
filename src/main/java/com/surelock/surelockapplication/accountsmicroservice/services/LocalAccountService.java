@@ -22,14 +22,16 @@ public class LocalAccountService implements AccountService {
 
     private final AccountRepository repository;
     private final CustomerRepo customerRepo;
+    private final AccountMapper mapper;
 
     Dotenv dotenv = Dotenv.configure().load();
     private final int sortCode = Integer.parseInt(dotenv.get("SORT_CODE"));
 
 
-    public LocalAccountService(AccountRepository repository, CustomerRepo customerRepo) {
+    public LocalAccountService(AccountRepository repository, CustomerRepo customerRepo, AccountMapper mapper) {
         this.customerRepo = customerRepo;
         this.repository = repository;
+        this.mapper = mapper;
     }
 
     @Override
@@ -40,8 +42,10 @@ public class LocalAccountService implements AccountService {
 
     @Override
     public AccountResponse findByAccountNumber(Long accountNumber) {
+        Account account = repository.findById(accountNumber)
+                .orElseThrow(() -> new AccountNonexistentException("Account not found"));
 
-        return (AccountMapper.instance.toResponse(repository.findById(accountNumber)));
+        return (mapper.toResponse(account));
 
     }
 
@@ -57,7 +61,7 @@ public class LocalAccountService implements AccountService {
                 repository.delete(acc);
                 return balance;
         }else {
-           throw new AccountNonexistentException("Account with " + accountNumber + " not found!");
+           throw new AccountNonexistentException("Account with account number " + accountNumber + " not found!");
         }
 
     }
@@ -70,16 +74,16 @@ public class LocalAccountService implements AccountService {
                 .orElseThrow(() -> new CustomerNotFoundException("Customer doesn't exist!"));
 
         Account accountToSave = new Account();
-        accountToSave.setAccHolder(customer.getFullName());
         accountToSave.setOpeningBalance(request.getOpeningBalance());
         accountToSave.setAccountName(request.getAccountName());
         accountToSave.setSortCode(sortCode);
         accountToSave.setCustomerId(customer.getId());
+        accountToSave.setAccHolder(customer.getFullName());
         accountToSave.setBalance(request.getOpeningBalance());
 
         Account savedAccount = repository.save(accountToSave);
 
-        return AccountMapper.instance.toResponse(savedAccount);
+        return mapper.toResponse(savedAccount);
     }
 
 

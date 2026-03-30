@@ -42,7 +42,8 @@ public class AccountControllerTest {
     AccountResponse account;
     AccountResponse account1;
 
-    UUID id;
+    UUID id = UUID.randomUUID();
+//    UUID id;
 
 
     @BeforeEach
@@ -56,6 +57,9 @@ public class AccountControllerTest {
         accounts = new ArrayList<>();
         accounts.add(account);
         accounts.add(account1);
+
+
+
     }
 
         @Test
@@ -63,17 +67,20 @@ public class AccountControllerTest {
             when(accountService.addAccount(any(OpenAccountRequest.class))).thenReturn(account);
 
             mockMvc.perform(post("/account")
-                            .content("""
-                                    {"customerId": 1, 
-                                    "accountName": "Savings", 
-                                    "openingBalance": 100.00}
-                                    """)
+                            .contentType(MediaType.APPLICATION_JSON)
                             .accept(MediaType.APPLICATION_JSON)
-                            .contentType(MediaType.APPLICATION_JSON))
-                    .andExpect(jsonPath("$.accountNumber").value(1234l))
+                            .content("""
+                            {
+                              "customerId": "%s",
+                              "accountName": "Savings",
+                              "openingBalance": 100.00
+                            }
+                            """.formatted(id)))
+                    .andExpect(status().isCreated())
+                    .andExpect(jsonPath("$.accountNumber").value(1234))
                     .andExpect(jsonPath("$.accountName").value("Savings"))
-                    .andExpect(jsonPath("$.balance").value(new BigDecimal("100.0")))
-                    .andExpect(status().isCreated());
+                    .andExpect(jsonPath("$.balance").value(100.00))
+                    .andExpect(jsonPath("$.customerId").value(id.toString()));
 
         }
 
@@ -89,11 +96,11 @@ public class AccountControllerTest {
             "accountName": "Savings",
             "openingBalance": 100.00,
             "balance": 100.00,
-            "customerId": 1,
+            "customerId": "%s",
             "sortCode": 543410697,
             "transactions": null
         }
-        """;
+        """.formatted(id);
 
         mockMvc.perform(get("/account/1234")
                         .accept(MediaType.APPLICATION_JSON))

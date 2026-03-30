@@ -12,7 +12,7 @@ import java.util.Optional;
 @Mapper(componentModel = "spring")
 public interface AccountMapper {
 
-    AccountMapper instance = Mappers.getMapper(AccountMapper.class);
+//    AccountMapper instance = Mappers.getMapper(AccountMapper.class);
 
     AccountResponse toResponse(Account account);
 
