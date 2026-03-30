@@ -9,6 +9,7 @@
 input {
     background-color: var(--pale-yellow-50);
     padding-left: 13px;
+    padding-right: 13px;
     border-radius: 8px;
     border: 2px, solid, var(--pale-yellow-900);
     padding-top: 9px;
