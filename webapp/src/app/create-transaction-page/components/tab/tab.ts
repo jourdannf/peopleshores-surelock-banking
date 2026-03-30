@@ -1,0 +1,37 @@
+import { CommonModule } from '@angular/common';
+import { Component, signal } from '@angular/core';
+import { InputField } from '../../../input-field/input-field';
+
+@Component({
+  selector: 'tab',
+  imports: [CommonModule, InputField],
+  templateUrl: './tab.html',
+  styleUrl: './tab.css',
+})
+export class Tab {
+  tabActive = signal([1,0,0]);
+
+  switchActive(tabToSwitch:number) {
+    let tabState:number[] = [];
+    
+    for (let i = 0; i < this.tabActive().length; i++) {
+      if (i == tabToSwitch) {
+        tabState[i] = 1;
+      }else {
+        tabState[i] = 0;
+      }
+    }
+
+
+    this.tabActive.set(tabState);
+
+  }
+
+  isActive(tabIdx:number) {
+    if (this.tabActive()[tabIdx] == 1) {
+      return true;
+    }
+
+    return false;
+  }
+}

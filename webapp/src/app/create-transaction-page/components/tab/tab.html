@@ -1,0 +1,27 @@
+<nav class="tab">
+    <ul class="faustina-sm-semibold">
+        <li [ngClass]="isActive(0) ? 'active' : 'disabled'" (click)="switchActive(0)">
+            Transfer money
+        </li>
+        <li [ngClass]="isActive(1) ? 'active' : 'disabled'" (click)="switchActive(1)">
+            Deposit money
+        </li>
+        <li [ngClass]="isActive(2) ? 'active' : 'disabled'" (click)="switchActive(2)">
+            Other accounts
+        </li>
+    </ul>
+    <hr>
+
+    @if (isActive(0)) {
+        <div>
+            <h3>Create Transfer</h3>
+            <p class="faustina-tiny-semibold">Required*</p>
+
+            <input-field placeholderText="$10,000.00" label="Amount*"></input-field>
+        </div>
+    }
+        
+</nav>
+
+
+

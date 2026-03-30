@@ -1,10 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Header } from './header/header';
+import { CreateTransactionPage } from './create-transaction-page/create-transaction-page';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header],
+  imports: [RouterOutlet, CreateTransactionPage],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
