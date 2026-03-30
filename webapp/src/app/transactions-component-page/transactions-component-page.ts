@@ -21,7 +21,7 @@ export class TransactionsComponentPage {
     const id = this.route.snapshot.paramMap.get('accountId');
     //grab the data using route param
 
-    this.accountTransactions.set("date", [{
+    this.accountTransactions.set("Date", [{
       time: "Time", 
       type: "Withdraw",
       accountNum: "7864",

@@ -1,0 +1,25 @@
+.account-transaction-container > * {
+    margin: 0px;
+    padding: 0px;
+}
+
+.account-transaction-container {
+    width: calc(100% * 8/12);
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 180px;
+}
+
+.account-transaction-container >h3 {
+    margin-top: 30px;
+}
+
+.transaction-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.transaction-grid-date{
+    padding-bottom: 15px;
+}
