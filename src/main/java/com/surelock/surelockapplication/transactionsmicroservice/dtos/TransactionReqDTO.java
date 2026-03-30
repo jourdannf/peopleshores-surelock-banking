@@ -1,5 +1,7 @@
 package com.surelock.surelockapplication.transactionsmicroservice.dtos;
 
+import jakarta.annotation.Nullable;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Objects;
@@ -7,9 +9,13 @@ import java.util.UUID;
 
 public class TransactionReqDTO {
     public String type;
+    @Nullable
     public Long fromAccount;
+    @Nullable
     public Integer fromAccountSortCode;
+    @Nullable
     public Long toAccount;
+    @Nullable
     public Integer toAccountSortCode;
     public BigDecimal amount;
 

@@ -70,10 +70,12 @@ public class LocalAccountService implements AccountService {
                 .orElseThrow(() -> new CustomerNotFoundException("Customer doesn't exist!"));
 
         Account accountToSave = new Account();
+        accountToSave.setAccHolder(customer.getFullName());
         accountToSave.setOpeningBalance(request.getOpeningBalance());
         accountToSave.setAccountName(request.getAccountName());
         accountToSave.setSortCode(sortCode);
         accountToSave.setCustomerId(customer.getId());
+        accountToSave.setBalance(request.getOpeningBalance());
 
         Account savedAccount = repository.save(accountToSave);
 
