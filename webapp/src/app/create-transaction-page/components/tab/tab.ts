@@ -1,10 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { InputField } from '../../../input-field/input-field';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'tab',
-  imports: [CommonModule, InputField],
+  imports: [CommonModule, InputField, FormsModule],
   templateUrl: './tab.html',
   styleUrl: './tab.css',
 })
