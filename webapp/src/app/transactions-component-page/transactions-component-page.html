@@ -1,0 +1,19 @@
+
+<h2>Account Name (...6754)</h2>
+<p class="faustina-lg-semibold">Current Balance: $50,000</p>
+
+<h3>Transactions</h3>
+
+@for(transactionDate of accountTransactions | keyvalue; track transactionDate) {
+    <h4>{{transactionDate.key}}</h4>
+
+    @for(transaction of transactionDate.value; track transaction) {
+        <transaction-row
+            date={{transaction.time}}
+            transactionType={{transaction.type}}
+            accountNumber={{transaction.accountNum}}
+            amount={{transaction.amount}}
+            index={{$index}}
+        ></transaction-row>
+    }
+}
