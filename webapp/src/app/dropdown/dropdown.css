@@ -1,0 +1,14 @@
+label {
+    display: block;
+}
+
+select {
+    width: calc(100% * 8/12);
+    border: 2px solid;
+    border-radius: 8px;
+    background-color: #FFFCEF;
+}
+
+/* ::placeholder {
+    color: var(--pale-charcoal-400);
+} */
