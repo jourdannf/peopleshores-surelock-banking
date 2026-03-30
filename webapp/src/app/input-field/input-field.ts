@@ -8,9 +8,9 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './input-field.css',
 })
 export class InputField {
+  value = null;
+  
   @Input() placeholderText:String = "";
 
   @Input() label:String = "";
-
-  @Input() value:String = "";
 }
