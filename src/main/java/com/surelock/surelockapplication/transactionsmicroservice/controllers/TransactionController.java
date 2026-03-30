@@ -4,6 +4,7 @@ import com.surelock.surelockapplication.exceptions.AccountNonexistentException;
 import com.surelock.surelockapplication.transactionsmicroservice.dtos.TransactionReqDTO;
 import com.surelock.surelockapplication.transactionsmicroservice.dtos.TransactionRespDTO;
 import com.surelock.surelockapplication.transactionsmicroservice.services.TransactionService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,7 +21,7 @@ public class TransactionController {
     TransactionService transactionService;
 
     @PostMapping
-    public ResponseEntity<TransactionRespDTO> makeTransaction(@RequestBody TransactionReqDTO transactionDTO) {
+    public ResponseEntity<TransactionRespDTO> makeTransaction(@RequestBody(required = false) TransactionReqDTO transactionDTO) {
         TransactionRespDTO response = null;
 
         switch(transactionDTO.type) {

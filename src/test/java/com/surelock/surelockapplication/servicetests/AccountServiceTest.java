@@ -7,13 +7,17 @@ import static org.junit.jupiter.api.Assertions.*;
 import com.surelock.surelockapplication.accountsmicroservice.entitites.Account;
 import com.surelock.surelockapplication.accountsmicroservice.repos.AccountRepository;
 import com.surelock.surelockapplication.accountsmicroservice.requests.OpenAccountRequest;
+import com.surelock.surelockapplication.accountsmicroservice.response.AccountMapper;
 import com.surelock.surelockapplication.accountsmicroservice.response.AccountResponse;
 import com.surelock.surelockapplication.accountsmicroservice.services.LocalAccountService;
 import com.surelock.surelockapplication.customersmicroservice.entities.CustomerEntity;
 import com.surelock.surelockapplication.customersmicroservice.repos.CustomerRepo;
 
+import com.surelock.surelockapplication.exceptions.AccountNonexistentException;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mapstruct.factory.Mappers;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -37,8 +41,17 @@ class AccountServiceTest {
     @Mock
     private CustomerRepo customerRepo;
 
+    private AccountMapper mapper = Mappers.getMapper(AccountMapper.class);
 
-    UUID id = UUID.randomUUID();
+
+
+    private UUID id;
+
+    @BeforeEach
+    void setUp() {
+        accountService = new LocalAccountService(accountRepository, customerRepo, mapper);
+        id = UUID.randomUUID();
+    }
 
 
     @Test
@@ -73,19 +86,6 @@ class AccountServiceTest {
     }
 
 
-//    @Test
-//    void deleteByAccountNumber_ShouldReturnRemainingBalance() {
-//        Account mockAccount = new Account();
-//        mockAccount.setAccountNumber(1234L);
-//        mockAccount.setBalance(new BigDecimal(200));
-//        when(accountRepository.delete(mockAccount)).thenReturn(Optional<Account>.isEmpty)
-//
-//        BigDecimal result = accountService.deleteByAccountNumber(accNum);
-//
-//
-//        assertEquals(expectedBalance, result);
-//        verify(accountRepository, times(1)).deleteAndGetBalance(accNum);
-//    }
 
         @Test
         void deleteByAccountNumber_WhenAccountExists_ReturnsBalanceAndDeletes() {
@@ -104,66 +104,51 @@ class AccountServiceTest {
     }
 
     @Test
-    void deleteByAccountNumber_WhenAccountNotFound_ReturnsZero() {
+    void deleteByAccountNumber_WhenAccountNotFound_ThrowsException() {
         Long accNum = 999L;
         when(accountRepository.findById(accNum)).thenReturn(Optional.empty());
 
-        BigDecimal result = accountService.deleteByAccountNumber(accNum);
+//        BigDecimal result = accountService.deleteByAccountNumber(accNum);
 
-        assertEquals(BigDecimal.ZERO, result, "Should return zero for missing accounts");
+        assertThrows(AccountNonexistentException.class, () -> accountService.deleteByAccountNumber(accNum));
         verify(accountRepository, never()).delete(any());
     }
 
 
-//    @Test
-//    void addAccount_ShouldReturnResponse() {
-//        OpenAccountRequest request = new OpenAccountRequest();
-//        request.setCustomerId(id);
-//
-//        CustomerEntity mockCustomer = new CustomerEntity();
-//        mockCustomer.setId(id);
-//
-//        Account savedEntity = new Account();
-//        savedEntity.setCustomerId(id);
-////        savedEntity.setCustomerId(mockCustomer.getId());
-//
-//        when(customerRepo.findById(id)).thenReturn(Optional.of(mockCustomer));
-//        when(accountRepository.save(any(Account.class))).thenReturn(savedEntity);
-//
-//        AccountResponse response = accountService.addAccount(request);
-//
-//        assertNotNull(response);
-////        assertEquals(id, response.getCustomerId());
-////        verify(customerRepo).findById(id);
-//        verify(accountRepository).save(any(Account.class));
-//    }
 
     @Test
     void shouldCreateAccountSuccessfully() {
-        OpenAccountRequest request = new OpenAccountRequest(id, "John Doe", BigDecimal.valueOf(100.00) );
+        OpenAccountRequest request =
+                new OpenAccountRequest(id, "My Savings", BigDecimal.valueOf(100.00));
+
         CustomerEntity customer = new CustomerEntity();
         customer.setId(id);
 
         Account savedAccount = new Account();
         savedAccount.setAccountNumber(909009013L);
         savedAccount.setSortCode(543410697);
-
+        savedAccount.setAccountName("My Savings");
+        savedAccount.setOpeningBalance(BigDecimal.valueOf(100.00));
+        savedAccount.setBalance(BigDecimal.valueOf(100.00));
+        savedAccount.setCustomerId(id);
 
         when(customerRepo.findById(id)).thenReturn(Optional.of(customer));
-//        when(mapper.toEntity(request)).thenReturn(accountEntity);
         when(accountRepository.save(any(Account.class))).thenReturn(savedAccount);
-//        when(mapper.toResponse(savedAccount)).thenReturn(new AccountResponse());
 
         AccountResponse response = accountService.addAccount(request);
 
         assertNotNull(response);
-//        assertEquals(909009013L, response.getAccountNumber());
-        assertEquals(543410697,response.getSortCode());
+        assertEquals(543410697, response.getSortCode());
         assertEquals(909009013L, response.getAccountNumber());
+        assertEquals("My Savings", response.getAccountName());
+        assertEquals(BigDecimal.valueOf(100.00), response.getOpeningBalance());
+        assertEquals(BigDecimal.valueOf(100.00), response.getBalance());
+        assertEquals(id, response.getCustomerId());
+
         verify(accountRepository).save(any(Account.class));
     }
-
-
 }
+
+
 
 

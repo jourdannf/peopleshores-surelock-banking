@@ -18,16 +18,12 @@ public class Transaction implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    @NotNull
     private UUID id;
-    @NotNull
     @CreationTimestamp
     private LocalDateTime date;
-    @NotNull
     private String type;
     private Long fromAccountNumber, toAccountNumber;
     private int fromAccountSortCode, toAccountSortCode;
-    @NotNull
     private BigDecimal amount;
 
     public Transaction(){}
