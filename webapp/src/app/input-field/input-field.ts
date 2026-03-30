@@ -15,4 +15,6 @@ export class InputField {
   @Input() label:string = "";
 
   @Input() type!:string;
+
+  @Input() required!:boolean;
 }

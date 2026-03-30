@@ -18,3 +18,7 @@ input {
     width: 100%;
     color: var(--pale-charcoal-950);
 }
+
+input[type="date"]:invalid{
+    color: var(--pale-charcoal-400);
+}
