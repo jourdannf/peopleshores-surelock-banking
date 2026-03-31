@@ -1,12 +1,7 @@
 package com.surelock.surelockapplication.customersmicroservice.entities;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import com.surelock.surelockapplication.accountsmicroservice.entitites.Account;
+import jakarta.persistence.*;
+import lombok.*;
 
 import java.io.Serializable;
 import java.util.List;
@@ -22,7 +17,9 @@ public class CustomerEntity implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     UUID id;
-    String firstName;
-    String lastName;
+    @Column(nullable = false)
+    String fullName;
+    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true)
+    @JoinColumn(name = "account_id")
     List<Account> accounts;
 }

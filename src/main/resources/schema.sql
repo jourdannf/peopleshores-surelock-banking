@@ -1,1 +1,1 @@
-CREATE SCHEMA IF NOT EXISTS superlock_db;
+CREATE SCHEMA IF NOT EXISTS surelock_db;

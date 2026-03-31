@@ -2,39 +2,33 @@ package com.surelock.surelockapplication.controllertests;
 
 import com.surelock.surelockapplication.accountsmicroservice.controllers.AccountController;
 import com.surelock.surelockapplication.accountsmicroservice.entitites.Account;
-import com.surelock.surelockapplication.accountsmicroservice.repos.AccountRepository;
 import com.surelock.surelockapplication.accountsmicroservice.requests.OpenAccountRequest;
+import com.surelock.surelockapplication.accountsmicroservice.response.AccountResponse;
 import com.surelock.surelockapplication.accountsmicroservice.services.AccountService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
-import static java.lang.reflect.Array.get;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.yaml.snakeyaml.nodes.Tag.STR;
 
 
 @WebMvcTest(controllers = AccountController.class)
-//@AutoConfigureMockMvc
-//@ExtendWith(SpringExtension.class)
-//@ExtendWith(MockitoExtension.class)
+
 public class AccountControllerTest {
 
     @Autowired
@@ -43,14 +37,29 @@ public class AccountControllerTest {
     @MockitoBean
     AccountService accountService;
 
-    List<Account> accounts;
+    List<AccountResponse> accounts;
 
-    Account account;
+    AccountResponse account;
+    AccountResponse account1;
+
+    UUID id = UUID.randomUUID();
+//    UUID id;
+
 
     @BeforeEach
     void setUp() {
-        account = new Account("me", "1234", new BigDecimal("100.00"), new BigDecimal("-100.00"), "Savings");
-        account.setAccountNumber(1234l);
+//
+
+        account = new AccountResponse(543410697, "Savings", new BigDecimal("100.0"),new BigDecimal("100.0"),id);
+        account1 = new AccountResponse(543410697, "My Checking Acc", new BigDecimal("100.0"),new BigDecimal("100.0"),id);
+        account.setAccountNumber(1234L);
+        account1.setAccountNumber(5678L);
+        accounts = new ArrayList<>();
+        accounts.add(account);
+        accounts.add(account1);
+
+
+
     }
 
         @Test
@@ -58,26 +67,69 @@ public class AccountControllerTest {
             when(accountService.addAccount(any(OpenAccountRequest.class))).thenReturn(account);
 
             mockMvc.perform(post("/account")
-                            .content("""
-                                    {"customerId": 1, 
-                                    "accountName": "Savings", 
-                                    "openingBalance": 100.00}
-                                    """)
+                            .contentType(MediaType.APPLICATION_JSON)
                             .accept(MediaType.APPLICATION_JSON)
-                            .contentType(MediaType.APPLICATION_JSON))
-                    .andExpect(jsonPath("$.accountNumber").value(1234l))
-                    .andExpect(jsonPath("$.accHolder").value("me"))
-                    .andExpect(jsonPath("$.overdraftLimit").value(new BigDecimal("-100.0")))
-                    .andExpect(status().isCreated());
-//                    .andExpect(jsonPath("$.CustomerId").value(1))
-//                    .andExpect(jsonPath("$.accountName").exists())
-//                    .andExpect(jsonPath("$.openingBalance").value(100.00));
+                            .content("""
+                            {
+                              "customerId": "%s",
+                              "accountName": "Savings",
+                              "openingBalance": 100.00
+                            }
+                            """.formatted(id)))
+                    .andExpect(status().isCreated())
+                    .andExpect(jsonPath("$.accountNumber").value(1234))
+                    .andExpect(jsonPath("$.accountName").value("Savings"))
+                    .andExpect(jsonPath("$.balance").value(100.00))
+                    .andExpect(jsonPath("$.customerId").value(id.toString()));
+
         }
 
-//        @Test
-//        public void shouldFindAccByAccNumber() throws Exception {
-//                when(repository.findById(1).thenReturn(Optional.of(accounts.get(0))))
-//                mockMvc.perform(get(urlTemplate("/accounts")))
-//                        .andExpect(status().isCreated());
-//        }
+
+    @Test
+    public void shouldFindAccByValidAccNumber() throws Exception {
+        when(accountService.findByAccountNumber(1234L))
+                .thenReturn((account));
+
+        var expectedJson = """
+        {     
+            "accountNumber": 1234,       
+            "accountName": "Savings",
+            "openingBalance": 100.00,
+            "balance": 100.00,
+            "customerId": "%s",
+            "sortCode": 543410697,
+            "transactions": null
+        }
+        """.formatted(id);
+
+        mockMvc.perform(get("/account/1234")
+                        .accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(content().json(expectedJson));
+    }
+
+
+    @Test
+    public void shouldReturnErrorWhenAccountNotValid() throws Exception {
+
+        when(accountService.findByAccountNumber(12345L)).thenReturn(null);
+
+        mockMvc.perform(get("/accounts/12345"))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    public void shouldDeleteAccountByAccountNumber() throws Exception {
+        when(accountService.deleteByAccountNumber(1234L)).thenReturn(account.getBalance());
+
+        mockMvc.perform(delete("/account/1234"))
+                .andExpect(status().isNoContent())
+                .andExpect(content().json("""
+                        {"balance": 100.00}
+                        """));
+
+
+    }
+
 }
+
