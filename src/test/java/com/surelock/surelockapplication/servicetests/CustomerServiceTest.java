@@ -1,4 +1,4 @@
-package com.surelock.surelockapplication.customertests;
+package com.surelock.surelockapplication.servicetests;
 import com.surelock.surelockapplication.accountsmicroservice.entitites.Account;
 import com.surelock.surelockapplication.customersmicroservice.entities.CustomerDTO;
 import com.surelock.surelockapplication.customersmicroservice.entities.CustomerEntity;
