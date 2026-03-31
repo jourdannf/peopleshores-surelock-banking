@@ -44,6 +44,12 @@ export class Tab {
   }
 
   onSubmitDeposit() {
+    let deposit = {
+
+    }
+
+    console.log("We submitted");
+
     // this.tabFormService.onSubmitDeposit();
   }
 
