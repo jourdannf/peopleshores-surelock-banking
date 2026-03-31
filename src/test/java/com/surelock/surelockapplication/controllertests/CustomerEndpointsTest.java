@@ -1,4 +1,4 @@
-package com.surelock.surelockapplication.customertests;
+package com.surelock.surelockapplication.controllertests;
 import com.surelock.surelockapplication.customersmicroservice.controllers.CustomerController;
 import com.surelock.surelockapplication.customersmicroservice.entities.CustomerDTO;
 import com.surelock.surelockapplication.customersmicroservice.services.CustomerService;
@@ -14,7 +14,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
-import org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.UUID;

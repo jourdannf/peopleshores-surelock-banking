@@ -1,0 +1,41 @@
+div#header {
+    height: 80px;
+    width: 100%;
+    background-color: var(--pale-yellow-900);
+    position: relative;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+#header>ul {
+    display: flex;
+    color: var(--pale-charcoal-50);
+    list-style-type: none;
+    position: absolute;
+    right: 55px;
+    gap: 50px;
+}
+
+#header *{
+    margin: 0;
+    padding: 0;
+}
+
+.active-header-button {
+    color:var(--pale-yellow-300);
+}
+
+.inactive-header-button {
+    color:var(--pale-charcoal-50);
+}
+
+.active-header-button:hover{
+    cursor:pointer;
+}
+
+.inactive-header-button:hover{
+    color:var(--pale-yellow-300);
+    cursor:pointer;
+}
