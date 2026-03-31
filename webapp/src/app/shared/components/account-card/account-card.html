@@ -1,0 +1,15 @@
+<div class="account-card">
+<div class="account-name" class="h6">
+   {{ name }} (...{{ lastDigits }})
+</div>
+<div class="account-balance" class="h3">
+   ${{ balance | number }}
+</div>
+<a
+   href="#"
+   class="transactions-link"
+   class="faustina-tiny-semibold"
+   (click)="onViewTransactions(); $event.preventDefault()">
+   View all transactions
+</a>
+</div>

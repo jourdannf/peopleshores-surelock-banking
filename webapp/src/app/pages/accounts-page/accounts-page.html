@@ -1,0 +1,45 @@
+<div class="accounts-page">
+<div class="top-nav">
+<div class="logo-box">
+     Logo
+</div>
+<div class="nav-links">
+  <a href="#">Dashboard</a>
+  <a href="#" class="active">My Accounts</a>
+  <a href="#">Send Money</a>
+</div>
+</div>
+<div class="page-content">
+<div class="top-actions">
+<a href="#" class="h4" class="logout-link" (click)="logout(); $event.preventDefault()">(Log out)</a>
+</div>
+<div class="open-account-row">
+<div class="open-account-button">
+<app-button
+         class="faustina-lg-semibold"
+         label="Open an account"
+         type="primary"
+         (clicked)="openAccount()">
+</app-button>
+</div>
+</div>
+<div class="title-row">
+<h1 class="page-title">Accounts</h1>
+     <a
+     href="#"
+     class="page-subtitle faustina-reg-norm"
+     (click)="viewAllAccounts(); $event.preventDefault()">
+     (View all accounts)
+     </a>
+</div>
+<div class="accounts-grid">
+<app-account-card
+       *ngFor="let account of accounts"
+       [name]="account.name"
+       [lastDigits]="account.lastDigits"
+       [balance]="account.balance"
+       (viewTransactions)="viewTransactions(account)">
+</app-account-card>
+</div>
+</div>
+</div>
