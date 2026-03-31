@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { InputField } from '../../../input-field/input-field';
 import { FormsModule } from '@angular/forms';
+import { TabFormService } from './tab-form-service';
 
 @Component({
   selector: 'tab',
@@ -10,6 +11,8 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './tab.css',
 })
 export class Tab {
+  constructor(private tabFormService:TabFormService) {}
+
   tabActive = signal([1,0,0]);
 
   switchActive(tabToSwitch:number) {
@@ -41,7 +44,7 @@ export class Tab {
   }
 
   onSubmitDeposit() {
-
+    // this.tabFormService.onSubmitDeposit();
   }
 
   onSubmitNewBank() {
