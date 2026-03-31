@@ -1,5 +1,5 @@
 
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { PopupComponent } from './shared/components/popup/popup';
 
 
@@ -11,9 +11,7 @@ import { PopupComponent } from './shared/components/popup/popup';
   styleUrls: ['./app.css']
 })
 export class App {
-<<<<<<< HEAD
-  protected readonly title = signal('SureLock');
-=======
+  protected readonly title = signal("Surelock");
   showPopup = false;
   popupTitle = '';
   popupMessage = '';
@@ -49,5 +47,4 @@ export class App {
   handleClosed() {
     this.showPopup = false;
   }
->>>>>>> main
 }
