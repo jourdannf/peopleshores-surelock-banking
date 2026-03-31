@@ -17,4 +17,7 @@ export class InputField {
   @Input() type!:string;
 
   @Input() required!:boolean;
+
+  @Input() fieldId!:string;
+
 }
