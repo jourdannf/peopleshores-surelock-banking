@@ -58,4 +58,5 @@ li.disabled {
     display: flex;
     flex-direction: column;
     gap:11px;
+    margin-bottom: 20px;
 }

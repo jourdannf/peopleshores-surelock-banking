@@ -5,9 +5,9 @@ interface Deposit {
     type:string,
     fromAccount:null,
     fromAccountSortCode:null,
-    toAccount:number|null,
+    toAccount:number|null|undefined,
     toAccountSortCode:number|null,
-    amount:number
+    amount:number|null|undefined
 }
 
 @Injectable({providedIn: 'root'})
@@ -23,8 +23,14 @@ export class TabFormService {
             toAccountSortCode: transaction.toAccountSortCode,
             amount: transaction.amount
         }).subscribe({
-            next: (value) => console.log("Sucessfully created:", value),
-            error: (err) => console.log("Error:", err)
+            next: (value) => {
+                console.log("Sucessfully created:", value);
+                return value;
+            },
+            error: (err) => {
+                console.log("Error:", err);
+                return null;
+            }
         })
     }
 }

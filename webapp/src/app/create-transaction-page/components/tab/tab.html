@@ -41,10 +41,22 @@
                     type="text" 
                     placeholderText="$500.00" 
                     label="Amount*" 
-                    formControlLabel="amount">
+                    formControlName="amount">
                 </input-field>
-                <input-field fieldId="toAccount" [required]="true" type="text" placeholderText="Select an account" label="Deposit to*"></input-field>
+                <input-field 
+                    fieldId="toAccount" 
+                    [required]="true" 
+                    type="text" 
+                    placeholderText="Select an account" 
+                    label="Deposit to*"
+                    formControlName="toAccount"></input-field>
             </div>
+
+            @if(depositSucessful() == false){
+                <div>Deposit was unsucessful</div>
+            } @else if (depositSucessful() == true) {
+                <div>Deposit went through!</div>
+            }
 
             <my-button type="primary" label="Make deposit"></my-button>
         </form>

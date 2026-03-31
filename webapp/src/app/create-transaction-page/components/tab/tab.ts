@@ -15,6 +15,7 @@ export class Tab {
   constructor(private tabFormService:TabFormService) {}
 
   tabActive = signal([1,0,0]);
+  depositSucessful = signal<boolean|null>(null);
 
   switchActive(tabToSwitch:number) {
     let tabState:number[] = [];
@@ -45,18 +46,33 @@ export class Tab {
   }
 
   depositForm = new FormGroup({
-    toAccount: new FormControl(null),
-    amount: new FormControl(null)
+    toAccount: new FormControl(0),
+    amount: new FormControl(0)
   });
 
   onSubmitDeposit() {
-    let deposit = {
-
-    }
 
     console.log(this.depositForm.value);
 
-    // this.tabFormService.onSubmitDeposit();
+    let deposit = {
+      type: "DEPOSIT",
+      fromAccount: null,
+      fromAccountSortCode: null,
+      toAccount: this.depositForm.value.toAccount,
+      toAccountSortCode: 543410697,
+      amount: this.depositForm.value.amount
+    }
+
+    let depositComplete = this.tabFormService.onSubmitDeposit(deposit);
+
+    if (depositComplete != null){
+      //create pop up here
+      this.depositSucessful.set(true);
+      
+    }else {
+      //error here
+      this.depositSucessful.set(false);
+    }
   }
 
   onSubmitNewBank() {

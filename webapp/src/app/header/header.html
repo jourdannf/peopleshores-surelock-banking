@@ -1,7 +1,13 @@
 <div id="header">
     <ul>
-        <li><h4>Dashboard</h4></li>
-        <li><h4>My Accounts</h4></li>
-        <li><h4>Send Money</h4></li>
+        <li><h4 [ngClass]="activePage == 0 ? 'active-header-button' : 'inactive-header-button'">Dashboard</h4></li>
+        <li>
+            <h4 
+                [ngClass]="activePage == 1 ? 'active-header-button' : 'inactive-header-button'"
+                routerLink="/">My Accounts</h4>
+        </li>
+        <li>
+            <h4 [ngClass]="activePage == 2 ? 'active-header-button' : 'inactive-header-button'">Send Money</h4>
+        </li>
     </ul>
 </div>
