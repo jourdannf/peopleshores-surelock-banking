@@ -2,7 +2,6 @@
 import { Component, signal } from '@angular/core';
 import { PopupComponent } from './shared/components/popup/popup';
 
-
 @Component({
   selector: 'app-root',
   standalone: true,
