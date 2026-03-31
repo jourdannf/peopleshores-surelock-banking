@@ -1,0 +1,77 @@
+<div class="single-account-page">
+  <div class="header-placeholder">
+    Header component goes here
+  </div>
+
+  <div class="page-content">
+    <div class="top-row">
+      <a href="#" class="logout-link" (click)="$event.preventDefault()">(Log out)</a>
+    </div>
+
+    <div class="close-account-row">
+      <app-button
+        label="Close this account"
+        type="secondary"
+        (clicked)="onCloseAccount()">
+      </app-button>
+    </div>
+
+    <div class="account-summary-section">
+      <div class="account-info">
+        <h1 class="account-title">{{ account.name }} (...{{ account.lastDigits }})</h1>
+
+        <div class="account-details-block">
+          <div class="details-heading">Account Details</div>
+
+          <div class="detail-row">
+            <span class="detail-label">Current balance:</span>
+            <span class="detail-value">${{account.balance | number}}
+            </span>
+          </div>
+
+          <div class="detail-row">
+            <span class="detail-label">Account number:</span>
+            <span class="detail-value">{{account.accountNumber}}
+            </span>
+          </div>
+
+          <div class="detail-row">
+            <span class="detail-label">Routing number:</span>
+            <span class="detail-value">{{account.routingNumber}}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+          <app-button label="Pay" type="primary"></app-button>
+          <app-button label="Transfer" type="primary"></app-button>
+          <app-button label="Deposit" type="primary"></app-button>
+          <app-button label="Withdraw" type="primary"></app-button>
+        <!-- <div class="action-button">
+          <app-button label="Pay" type="primary" (clicked)="onPay()"></app-button>
+        </div>
+
+        <div class="action-button">
+          <app-button label="Transfer" type="primary" (clicked)="onTransfer()"></app-button>
+        </div>
+
+        <div class="action-button">
+          <app-button label="Deposit" type="primary" (clicked)="onDeposit()"></app-button>
+        </div>
+
+        <div class="action-button">
+          <app-button label="Withdraw" type="primary" (clicked)="onWithdraw()"></app-button>
+        </div> -->
+      </div>
+    </div>
+
+    <div class="transactions-section">
+      <h2 class="transactions-title">Recent Transactions</h2>
+      <div class="transactions-date">February 23, 2026</div>
+
+      <div class="transactions-placeholder">
+        Transactions list component goes here
+      </div>
+    </div>
+  </div>
+</div>

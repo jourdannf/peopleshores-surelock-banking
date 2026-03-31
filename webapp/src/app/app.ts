@@ -1,10 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { ButtonComponent } from './shared/components/button/button';
+import { SingleAccountPageComponent } from './pages/single-account-page/single-account-page';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [ButtonComponent],
+  imports: [SingleAccountPageComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
