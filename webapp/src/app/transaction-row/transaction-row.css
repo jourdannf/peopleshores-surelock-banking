@@ -1,0 +1,19 @@
+div.transaction-row-container {
+    display:flex;
+    gap: 244px;
+    border: 2px solid var(--pale-yellow-900);
+    border-radius: 8px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    padding-left: 35px;
+    padding-right: 35px;
+    justify-content: center;
+}
+
+div.transaction-row-container.is-even {
+    background-color: var(--pale-yellow-50);
+}
+
+div.transaction-row-container.is-odd {
+    background-color: var(--pale-charcoal-100);
+}
