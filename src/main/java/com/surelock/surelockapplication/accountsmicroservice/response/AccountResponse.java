@@ -35,11 +35,5 @@ public class AccountResponse {
         this.customerId = customerId;
     }
 
-    public AccountResponse(Account account) {
-        this.accountNumber = account.getAccountNumber();
-        this.sortCode = account.getSortCode();
-        this.openingBalance = account.getBalance();
-        this.balance = account.getBalance();
-    }
 }
 

@@ -1,3 +1,3 @@
-<label class="faustina-sm-semibold">{{label}}</label>
+<label [attr.for]="fieldId" class="faustina-sm-semibold">{{label}}</label>
 <br/>
-<input required={{required}} type={{type}} class="faustina-reg-semibold" placeholder={{placeholderText}} [(ngModel)] = "value">
+<input [id]="fieldId" required={{required}} type={{type}} class="faustina-reg-semibold" placeholder={{placeholderText}} [(ngModel)] = "value">
