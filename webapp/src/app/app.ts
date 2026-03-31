@@ -11,6 +11,9 @@ import { CreateTransactionPage } from './create-transaction-page/create-transact
   styleUrls: ['./app.css']
 })
 export class App {
+<<<<<<< HEAD
+  protected readonly title = signal('SureLock');
+=======
   showPopup = false;
   popupTitle = '';
   popupMessage = '';
@@ -46,4 +49,5 @@ export class App {
   handleClosed() {
     this.showPopup = false;
   }
+>>>>>>> main
 }
