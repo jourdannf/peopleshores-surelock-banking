@@ -1,12 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { InputField } from '../../../input-field/input-field';
-import { FormsModule } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TabFormService } from './tab-form-service';
+import { ButtonComponent } from '../../../shared/components/button/button';
 
 @Component({
   selector: 'tab',
-  imports: [CommonModule, InputField, FormsModule],
+  imports: [CommonModule, InputField, FormsModule, ButtonComponent, ReactiveFormsModule],
   templateUrl: './tab.html',
   styleUrl: './tab.css',
 })
@@ -43,12 +44,17 @@ export class Tab {
 
   }
 
+  depositForm = new FormGroup({
+    toAccount: new FormControl(null),
+    amount: new FormControl(null)
+  });
+
   onSubmitDeposit() {
     let deposit = {
 
     }
 
-    console.log("We submitted");
+    console.log(this.depositForm.value);
 
     // this.tabFormService.onSubmitDeposit();
   }

@@ -2,7 +2,7 @@ import { NgClass } from '@angular/common';
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 
 @Component({
-  selector: 'app-button',
+  selector: 'my-button',
   standalone: true,
   imports: [NgClass],
   templateUrl: './button.html',

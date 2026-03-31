@@ -30,14 +30,23 @@
     }
 
     @if(isActive(1)) {
-        <form (ngSubmit) = "onSubmitDeposit()">
+        <form [formGroup]="depositForm" (ngSubmit) = "onSubmitDeposit()">
             <h3>Deposit Money</h3>
             <p class="faustina-tiny-semibold tiny-subtitle">Required*</p>
 
             <div class="inputs-container">
-                <input-field fieldId="amount" [required]="true" type="text" placeholderText="$500.00" label="Amount*"></input-field>
+                <input-field 
+                    fieldId="amount" 
+                    [required]="true" 
+                    type="text" 
+                    placeholderText="$500.00" 
+                    label="Amount*" 
+                    formControlLabel="amount">
+                </input-field>
                 <input-field fieldId="toAccount" [required]="true" type="text" placeholderText="Select an account" label="Deposit to*"></input-field>
             </div>
+
+            <my-button type="primary" label="Make deposit"></my-button>
         </form>
     }
     
