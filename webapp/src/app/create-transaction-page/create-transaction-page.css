@@ -1,0 +1,16 @@
+nav * {
+    margin: 0;
+    padding: 0;
+}
+
+ul {
+    display: flex;
+    list-style-type: none;
+    gap: 28px;
+    color: var(--pale-charcoal-600);
+}
+
+ul>li:hover {
+    color: var(--pale-charcoal-900);
+    cursor: pointer;
+}
