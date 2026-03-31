@@ -48,9 +48,9 @@ public class LocalTransactionService implements TransactionService{
     @Override
     public TransactionRespDTO addDepositToAccount(TransactionReqDTO transactionDTOToAdd){
         Long toAccountNumber = transactionDTOToAdd.getToAccount();
-        int toAccountSortCode = transactionDTOToAdd.getToAccountSortCode();
+        Integer toAccountSortCode = transactionDTOToAdd.getToAccountSortCode();
         Long fromAccountNumber = transactionDTOToAdd.getFromAccount();
-        int fromAccountSortCode = transactionDTOToAdd.getFromAccountSortCode();
+        Integer fromAccountSortCode = transactionDTOToAdd.getFromAccountSortCode();
         BigDecimal amount = transactionDTOToAdd.getAmount();
 
         if (toAccountSortCode != sortCode) {
@@ -70,7 +70,7 @@ public class LocalTransactionService implements TransactionService{
             throw new IllegalArgumentException("The From Account should be null");
         }
 
-        if(fromAccountSortCode != 0) {
+        if(fromAccountSortCode != null) {
 
             throw new IllegalArgumentException("The From Account sort code should be null");
         }
@@ -93,9 +93,9 @@ public class LocalTransactionService implements TransactionService{
     @Override
     public TransactionRespDTO addWithdrawToAccount(TransactionReqDTO transactionDTOToAdd){
         Long toAccountNumber = transactionDTOToAdd.getToAccount();
-        int toAccountSortCode = transactionDTOToAdd.getToAccountSortCode();
+        Integer toAccountSortCode = transactionDTOToAdd.getToAccountSortCode();
         Long fromAccountNumber = transactionDTOToAdd.getFromAccount();
-        int fromAccountSortCode = transactionDTOToAdd.getFromAccountSortCode();
+        Integer fromAccountSortCode = transactionDTOToAdd.getFromAccountSortCode();
         BigDecimal amount = transactionDTOToAdd.getAmount();
 
         if (fromAccountSortCode != sortCode) {
@@ -114,7 +114,7 @@ public class LocalTransactionService implements TransactionService{
         if (toAccountNumber != null) {
             throw new IllegalArgumentException("To Account must be null for a withdrawal");
         }
-        if (toAccountSortCode != 0) {
+        if (toAccountSortCode != null) {
             throw new IllegalArgumentException("To Account sort code must be null");
         }
 

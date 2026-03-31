@@ -1,12 +1,49 @@
+
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { PopupComponent } from './shared/components/popup/popup';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [PopupComponent],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css']
 })
 export class App {
-  protected readonly title = signal('webapp');
+  protected readonly title = signal("Surelock");
+  showPopup = false;
+  popupTitle = '';
+  popupMessage = '';
+  popupType: 'confirm' | 'success' | 'error' | 'warning' = 'confirm';
+
+  openConfirmPopup() {
+    this.popupTitle = 'Confirm Transaction';
+    this.popupMessage = 'Are you sure you want to continue?';
+    this.popupType = 'confirm';
+    this.showPopup = true;
+  }
+
+   openSuccessPopup() {
+    this.popupTitle = 'Success';
+    this.popupMessage = 'Transfer completed successfully!';
+    this.popupType = 'success';
+    this.showPopup = true;
+  }
+
+  handleBackToAccount() {
+    this.showPopup = false;
+  }
+
+  handleConfirmed() {
+    this.showPopup = false;
+    alert('Confirmed');
+  }
+
+  handleCancelled() {
+    this.showPopup = false;
+  }
+
+  handleClosed() {
+    this.showPopup = false;
+  }
 }
