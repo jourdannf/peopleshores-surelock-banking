@@ -1,9 +1,8 @@
-package com.surelock.surelockapplication.reposTest;
+package com.surelock.surelockapplication.repotests;
 
 import com.surelock.surelockapplication.accountsmicroservice.entitites.Account;
 import com.surelock.surelockapplication.accountsmicroservice.repos.AccountRepository;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
@@ -52,7 +51,6 @@ public class AccountRepositoryTest {
     }
 
     @Test
-//    @Disabled
     public void saveAccountAndFindByAccountNumber() {
         Account account = new Account();
         account.setBalance(BigDecimal.valueOf(500.00));

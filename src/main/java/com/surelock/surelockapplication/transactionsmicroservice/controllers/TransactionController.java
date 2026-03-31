@@ -1,8 +1,10 @@
 package com.surelock.surelockapplication.transactionsmicroservice.controllers;
 
 import com.surelock.surelockapplication.exceptions.AccountNonexistentException;
-import com.surelock.surelockapplication.transactionsmicroservice.dtos.TransactionDTO;
+import com.surelock.surelockapplication.transactionsmicroservice.dtos.TransactionReqDTO;
+import com.surelock.surelockapplication.transactionsmicroservice.dtos.TransactionRespDTO;
 import com.surelock.surelockapplication.transactionsmicroservice.services.TransactionService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,18 +21,18 @@ public class TransactionController {
     TransactionService transactionService;
 
     @PostMapping
-    public ResponseEntity<TransactionDTO> makeTransaction(@RequestBody TransactionDTO transactionDTO) {
-        TransactionDTO response = null;
+    public ResponseEntity<TransactionRespDTO> makeTransaction(@RequestBody(required = false) TransactionReqDTO transactionDTO) {
+        TransactionRespDTO response = null;
 
         switch(transactionDTO.type) {
             case "DEPOSIT":
-
                 try {
                     response = transactionService.addDepositToAccount(transactionDTO);
 
                 } catch (AccountNonexistentException e) {
                     throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage());
                 } catch (RuntimeException e) {
+                    System.out.println(e.getMessage());
                     throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
                 }
                 break;
@@ -38,6 +40,8 @@ public class TransactionController {
                 try {
                     response = transactionService.addWithdrawToAccount(transactionDTO);
 
+                } catch (AccountNonexistentException e) {
+                    throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage());
                 } catch (RuntimeException e) {
                     throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
                 }
@@ -46,6 +50,8 @@ public class TransactionController {
                 try {
                     response = transactionService.addTransferToAccount(transactionDTO);
 
+                } catch (AccountNonexistentException e) {
+                    throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage());
                 } catch (RuntimeException e) {
                     throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
                 }
@@ -53,8 +59,6 @@ public class TransactionController {
             default:
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "This request is of an invalid type");
         }
-
-        System.out.println(response);
 
         if (response != null) {
             return new ResponseEntity<>(response, HttpStatus.CREATED);
